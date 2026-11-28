@@ -7,6 +7,7 @@ services:
       - '@current_user'
       - '@?config.factory'
       - '@?csp.policy_helper'
+      - '@?csp.nonce'
 
   kint.twig_extension:
     class: Kint\Twig\TwigExtension

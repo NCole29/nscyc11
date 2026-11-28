@@ -1,0 +1,7 @@
+layout_builder_admin_theme.config:
+  type: config_object
+  label: 'Layout Builder Admin Theme settings'
+  mapping:
+    lbat_enable_admin_theme:
+      type: boolean
+      label: 'Enable admin theme for layout builder'

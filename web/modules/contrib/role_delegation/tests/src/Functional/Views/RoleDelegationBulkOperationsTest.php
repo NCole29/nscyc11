@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\role_delegation\Functional\Views;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Tests\BrowserTestBase;
 use Drupal\system\Entity\Action;
@@ -14,6 +16,8 @@ use Drupal\views\Entity\View;
  *
  * @group role_delegation
  */
+#[Group('role_delegation')]
+#[RunTestsInSeparateProcesses]
 class RoleDelegationBulkOperationsTest extends BrowserTestBase {
 
   /**

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\role_delegation\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\role_delegation\Access\RoleDelegationAccessCheck;
@@ -13,6 +15,8 @@ use Drupal\role_delegation\Access\RoleDelegationAccessCheck;
  *
  * @group role_delegation
  */
+#[Group('role_delegation')]
+#[RunTestsInSeparateProcesses]
 class AccessTest extends KernelTestBase {
 
   use UserCreationTrait;
@@ -34,7 +38,6 @@ class AccessTest extends KernelTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->installSchema('system', 'sequences');
     $this->installEntitySchema('user');
     $this->accessChecker = $this->container->get('access_check.role_delegation');
 

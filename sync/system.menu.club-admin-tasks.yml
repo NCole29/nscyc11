@@ -1,0 +1,8 @@
+uuid: 7b583a81-6d1f-44be-83ea-42c8fba80234
+langcode: en
+status: true
+dependencies: {  }
+id: club-admin-tasks
+label: 'Club Admin Tasks'
+description: ''
+locked: false

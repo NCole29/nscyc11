@@ -5,6 +5,8 @@
  * Defines hooks for the Role Delegation module.
  */
 
+use Drupal\Core\Session\AccountInterface;
+
 /**
  * Alters the list of assignable roles for role delegation.
  *
@@ -17,7 +19,7 @@
  * @param \Drupal\Core\Session\AccountInterface $account
  *   The account for which the assignable roles are being determined.
  */
-function hook_role_delegation_assignable_roles_alter(array &$assignable_roles, array &$all_roles, \Drupal\Core\Session\AccountInterface $account) {
+function hook_role_delegation_assignable_roles_alter(array &$assignable_roles, array &$all_roles, AccountInterface $account) {
   // Example: Remove the 'editor' role from the list of assignable roles.
   unset($assignable_roles['editor']);
 }

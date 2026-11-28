@@ -6,6 +6,7 @@ dependencies:
     - system.menu.club-reports
   module:
     - system
+    - user
   theme:
     - nsctheme
 id: nsctheme_clubreports
@@ -27,3 +28,12 @@ visibility:
     id: request_path
     negate: false
     pages: '/report/*'
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      administrator: administrator
+      civicrm: civicrm
+      board: board

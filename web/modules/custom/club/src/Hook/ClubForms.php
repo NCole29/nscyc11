@@ -13,6 +13,7 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\user\Entity\User;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -32,8 +33,6 @@ class ClubForms {
     protected RequestStack $requestStack
   ) {
   }
-
-
 
   /**
    * Implements hook_form_node_form_alter().
@@ -157,7 +156,8 @@ class ClubForms {
            $form['field_datetime']['widget']['add_more']['#value'] = "Add another date";
         }
 
-        $form['#validate'][] = [$this, 'customizeRideFormErrors'];
+        $form['#validate'][] = [static::class, 'rideRewriteErrors'];
+      
       break;
     }
   }
@@ -254,43 +254,38 @@ class ClubForms {
   }
 
   /**
- * Custom validation callback for ride node forms.
- */
-function customizeRideFormErrors ($form, $form_state) {
-  $errors = $form_state->getErrors();
-  if (empty($errors)) {
-    return;
-  }
-  $nerr = 0;
+   * Custom validation callback to rewrite specific error messages.
+   * Make the validation callback static so we don't break "Add another" buttons.
+   */
+  public static function rideRewriteErrors(array &$form, FormStateInterface $form_state) {
+    // Prevent this logic from running on "Add another item" or other Ajax buttons.
+    $trigger = $form_state->getTriggeringElement();
+    if (!isset($trigger['#name']) || $trigger['#name'] !== 'op') {
+      return;
+    }
 
-  // Target the specific field's #parents path (e.g. 'field_author][0][target_id' or 'uid][0][target_id').
-  $leader_error_key = 'field_ride_leader][0][target_id';
-  $location_error_key = 'field_location][0][target_id';
+    $errors = $form_state->getErrors();
+    if (empty($errors)) {
+      return;
+    }
 
-  if (isset($errors[$leader_error_key])) {
-    $nerr++;
-    $original_message = (string) $errors[$leader_error_key];
-                                         
-    $names = str_replace("There are no users matching", "", $original_message);
-    $errors[$leader_error_key] = t('There are no ride leaders matching ' . $names . ' Please check that they are ride leaders with a current membership.');
-  }
-
-  if (isset($errors[$location_error_key])) {
-    $nerr++;
-    $original_message = (string) $errors[$location_error_key];
-                                         
-    $locations = str_replace("There are no content items matching", "", $original_message);
-    $errors[$location_error_key] = t('There are no active ride start locations matching ' . $locations);
-  }
-
-  if ($nerr > 0) {
-    // Clear all errors, swap the message, and re-apply them.
+    // Clear existing errors so we can rewrite them
     $form_state->clearErrors();
 
-    foreach ($errors as $name => $message) {
-      $form_state->setErrorByName($name, $message);
+    foreach ($errors as $field_name => $error_message) {
+      $text = (string) $error_message;
+
+      // Multi-value field errors have keys like: field_my_field][0][value
+      if (str_starts_with($field_name, 'field_ride_leader][')) {
+        $form_state->setErrorByName($field_name, t('This person is not a ride leader or not a current member.'));
+      }
+      else if (str_contains($text, 'There are no content items matching')) {
+        $form_state->setErrorByName($field_name, t('This is not an active ride start location.'));
+      }
+      else {
+        $form_state->setErrorByName($field_name, $error_message);
+      }
     }
   }
-}
 
 }

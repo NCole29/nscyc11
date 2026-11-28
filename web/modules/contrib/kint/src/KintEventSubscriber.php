@@ -13,8 +13,10 @@ use Drupal\Core\Session\AccountSetEvent;
 use Drupal\csp\Csp;
 use Drupal\csp\CspEvents;
 use Drupal\csp\Event\PolicyAlterEvent;
+use Drupal\csp\Nonce;
 use Drupal\csp\PolicyHelper;
 use Kint\Kint;
+use Kint\Renderer\AbstractRenderer;
 use Kint\Renderer\RichRenderer;
 use Kint\Renderer\TextRenderer;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -30,6 +32,7 @@ class KintEventSubscriber implements EventSubscriberInterface {
     protected AccountProxyInterface $currentUser,
     ?ConfigFactoryInterface $config_factory = NULL,
     protected ?PolicyHelper $policyHelper = NULL,
+    protected ?Nonce $nonce = NULL,
   ) {
     // We already try to set this in kint.module but since
     // the container might not exist yet we'll do it here too.
@@ -56,6 +59,16 @@ class KintEventSubscriber implements EventSubscriberInterface {
    */
   public function setModeForAnonymous(RequestEvent $event): void {
     Kint::$enabled_mode = $this->currentUser->hasPermission('access kint dumps');
+  }
+
+  /**
+   * Initialize CSP nonce value for adding to assets and header.
+   */
+  public function initializeNonce(RequestEvent $event): void {
+    if ($event->isMainRequest() && $this->nonce) {
+      AbstractRenderer::$css_nonce = $this->nonce->getValue();
+      AbstractRenderer::$js_nonce = $this->nonce->getValue();
+    }
   }
 
   /**
@@ -106,6 +119,7 @@ class KintEventSubscriber implements EventSubscriberInterface {
     $events[AccountEvents::SET_USER] = ['setModeFromPermission'];
 
     if (class_exists(CspEvents::class)) {
+      $events[KernelEvents::REQUEST][] = ['initializeNonce', $weight];
       $events[CspEvents::POLICY_ALTER] = ['forceNonce', -32];
     }
 

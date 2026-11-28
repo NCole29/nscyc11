@@ -10,3 +10,7 @@ services:
   permission_generator.role_delegation:
     class: Drupal\role_delegation\PermissionGenerator
     arguments: ['@delegatable_roles']
+
+  Drupal\role_delegation\Hook\RoleDelegationHooks:
+    class: Drupal\role_delegation\Hook\RoleDelegationHooks
+    arguments: ['@entity_type.manager', '@current_user', '@delegatable_roles']

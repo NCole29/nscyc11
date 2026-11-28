@@ -526,7 +526,7 @@ display:
           entity_type: node
           entity_field: title
           plugin_id: field
-          label: 'Place (click for Google map)'
+          label: Place
           exclude: false
           alter:
             alter_text: false
@@ -543,7 +543,7 @@ display:
             link_class: ''
             prefix: ''
             suffix: ''
-            target: ''
+            target: _blank
             nl2br: false
             max_length: 0
             word_boundary: false

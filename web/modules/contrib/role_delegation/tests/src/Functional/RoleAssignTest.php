@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\role_delegation\Functional;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Tests\BrowserTestBase;
 
 /**
@@ -11,6 +13,8 @@ use Drupal\Tests\BrowserTestBase;
  *
  * @group role_delegation
  */
+#[Group('role_delegation')]
+#[RunTestsInSeparateProcesses]
 class RoleAssignTest extends BrowserTestBase {
 
   /**

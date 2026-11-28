@@ -11,6 +11,7 @@ dependencies:
     - markup
     - media_library
     - path
+    - scheduler
 third_party_settings:
   field_group:
     group_images:
@@ -55,6 +56,17 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  publish_on:
+    type: datetime_timestamp_no_default
+    weight: 52
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 3
@@ -70,12 +82,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  unpublish_on:
+    type: datetime_timestamp_no_default
+    weight: 54
+    region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   created: true
   moderation_state: true
   promote: true
-  publish_on: true
   sticky: true
   uid: true
-  unpublish_on: true
   url_redirects: true

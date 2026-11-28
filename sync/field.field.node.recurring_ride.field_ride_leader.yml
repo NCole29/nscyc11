@@ -31,12 +31,12 @@ settings:
         ride_leader: ride_leader
         administrator: '0'
         member: '0'
-        board: '0'
         events_coordinator: '0'
         civicrm: '0'
         rides_coordinator: '0'
         content_creator: '0'
         editor: '0'
         site_admin: '0'
-    include_anonymous: true
+        board: '0'
+    include_anonymous: false
 field_type: entity_reference

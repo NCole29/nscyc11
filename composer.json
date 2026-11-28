@@ -142,9 +142,9 @@
     "drupal/config_single_export": "^1.4",
     "drupal/config_split": "^2.0",
     "drupal/content_moderation_notifications": "^3.9",
-    "drupal/core-composer-scaffold": "11.4.13",
-    "drupal/core-project-message": "11.4.13",
-    "drupal/core-recommended": "11.4.13",
+    "drupal/core-composer-scaffold": "11.4.14",
+    "drupal/core-project-message": "11.4.14",
+    "drupal/core-recommended": "11.4.14",
     "drupal/crop": "^2.6",
     "drupal/css_editor": "^2.1",
     "drupal/csv_serialization": "^4.0",
@@ -172,7 +172,7 @@
     "drupal/inline_entity_form": "^3.1",
     "drupal/key": "^1.23",
     "drupal/kint": "^2.3",
-    "drupal/layout_builder_admin_theme": "^2.0",
+    "drupal/layout_builder_admin_theme": "^2.1",
     "drupal/layout_builder_restrictions": "^3.0",
     "drupal/layout_paragraphs": "^3.0",
     "drupal/leaflet": "^10.4",
@@ -182,7 +182,7 @@
     "drupal/markup": "^2.0",
     "drupal/masquerade": "^2.2",
     "drupal/maxlength": "^3.2",
-    "drupal/menu_admin_per_menu": "^1.5",
+    "drupal/menu_admin_per_menu": "^1.8",
     "drupal/menu_link_attributes": "^1.10",
     "drupal/mercury": "^1.0",
     "drupal/multiple_fields_remove_button": "^2.3",
@@ -193,7 +193,7 @@
     "drupal/pathauto": "^1.16",
     "drupal/quick_node_clone": "^1.17",
     "drupal/redirect": "^1.13",
-    "drupal/role_delegation": "^1.2",
+    "drupal/role_delegation": "^1.7",
     "drupal/scheduler": "^2.3",
     "drupal/simple_popup_blocks": "^3.5",
     "drupal/smart_date": "^4.3",
@@ -331,7 +331,8 @@
       "merge-plugin": {
           "include": [
               "web/modules/contrib/charts/modules/charts_c3/composer.json",
-              "web/modules/contrib/anchor_link/composer.libraries.json"
+              "web/modules/contrib/anchor_link/composer.libraries.json",
+              "web/modules/contrib/webform/composer.libraries.json"
           ]
       },
       "compile-whitelist": ["civicrm/civicrm-core", "civicrm/composer-compile-lib"]
@@ -341,11 +342,13 @@
       "clean-c3js": "chmod +x scripts/clean-c3js.sh && ./scripts/clean-c3js.sh",
       "post-install-cmd": [
         "@clean-billboardjs",
-        "@clean-c3js"
+        "@clean-c3js",
+        "rm -f web/core/install.php"
       ],
       "post-update-cmd": [
         "@clean-billboardjs",
-        "@clean-c3js"
+        "@clean-c3js",
+        "rm -f web/core/install.php"
       ]
   }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\role_delegation\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\role_delegation\DelegatableRolesInterface;
@@ -14,6 +16,8 @@ use Drupal\user\Entity\Role;
  *
  * @group role_delegation
  */
+#[Group('role_delegation')]
+#[RunTestsInSeparateProcesses]
 class DelegatableRolesTest extends KernelTestBase {
 
   use UserCreationTrait;
@@ -35,7 +39,6 @@ class DelegatableRolesTest extends KernelTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->installSchema('system', 'sequences');
     $this->installEntitySchema('user');
     $this->delegatableRoles = $this->container->get('delegatable_roles');
 

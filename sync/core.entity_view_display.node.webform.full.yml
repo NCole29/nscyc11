@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.webform.field_components
     - field.field.node.webform.field_contact_person
     - field.field.node.webform.field_contact_us
+    - field.field.node.webform.field_image
     - field.field.node.webform.field_page_access
     - field.field.node.webform.field_resize_banner_image
     - field.field.node.webform.field_resize_text_image
@@ -119,7 +120,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: number_integer
-                label: above
+                label: inline
                 settings:
                   thousand_separator: ''
                   prefix_suffix: false
@@ -174,6 +175,7 @@ hidden:
   field_components: true
   field_contact_person: true
   field_contact_us: true
+  field_image: true
   field_page_access: true
   field_resize_banner_image: true
   field_resize_text_image: true

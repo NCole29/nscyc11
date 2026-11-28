@@ -1,0 +1,38 @@
+uuid: 521667f1-f8e6-4406-994b-0956ecb32aa1
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.club-admin-tasks
+  module:
+    - system
+    - user
+  theme:
+    - nsctheme
+id: nsctheme_clubadmintasks
+theme: nsctheme
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'system_menu_block:club-admin-tasks'
+settings:
+  id: 'system_menu_block:club-admin-tasks'
+  label: 'Club Admin Tasks'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/tasks/*'
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      administrator: administrator
+      board: board

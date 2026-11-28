@@ -20,7 +20,6 @@ use Drupal\kint\KintEventSubscriber;
 use Kint\Kint;
 use Kint\Parser\BlacklistPlugin;
 use Kint\Parser\IteratorPlugin;
-use Kint\Renderer\AbstractRenderer;
 use Kint\Renderer\RichRenderer;
 use Kint\Renderer\TextRenderer;
 use Kint\Utils;
@@ -63,13 +62,6 @@ foreach (ClassLoader::getRegisteredLoaders() as $vendorDir => $loader) {
 // is constructed there's nothing we can do, so we ignore the settings entirely.
 if (\Drupal::hasContainer() && \Drupal::hasService('config.factory')) {
   KintEventSubscriber::initializeKint(\Drupal::config('kint.settings'));
-}
-
-// CSP nonces.
-if (\Drupal::hasContainer() && \Drupal::hasService('csp.nonce')) {
-  $nonce = \Drupal::service('csp.nonce')->getValue();
-  AbstractRenderer::$css_nonce = $nonce;
-  AbstractRenderer::$js_nonce = $nonce;
 }
 
 /**

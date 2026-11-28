@@ -13,6 +13,14 @@ h1, h2, h3 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
 
+.field__label {
+ font-weight:bold;
+
+}
+.field {
+  margin-top:.5rem;
+}
+
 :where(.page-wrapper) a:not(.nav__menu-link, 
 .button,
 p.button,
@@ -194,11 +202,6 @@ h5 a {
   color: #C00000!important; /* less bright #B00000 */
 }
 
-label, .field__label {
-  font-weight: 600;
-  font-size: 110%;
-  padding-top: 1rem;;
-}
 hr {
   margin-block: 0;
 } 
@@ -348,6 +351,10 @@ p.button a:hover {
     margin-top: 1rem;
   }
 
+  .image-style-standard-16-9 {
+    margin-bottom: 1rem;
+  }
+  
   /* Add gap between column sections */
   .layout--twocol-section.layout--twocol-section--50-50 > .layout__region--first,
   .layout--twocol-section.layout--twocol-section--33-67 > .layout__region--first,

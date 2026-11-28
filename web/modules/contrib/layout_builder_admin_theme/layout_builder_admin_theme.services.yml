@@ -4,3 +4,7 @@ services:
     arguments: ['@config.factory']
     tags:
       - { name: theme_negotiator, priority: 501 }
+
+  Drupal\layout_builder_admin_theme\Hook\LayoutBuilderAdminThemeHooks:
+    class: Drupal\layout_builder_admin_theme\Hook\LayoutBuilderAdminThemeHooks
+    autowire: true

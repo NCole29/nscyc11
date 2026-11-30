@@ -9,16 +9,22 @@ dependencies:
     - field.field.node.recurring_dates.field_recurid
     - node.type.recurring_dates
   module:
-    - content_moderation
+    - datetime
     - path
 id: node.recurring_dates.default
 targetEntityType: node
 bundle: recurring_dates
 mode: default
 content:
+  field_date:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_dayofweek:
     type: number
-    weight: 3
+    weight: 2
     region: content
     settings:
       placeholder: ''
@@ -33,27 +39,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  moderation_state:
-    type: moderation_state_default
-    weight: 2
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   path:
     type: path
-    weight: 4
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  url_redirects:
-    weight: 1
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
 hidden:
   created: true
   field_cancel: true
-  field_date: true
+  moderation_state: true
   promote: true
   publish_on: true
   status: true
@@ -61,3 +56,4 @@ hidden:
   title: true
   uid: true
   unpublish_on: true
+  url_redirects: true

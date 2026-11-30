@@ -66,11 +66,9 @@ third_party_settings:
         - title
         - field_type_of_page
         - group_resize
-        - group_design_a_page
         - field_text
+        - group_design_a_page
         - field_components
-        - field_page_access
-        - moderation_state
       label: 'Page content'
       region: hidden
       parent_name: group_tabs
@@ -134,12 +132,12 @@ third_party_settings:
         required_fields: true
     group_content_moderation:
       children:
-        - promote
+        - moderation_state
       label: 'Content moderation'
-      region: hidden
+      region: content
       parent_name: ''
-      weight: 12
-      format_type: details
+      weight: 2
+      format_type: details_sidebar
       format_settings:
         classes: ''
         show_empty_fields: false
@@ -148,6 +146,7 @@ third_party_settings:
         open: true
         description: ''
         required_fields: true
+        weight: -5
     group_design_a_page:
       children:
         - field_use_components
@@ -164,6 +163,23 @@ third_party_settings:
         open: false
         description: ''
         required_fields: true
+    group_visibility_access:
+      children:
+        - field_page_access
+      label: 'Visibility / Access'
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+        weight: -4
 id: node.page.default
 targetEntityType: node
 bundle: page
@@ -366,19 +382,19 @@ content:
               recurse: '0'
   moderation_state:
     type: moderation_state_default
-    weight: 17
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 3
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 2
+    weight: 4
     region: content
     settings:
       display_label: true

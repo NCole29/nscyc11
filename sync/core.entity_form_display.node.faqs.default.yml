@@ -26,10 +26,11 @@ third_party_settings:
       children:
         - group_text
         - group_faqs_tab
+        - group_contact_link
       label: FAQs
       region: content
       parent_name: ''
-      weight: 1
+      weight: 0
       format_type: tabs
       format_settings:
         classes: ''
@@ -41,13 +42,9 @@ third_party_settings:
     group_text:
       children:
         - title
-        - group_resize
         - field_text_above_faqs
         - field_text_below_faqs
-        - field_contact_us
-        - field_contact_person
-        - field_page_access
-        - moderation_state
+        - group_resize
       label: 'Page content'
       region: content
       parent_name: group_faqs
@@ -92,6 +89,57 @@ third_party_settings:
         label_as_html: false
         formatter: closed
         description: ''
+        required_fields: true
+    group_content_moderation:
+      children:
+        - moderation_state
+      label: 'Content moderation'
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: true
+        description: ''
+        required_fields: true
+        weight: -5
+    group_visibility_access:
+      children:
+        - field_page_access
+      label: 'Visibility / Access'
+      region: content
+      parent_name: ''
+      weight: 4
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+        weight: -4
+    group_contact_link:
+      children:
+        - field_contact_us
+        - field_contact_person
+      label: 'Contact link'
+      region: content
+      parent_name: group_faqs
+      weight: 2
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: "Contact forms allow visitors to email club members without exposing personal email addresses. Choose a form for club officials, or select 'Personal contact form' to list specific club members in the field provided."
         required_fields: true
 id: node.faqs.default
 targetEntityType: node
@@ -191,7 +239,7 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 4
+    weight: 6
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -212,7 +260,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 3
+    weight: 5
     region: content
     settings:
       match_operator: CONTAINS

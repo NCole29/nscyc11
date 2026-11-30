@@ -10,7 +10,7 @@ id: node.faqs.field_page_access
 field_name: field_page_access
 entity_type: node
 bundle: faqs
-label: 'Page access restriction'
+label: 'Page is visible to'
 description: "<em>Members</em> restricts access to logged-in Club members.<br>\r\n<em>Admin</em> restricts access to logged-in Club leaders.<br>\r\n<em>Ride leaders</em> restricts access to Ride leaders and Club leaders."
 required: false
 translatable: false

@@ -205,7 +205,7 @@ third_party_settings:
       region: content
       parent_name: ''
       weight: 1
-      format_type: details
+      format_type: details_sidebar
       format_settings:
         classes: ''
         show_empty_fields: false
@@ -214,6 +214,7 @@ third_party_settings:
         open: true
         description: ''
         required_fields: true
+        weight: -5
 _core:
   default_config_hash: dehOIVUVbvF3zUiSvBPcL5EgwlPj95Thwp9Q7xA4aro
 id: node.ride.default

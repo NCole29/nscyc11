@@ -4,6 +4,7 @@ keyboard_navigation_menus:
   account: '0'
   admin: '0'
   civicrm-reference: '0'
+  club-admin-tasks: '0'
   club-reports: '0'
   devel: '0'
   footer: '0'
@@ -43,6 +44,10 @@ menu_template_assignments:
     template: ''
     menu_name: ''
     menu_id: civicrm-reference
+  club-admin-tasks:
+    template: ''
+    menu_name: ''
+    menu_id: club-admin-tasks
   club-reports:
     template: ''
     menu_name: ''
@@ -344,7 +349,7 @@ settings_breadcrumb___r_bg_bt_h: ''
 settings_main_container___r_bg_fr: ''
 settings_main_container___r_bg: '#ffffff'
 settings_main_container___r_tx: ''
-settings_main_container___r_h1: ''
+settings_main_container___r_h1: '#0f3967'
 settings_main_container___r_lk: ''
 settings_main_container___r_lk_h: ''
 settings_main_container___r_br: ''

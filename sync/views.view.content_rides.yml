@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.node.field_activity
+    - field.storage.node.field_custom_repeat_rule
     - field.storage.node.field_date
     - field.storage.node.field_datetime
     - field.storage.node.field_location
@@ -27,6 +28,7 @@ dependencies:
     - node
     - rest
     - serialization
+    - smart_date
     - smart_date_recur
     - taxonomy
     - user
@@ -3600,19 +3602,83 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_datetime:
-          id: field_datetime
+        field_custom_repeat_rule:
+          id: field_custom_repeat_rule
+          table: node__field_custom_repeat_rule
+          field: field_custom_repeat_rule
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Custom repeat rule'
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: string
+          settings:
+            link_to_entity: false
+            link_rel: canonical
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_datetime_1:
+          id: field_datetime_1
           table: node__field_datetime
           field: field_datetime
           relationship: none
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Date
+          label: 'Recurring rule (x = custom)'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: "{% if field_custom_repeat_rule  > \"\" %}\r\n{{ field_custom_repeat_rule  }} - x\r\n{% else %}\r\n{{ field_datetime_1 }} \r\n{% endif %}"
             make_link: false
             path: ''
             absolute: false
@@ -3660,7 +3726,7 @@ display:
             localize: false
             parts:
               start: start
-              end: '0'
+              end: end
               duration: '0'
             duration:
               separator: ' | '
@@ -3681,6 +3747,89 @@ display:
           delta_first_last: false
           multi_type: separator
           separator: ', '
+          field_api_classes: false
+        field_datetime:
+          id: field_datetime
+          table: node__field_datetime
+          field: field_datetime
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Start - End'
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: smartdate_custom
+          settings:
+            separator: ' - '
+            time_diff:
+              enabled: 0
+              future_format: '@interval hence'
+              past_format: '@interval ago'
+              granularity: '2'
+              refresh: '60'
+              description: ''
+            date_format: m/d/Y
+            custom_date_format: ''
+            timezone: ''
+            tooltip:
+              date_format: long
+              custom_date_format: ''
+            join: ', '
+            time_format: ''
+            time_hour_format: ga
+            allday_label: 'All day'
+            date_first: '1'
+            ampm_reduce: 0
+            site_time_toggle: 0
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: true
+          multi_type: separator
+          separator: '-'
           field_api_classes: false
         field_ride_leader_1:
           id: field_ride_leader_1
@@ -4087,7 +4236,7 @@ display:
         options:
           offset: 0
           pagination_heading_level: h4
-          items_per_page: 20
+          items_per_page: 50
           total_pages: null
           id: 0
           tags:
@@ -4434,6 +4583,7 @@ display:
         - 'user.node_grants:view'
         - user.roles
       tags:
+        - 'config:field.storage.node.field_custom_repeat_rule'
         - 'config:field.storage.node.field_datetime'
         - 'config:field.storage.node.field_location'
         - 'config:field.storage.node.field_ride_leader'

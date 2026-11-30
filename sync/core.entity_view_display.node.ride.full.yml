@@ -46,7 +46,7 @@ third_party_settings:
         layout_settings:
           label: ''
           context_mapping: {  }
-          column_widths: 33-67
+          column_widths: 50-50
         components:
           d2b9eabe-27db-4f0d-9252-9e28081dc5bc:
             uuid: d2b9eabe-27db-4f0d-9252-9e28081dc5bc

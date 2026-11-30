@@ -13,6 +13,9 @@ dependencies:
     - node.type.location
   module:
     - address
+    - link
+    - options
+    - text
     - user
 _core:
   default_config_hash: OhktCg5ZG8uf09dX9otITTiKyALIoDwPotiV-Jtqc3U
@@ -28,11 +31,34 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_google_map:
+    type: link
+    label: visually_hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_location_info:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_restrooms:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
 hidden:
   field_coordinates: true
-  field_google_map: true
   field_inactive: true
-  field_location_info: true
   field_location_type: true
-  field_restrooms: true
   links: true

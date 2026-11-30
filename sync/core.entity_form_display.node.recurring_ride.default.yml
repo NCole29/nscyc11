@@ -48,7 +48,6 @@ third_party_settings:
         - field_datetime
         - field_custom_repeat_rule
         - field_time
-        - moderation_state
         - group_master_ride_or_variation_
         - group_date
       label: 'Basic info'
@@ -169,7 +168,7 @@ third_party_settings:
       label: 'HOW TO ADD A RIDE PICTURE'
       region: content
       parent_name: group_description
-      weight: 9
+      weight: 26
       format_type: details
       format_settings:
         classes: info-details
@@ -186,7 +185,7 @@ third_party_settings:
       label: 'Ride info'
       region: content
       parent_name: group_description
-      weight: 12
+      weight: 28
       format_type: details
       format_settings:
         classes: ''
@@ -196,6 +195,23 @@ third_party_settings:
         open: true
         description: 'Use the <strong>Description</strong> field to describe the routes. Use <strong>Additional information</strong> for items such as directions, parking information, details about planned cookouts, and road conditions.'
         required_fields: false
+    group_content_moderation:
+      children:
+        - moderation_state
+      label: 'Content moderation'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: true
+        description: ''
+        required_fields: true
+        weight: -5
 _core:
   default_config_hash: gZ7PlGeTKO0WnadK4hHIzSWn5Z5ElqnPW1BFxvdPQKI
 id: node.recurring_ride.default
@@ -217,7 +233,7 @@ content:
     third_party_settings: {  }
   field_activity:
     type: options_select
-    weight: 7
+    weight: 24
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -284,7 +300,7 @@ content:
         hide_guidelines: '1'
   field_developed_by:
     type: string_textfield
-    weight: 13
+    weight: 29
     region: content
     settings:
       size: 60
@@ -292,7 +308,7 @@ content:
     third_party_settings: {  }
   field_gravel_category:
     type: options_select
-    weight: 8
+    weight: 25
     region: content
     settings: {  }
     third_party_settings:
@@ -379,7 +395,7 @@ content:
     third_party_settings: {  }
   field_ride_picture:
     type: media_library_widget
-    weight: 11
+    weight: 27
     region: content
     settings:
       media_types: {  }
@@ -422,19 +438,19 @@ content:
             selector: ''
   moderation_state:
     type: moderation_state_default
-    weight: 23
+    weight: 30
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 6
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 2
+    weight: 1
     region: content
     settings:
       display_label: true
@@ -458,7 +474,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
   url_redirects:
-    weight: 5
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }

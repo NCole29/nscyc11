@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Default template for the 'plain' address formatter.
+ * NSC - do not print country and put ZIP after state
+ */
+#}
+<p class="address" translate="no">
+  {% if organization %}
+    {{ organization }} <br>
+  {% endif %}
+  {% if address_line1 %}
+    {{ address_line1 }} <br>
+    {{ locality.code }} {{ administrative_area.code }} {{ postal_code }}
+  {% endif %}
+</p>

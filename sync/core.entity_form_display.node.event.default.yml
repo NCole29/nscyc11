@@ -99,13 +99,11 @@ third_party_settings:
         - title
         - field_date
         - field_location
+        - group_group_resize
+        - field_image
         - field_type_of_page
         - field_text
         - field_components
-        - group_group_resize
-        - field_image
-        - field_page_access
-        - moderation_state
         - group_design_a_page
       label: 'Page content'
       region: content
@@ -142,7 +140,7 @@ third_party_settings:
       label: 'HOW TO ADD IMAGES'
       region: content
       parent_name: group_page_content
-      weight: 14
+      weight: 9
       format_type: details
       format_settings:
         classes: info-details
@@ -158,7 +156,7 @@ third_party_settings:
       label: 'HOW TO PREPARE BANNER IMAGES FOR UPLOAD'
       region: content
       parent_name: group_banner_image
-      weight: 29
+      weight: 18
       format_type: details
       format_settings:
         classes: info-details
@@ -176,7 +174,7 @@ third_party_settings:
       label: Webform
       region: content
       parent_name: group_register
-      weight: 3
+      weight: 18
       format_type: details
       format_settings:
         classes: ''
@@ -220,6 +218,40 @@ third_party_settings:
         open: false
         description: ''
         required_fields: true
+    group_content_moderation:
+      children:
+        - moderation_state
+      label: 'Content moderation'
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: true
+        description: ''
+        required_fields: true
+        weight: -5
+    group_visibility_access:
+      children:
+        - field_page_access
+      label: 'Visibility / Access'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+        weight: -4
 id: node.event.default
 targetEntityType: node
 bundle: event
@@ -227,7 +259,7 @@ mode: default
 content:
   banner_image:
     type: media_library_widget
-    weight: 30
+    weight: 19
     region: content
     settings:
       media_types: {  }
@@ -309,7 +341,7 @@ content:
         hide: true
   field_image:
     type: media_library_widget
-    weight: 15
+    weight: 10
     region: content
     settings:
       media_types:
@@ -334,7 +366,7 @@ content:
     third_party_settings: {  }
   field_registration_link:
     type: link_default
-    weight: 4
+    weight: 19
     region: content
     settings:
       placeholder_url: '/civicrm/event/info?id=36&reset=1'
@@ -361,7 +393,7 @@ content:
             selector: ''
   field_registration_type:
     type: options_select
-    weight: 2
+    weight: 17
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -412,7 +444,7 @@ content:
             selector: ''
   field_text:
     type: text_textarea
-    weight: 10
+    weight: 12
     region: content
     settings:
       rows: 5
@@ -442,7 +474,7 @@ content:
             selector: ''
   field_type_of_page:
     type: options_buttons
-    weight: 9
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -626,7 +658,7 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 4
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -644,7 +676,7 @@ content:
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 3
+    weight: 4
     region: content
     settings:
       display_label: true
@@ -684,7 +716,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 2
+    weight: 3
     region: content
     settings:
       match_operator: CONTAINS

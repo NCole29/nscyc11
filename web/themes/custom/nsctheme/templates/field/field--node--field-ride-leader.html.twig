@@ -1,0 +1,57 @@
+{#
+/**
+ * Override Ride Leader display on Ride pages.
+ * Default template puts each leader on seprate line. This wraps names.
+ * Changed 'ride-leader field__item' to 'ride-leader ride-leader field__item'
+ */
+#}
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display,
+	label_display == 'inline' ? 'clearfix',
+  ]
+%}
+
+{%
+  set title_classes = [
+    'field__label',
+    label_display == 'visually_hidden' ? 'visually-hidden',
+  ]
+%}
+
+{% if label_hidden %}
+  {% if multiple %}
+    <div{{ attributes.addClass(classes, 'ride-leader field__items').removeClass(remove_class) }}>
+      {% for item in items %}
+        <div{{ item.attributes.addClass('ride-leader field__item').removeClass(remove_itemclass) }}>
+		      {{ item.content }}
+		    </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% for item in items %}
+
+   {# {{ kint(item.content) }} #}
+
+      <div{{ attributes.addClass(classes, 'ride-leader field__item').removeClass(remove_class) }}>{{ item.content }}</div>
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes.addClass(classes).removeClass(remove_class) }}>
+    <label{{ title_attributes.addClass(title_classes) }}>{{ label }}</label>
+    {% if multiple %}
+      <div class="ride-leader field__items">
+    {% endif %}
+    {% for item in items %}
+      <div{{ item.attributes.addClass('ride-leader field__item').removeClass(remove_itemclass) }}>
+	  {{ item.content }}
+	  </div>
+    {% endfor %}
+    {% if multiple %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

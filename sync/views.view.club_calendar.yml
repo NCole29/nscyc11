@@ -488,7 +488,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "{% if type == 'recurring_dates' %}\r\n  {{ title_1 }}\r\n{% elseif type == 'event' %}\r\n  <h5>{{ title }} </h5>\r\n{% else %}\r\n  {{ title }}\r\n{% endif %}\r\n"
+            text: "{% if type == 'recurring_dates' %}\r\n  <h6>{{ title_1 }}</h6>\r\n{% elseif type == 'event' %}\r\n  <h5>{{ title }} </h5>\r\n{% else %}\r\n <h6> {{ title }}</h6>\r\n{% endif %}\r\n"
             make_link: false
             path: ''
             absolute: false
@@ -513,7 +513,7 @@ display:
             trim: false
             preserve_tags: ''
             html: false
-          element_type: h6
+          element_type: ''
           element_class: ''
           element_label_type: ''
           element_label_class: ''

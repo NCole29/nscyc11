@@ -9,14 +9,15 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Segoe UI", Arial, Roboto, Ubuntu, "Helvetica Neue", sans-serif !important;
 }
 
 .field__label {
- font-weight:bold;
-
+  color: #0f3967;
+  font-weight:bold;
 }
+
 .field {
   margin-top:.5rem;
 }
@@ -30,7 +31,7 @@ p.button,
 h1 a,
 h2 a,
 h3 a) {
-  color: #195295;
+  color: #155295;
   text-decoration: none;
   padding: 4px 0 4px 0; /* Adds space around the text so the background looks clean on hover */
   border-radius: 4px; /* Optional: rounds the corners of the background */  
@@ -86,12 +87,6 @@ a:hover {
 .layout--twocol-section.layout--twocol-section--25-75 > .layout__region--first,
 .layout--twocol-section.layout--twocol-section--75-25 > .layout__region--first {
   margin-bottom:1rem;
-}
-
-/* This fixes Ride pages where description was extending past page in mobile */
-.layout--twocol-section > .layout__region {
-  flex: 0 1 100%;
-  width: 100%;
 }
 
 /*----------- 
@@ -156,16 +151,43 @@ a:hover {
 /*----------- 
   RIDE PAGES 
  ------------*/
+/* This fixes Ride pages where description was extending past page in mobile */
+.layout--twocol-section > .layout__region {
+  flex: 0 1 100%;
+  width: 100%;
+}
+
  /* applied in views.view.club_route_blocks */
 .w3-maps {
   display: inline-block!important;
 }
+
 /* Eliminate space between place name and address 
    This overrides address class in contrib/address/templates/address-plain.html.twig */
 .address {
   margin-top: 0;
   margin-bottom: 0;  
 }
+
+/* Ride leaders are listed on separate lines, add float to put them on one line */
+.ride-leader {
+  display: inline-block;
+  padding-right: 0.5rem;
+}
+.image-style-ride-picture {
+  width: 100%;
+}
+.restrooms {
+  margin-top:.5rem;
+  margin-bottom: 0;
+}
+.location-info {
+  margin: 0;
+}
+.location-info p {
+  margin: 0;
+}
+
 
 /*------------------------------------------------------------------------------------------------------------
   BOTTOM CONTAINER - USED ONLY FOR RIDE BLOCKS (Join Our Club, First Time NSC Riders, NSC Ride Safety Culture)
@@ -210,11 +232,6 @@ hr {
 }
 .gallery-spacing .solo-padding {
   padding: 0 2px !important;
-}
-
-/* TEASERS */
-.views-field-title a {
-  font-weight: bold;
 }
 
 /* REGISTRATION AND CONTACT FORMS */
@@ -315,10 +332,6 @@ p.button a:hover {
 /* all pages */
 .solo-image {
   border-radius: 0.25rem;
-}
-
-.image-style-ride-picture {
-  width: 100%;
 }
 
 /* FORMS - Reduce width (improves webform fit on page) */ 

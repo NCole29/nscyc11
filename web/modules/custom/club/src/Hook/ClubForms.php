@@ -43,7 +43,8 @@ class ClubForms {
     $node = $form_state->getFormObject()->getEntity();
     $nodeType = $form_state->getFormObject()->getEntity()->getType();
     $operation = $form_state->getFormObject()->getOperation();
-  
+    //\Drupal::messenger()->addStatus('Operation: ' . $operation);
+    
     switch ($nodeType) {
       case 'event':
         // Change the label on 'Page is visible to' from "- None -" to "- All -"
@@ -56,7 +57,7 @@ class ClubForms {
             $form['custom_message'] = [
               '#type' => 'markup',
               '#markup' => '<div class="messages messages--error">' . 
-                t('<h5>You are editing an event that has already occurred. Please exit the form and CLONE the event.</h5>') .
+                t('You are editing an event that has already occurred. Please exit the form and CLONE the event.') .
                 '</div>',
               '#weight' => -10, 
             ];
@@ -146,14 +147,29 @@ class ClubForms {
             $form['custom_message'] = [
               '#type' => 'markup',
               '#markup' => '<div class="messages messages--error">' . 
-                t('<h5>You are editing a ride that has already occurred. Please exit the form and CLONE the ride.</h5>') .
+                t('You are editing a ride that has already occurred. Please exit the form and CLONE the ride.') .
                 '</div>',
               '#weight' => -10, // Adjust weight to position it
             ];
           } 
         }
         } elseif ($nodeType == 'recurring_ride') {
-           $form['field_datetime']['widget']['add_more']['#value'] = "Add another date";
+            $form['field_datetime']['widget']['add_more']['#value'] = "Add another date";
+
+            if ($operation == 'quick_node_clone') {
+              //if($this->pastDate($node) == 1) {
+                $form['custom_message'] = [
+                  '#type' => 'markup',
+                  '#markup' => '<div class="messages messages--error">' . 
+                    t("DO NOT CLONE to add dates to this ride for the current year. Exit this form and edit the existing ride instead. 
+                      <br>You can add dates by extending the 'Ends on' date. <br>To add dates that do not follow the 
+                      standard recurring rule, please see HOW TO ADD AND EDIT RECURRING DATES.") .
+                    '</div>',
+                  '#weight' => -10, 
+                ];
+             // }
+            }
+
         }
 
         $form['#validate'][] = [static::class, 'rideRewriteErrors'];

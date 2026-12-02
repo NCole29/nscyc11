@@ -26,7 +26,7 @@ _core:
 id: club_ride_schedule
 label: 'Club ride schedule'
 module: views
-description: ''
+description: 'Rides joined with calendar dates, displayed at Ride Tools > View Ride Schedules.'
 tag: ''
 base_table: club_schedule
 base_field: schedule_id
@@ -1358,7 +1358,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: "<strong>Administrators:</strong> Click the <strong>Schedule date</strong> to add a ride leader to the schedule. Click the <strong>Ride name</strong> to view the ride page. Click <strong>Operations</strong> to edit or clone a ride page.<br>\r\nColumns after <em>Assigned ride leader</em> are from ride pages. For planning, you can create a ride page with partial information (which will appear here), and uncheck the \"Published\" field. Review this page to see which pages need completion/publication. <br>\r\nSee <a href=\"/ride-schedules-with-routes\">Temporary view with routes</a> - use for renaming Wednesday rides. Schedule shows \"duplicate\" records for rides with multiple routes."
+          content: "<details class=\"info-details\">\r\n<summary>About this Table</summary>\r\n<p>Columns after Assigned ride leader are from ride pages. <br>\r\nDraft pages are included in the table.  Recurring rides are not included.</p>\r\n<p><strong>Ride coordinators</strong>\r\n<ul>\r\n<li>Click the <strong>Schedule date</strong> to “assign” a ride leader to a specific date in advance of creating the ride page. This provides ride leaders with a view of available dates.</li>\r\n</ul></p>\r\n<p><strong>Ride coordinators and Ride leaders</strong>\r\n<ul>\r\n<li>Click <strong>Ride name</strong> to view the ride page.</li>\r\n<li>Click <strong>Operations</strong> to edit or clone the ride page. Ride leaders may edit their \"own\" page and save as Draft or Ready for Review.</li>\r\n</ul>\r\n</p>\r\n</details>"
           tokenize: false
       display_extenders: {  }
       path: ride_schedule

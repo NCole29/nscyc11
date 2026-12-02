@@ -121,7 +121,7 @@ third_party_settings:
                 settings:
                   view_mode: teaser
                 third_party_settings: {  }
-            weight: 3
+            weight: 4
             additional: {  }
           16e1a4af-cc4d-4c3d-8b11-425cc0605514:
             uuid: 16e1a4af-cc4d-4c3d-8b11-425cc0605514
@@ -164,7 +164,7 @@ third_party_settings:
                 settings:
                   link: false
                 third_party_settings: {  }
-            weight: 4
+            weight: 3
             additional: {  }
         third_party_settings: {  }
       -

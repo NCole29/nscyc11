@@ -161,9 +161,9 @@ class ClubForms {
                 $form['custom_message'] = [
                   '#type' => 'markup',
                   '#markup' => '<div class="messages messages--error">' . 
-                    t("DO NOT CLONE to add dates to this ride for the current year. Exit this form and edit the existing ride instead. 
-                      <br>You can add dates by extending the 'Ends on' date. <br>To add dates that do not follow the 
-                      standard recurring rule, please see HOW TO ADD AND EDIT RECURRING DATES.") .
+                    t("DO NOT CLONE to add dates to this ride for the current year, exit this form and EDIT the ride. 
+                      <br>Add dates by extending the 'Ends on' date. See HOW TO ADD AND EDIT RECURRING DATES for dates that do not follow a  
+                      standard recurring rule.<br>CLONING is okay to copy this ride for the next year.") .
                     '</div>',
                   '#weight' => -10, 
                 ];

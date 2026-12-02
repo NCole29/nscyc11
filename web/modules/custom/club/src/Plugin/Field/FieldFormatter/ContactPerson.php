@@ -76,13 +76,13 @@ class ContactPerson extends EntityReferenceFormatterBase implements ContainerFac
           ] 
         ];
         // 1. Build the URL object with query parameters
-        $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_form'], [
+        $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_person'], [
           'query' => [
             'uid' => $contact_id,
             'username' => $entity->label()
           ],
           'attributes' => [
-            'class' => ['webform-dialog', 'webform-dialog-normal'], // or webform-dialog-narrow / wide
+            'class' => ['webform-dialog', 'webform-dialog-normal'], 
           ],
         ]);
         $elements[$delta] = [

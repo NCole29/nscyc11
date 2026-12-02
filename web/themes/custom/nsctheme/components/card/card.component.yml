@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
-name: card_vertical
-description: Cards arranged vertically.
+name: card
+description: Cards, use with Responsive grid, 1 column
 props:
   type: object
   properties:

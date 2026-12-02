@@ -254,28 +254,6 @@ third_party_settings:
                 entity: layout_builder.entity
             weight: 10
             additional: {  }
-          f777fca9-ac74-45b1-9757-e67b698484bd:
-            uuid: f777fca9-ac74-45b1-9757-e67b698484bd
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_image'
-              label: Image
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: media_thumbnail
-                label: visually_hidden
-                settings:
-                  image_link: ''
-                  image_style: standard_16_9
-                  image_loading:
-                    attribute: lazy
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol

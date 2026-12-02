@@ -46,6 +46,9 @@ class ContactAdminMailbox extends EntityReferenceFormatterBase {
           '#type' => 'link',
           '#title' => $label,
           '#url' => $url,
+          '#cache' => [
+            'tags' => $entity->getCacheTags(),
+          ]
         ];  
       }
     }

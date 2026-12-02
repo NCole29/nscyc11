@@ -3,6 +3,8 @@
   Most colors are specified through the UI in nsctheme settings.
   Unless otherwise specified, custom CSS overrides the SOLO theme style.
   CSS is "mobile-first", see last section for desktop adjustments.
+
+  Se also /modules/custom/club/css/admin-custom.css
   ----------------------------------------------------------------------*/
 html,
 body {
@@ -11,6 +13,10 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: "Segoe UI", Arial, Roboto, Ubuntu, "Helvetica Neue", sans-serif !important;
+}
+
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+  color: #155295;
 }
 
 .field__label {
@@ -157,7 +163,7 @@ a:hover {
   width: 100%;
 }
 
- /* applied in views.view.club_route_blocks */
+ /* Applied in views.view.club_route_blocks */
 .w3-maps {
   display: inline-block!important;
 }
@@ -188,6 +194,12 @@ a:hover {
   margin: 0;
 }
 
+/* Hide recurring repeat rule on Rides > Recurring rides 
+   re: can't figure out how to replace it with custom rule when displaying teaser
+*/
+.node--view-mode-teaser2 .rule-text {
+  display: none;
+}
 
 /*------------------------------------------------------------------------------------------------------------
   BOTTOM CONTAINER - USED ONLY FOR RIDE BLOCKS (Join Our Club, First Time NSC Riders, NSC Ride Safety Culture)

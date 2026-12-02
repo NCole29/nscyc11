@@ -17,7 +17,7 @@ dependencies:
 id: club_statistics
 label: 'Club statistics'
 module: views
-description: ''
+description: 'Store end-of-year membership so annual membership by year is not calculated every time Membership Statistics is loaded.'
 tag: ''
 base_table: node_field_data
 base_field: nid

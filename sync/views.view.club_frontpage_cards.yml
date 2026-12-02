@@ -21,7 +21,7 @@ dependencies:
 id: club_frontpage_cards
 label: 'Club frontpage cards'
 module: views
-description: ''
+description: 'Frontpage events & announcements (SDC:card). Test page (SDC:card_row).'
 tag: ''
 base_table: node_field_data
 base_field: nid
@@ -829,7 +829,7 @@ display:
         - 'config:workflow_list'
   page_1:
     id: page_1
-    display_title: Page
+    display_title: Frontpage
     display_plugin: page
     position: 1
     display_options:
@@ -1200,7 +1200,7 @@ display:
       row:
         type: sdc_component
         options:
-          component_id: 'nsctheme:card_vertical'
+          component_id: 'nsctheme:card'
           props:
             heading:
               field: title
@@ -1229,6 +1229,7 @@ display:
         style: false
         row: false
         fields: false
+      display_description: 'SDC:card'
       display_comment: 'This is the home page, with blocks above and below. See Configuration > System > Basic Site Settings for home page setting.'
       display_extenders: {  }
       path: front
@@ -1256,7 +1257,7 @@ display:
         - 'config:workflow_list'
   page_3:
     id: page_3
-    display_title: Test2
+    display_title: Test
     display_plugin: page
     position: 1
     display_options:
@@ -1620,14 +1621,14 @@ display:
         type: grid_responsive
         options:
           grouping: {  }
-          columns: 1
+          columns: 3
           cell_min_width: 100
           grid_gutter: 10
           alignment: vertical
       row:
         type: sdc_component
         options:
-          component_id: 'nsctheme:card_vertical'
+          component_id: 'nsctheme:card_row'
           props:
             heading:
               field: title
@@ -1645,10 +1646,6 @@ display:
               field: field_location
               static: ''
               type: string
-            link:
-              field: ''
-              static: ''
-              type: string
           slots:
             content:
               field: field_summary
@@ -1656,7 +1653,7 @@ display:
         style: false
         row: false
         fields: false
-      display_description: ''
+      display_description: 'SDC:card_row'
       display_comment: 'This is the home page, with blocks above and below. See Configuration > System > Basic Site Settings for home page setting.'
       display_extenders: {  }
       path: test2

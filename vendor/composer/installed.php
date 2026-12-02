@@ -3,7 +3,7 @@
         'name' => 'drupal/recommended-project',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'a7dcb28b2853558b4223b301c91a634dad1f3e63',
+        'reference' => 'e697fbaa8af7d6305bfd9125a424401bb0d3c0f9',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -856,6 +856,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'drupal/editor_advanced_link' => array(
+            'pretty_version' => '2.3.4',
+            'version' => '2.3.4.0',
+            'reference' => '2.3.4',
+            'type' => 'drupal-module',
+            'install_path' => __DIR__ . '/../../web/modules/contrib/editor_advanced_link',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'drupal/entity_browser' => array(
             'pretty_version' => '2.18.0',
             'version' => '2.18.0.0',
@@ -1246,7 +1255,7 @@
         'drupal/recommended-project' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'a7dcb28b2853558b4223b301c91a634dad1f3e63',
+            'reference' => 'e697fbaa8af7d6305bfd9125a424401bb0d3c0f9',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

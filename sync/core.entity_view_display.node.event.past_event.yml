@@ -45,25 +45,6 @@ third_party_settings:
           context_mapping: {  }
           column_widths: 25-75
         components:
-          07a5591a-f84a-4d06-b55a-10c5b4dedbb9:
-            uuid: 07a5591a-f84a-4d06-b55a-10c5b4dedbb9
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_location'
-              label: Location
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: above
-                settings:
-                  view_mode: teaser
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
           362585ef-ee6a-4102-a725-7397290405c4:
             uuid: 362585ef-ee6a-4102-a725-7397290405c4
             region: second
@@ -79,26 +60,6 @@ third_party_settings:
                 type: text_default
                 label: hidden
                 settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
-          e98a5442-77b6-43ad-990c-32cc9e68ea4d:
-            uuid: e98a5442-77b6-43ad-990c-32cc9e68ea4d
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_date'
-              label: Date
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: datetime_default
-                label: above
-                settings:
-                  timezone_override: ''
-                  format_type: day_and_date
                 third_party_settings: {  }
             weight: 2
             additional: {  }
@@ -121,6 +82,45 @@ third_party_settings:
                   image_style: standard_16_9
                   image_loading:
                     attribute: lazy
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          e98a5442-77b6-43ad-990c-32cc9e68ea4d:
+            uuid: e98a5442-77b6-43ad-990c-32cc9e68ea4d
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_date'
+              label: Date
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: datetime_default
+                label: above
+                settings:
+                  timezone_override: ''
+                  format_type: day_and_date
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          07a5591a-f84a-4d06-b55a-10c5b4dedbb9:
+            uuid: 07a5591a-f84a-4d06-b55a-10c5b4dedbb9
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_location'
+              label: Location
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: above
+                settings:
+                  view_mode: teaser
                 third_party_settings: {  }
             weight: 1
             additional: {  }

@@ -2844,7 +2844,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: 'Gravel routes'
+      title: 'Route Library'
       fields:
         rwgps_id:
           id: rwgps_id
@@ -4075,7 +4075,7 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: 'Road routes'
+      title: 'Route Library'
       fields:
         rwgps_id:
           id: rwgps_id

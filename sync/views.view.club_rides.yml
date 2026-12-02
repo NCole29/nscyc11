@@ -18,7 +18,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Road rides'
+      title: 'Ride Library'
       fields:
         nid:
           id: nid
@@ -712,7 +712,7 @@ display:
               responsive: ''
             field_date_value:
               sortable: true
-              default_sort_order: asc
+              default_sort_order: desc
               align: ''
               separator: ''
               empty_column: false
@@ -795,7 +795,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<p>\"Ride date\" is the last day the ride appears on the calendar (and may be in the future).<br>\r\nClick Ride name to open the ride page. Click starting location to see the start on a Google map.</p>\r\n<p>Displaying @start - @end of @total</p>"
+          content: "<h5>A <strong>Ride</strong> is an event that offers one or more routes. </h5>\r\n<p>On this page, <strong>Ride date</strong> indicates the last date the ride appears on the calendar (and may be in the future)<br>\r\nClick a <strong>Ride name</strong> to open the ride page, or click the <strong>Starting location</strong> to view the location on Google maps.</p>\r\nTo search individual routes, view the <a href=\"/club-routes\">Route library.</a>\r\n<p>Displaying @start - @end of @total</p>"
       footer: {  }
       display_extenders: {  }
     cache_metadata:
@@ -811,8 +811,12 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: 'Gravel rides'
+      title: 'Ride Library'
+      cache:
+        type: none
+        options: {  }
       defaults:
+        cache: false
         title: false
       display_description: ''
       display_comment: "Data are displayed from a MySQL View (Unique rides), which includes one record per Ride name and the most recent date for that ride.\r\nIt was not possible to keep the \"last date\" when constructing the View through the UI."
@@ -840,6 +844,9 @@ display:
     display_plugin: page
     position: 1
     display_options:
+      cache:
+        type: none
+        options: {  }
       filters:
         activity_id:
           id: activity_id
@@ -968,6 +975,7 @@ display:
         groups:
           1: AND
       defaults:
+        cache: false
         filters: false
         filter_groups: false
         header: false
@@ -982,7 +990,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<p>\"Ride date\" is the last day the ride appears on the calendar (and may be in the future).<br>\r\nClick Ride name to open the ride page. Click starting location to see the start on a Google map.</p>\r\n<p>Displaying @start - @end of @total</p>"
+          content: "<h5>A <strong>Ride</strong> is an event that offers one or more routes. </h5>\r\n<p>On this page, <strong>Ride date</strong> indicates the last date the ride appears on the calendar (and may be in the future).<br>\r\nClick a <strong>Ride name</strong> to open the ride page, or click the <strong>Starting location</strong> to view the location on Google maps.</p>\r\nTo search individual routes, view the <a href=\"/club-routes\">Route Library.</a>\r\n<p>Displaying @start - @end of @total</p>"
       display_extenders: {  }
       path: all-rides/road
       menu:

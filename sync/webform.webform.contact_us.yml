@@ -2,6 +2,8 @@ uuid: f21780c7-bc4f-408d-813f-649d2e6f8fca
 langcode: en
 status: open
 dependencies:
+  module:
+    - club
   enforced:
     module:
       - webform
@@ -17,10 +19,9 @@ description: '<p>Send mail to nscyc.org mailboxes.</p>'
 categories:
   - User
 elements: |-
-  id:
+  mailbox_email:
     '#type': hidden
-    '#title': 'Topic ID'
-    '#default_value': '[current-page:query:id]'
+    '#title': 'Mailbox email'
   markup:
     '#type': webform_markup
     '#states':
@@ -55,8 +56,7 @@ elements: |-
       view:
         view_name: club_taxonomies
         display_name: mailboxes
-        arguments:
-          - '[current-page:query:mail_to]'
+        arguments: {  }
   name:
     '#type': textfield
     '#title': 'Your name'
@@ -287,7 +287,7 @@ handlers:
     settings:
       states:
         - completed
-      to_mail: '[webform_submission:values:send_to:raw]'
+      to_mail: '[webform_submission:values:mailbox_email:raw]'
       to_options:
         -
           value: 1
@@ -364,4 +364,13 @@ handlers:
       langcode: ''
       parameters: {  }
       debug: false
+  add_mailbox_email:
+    id: AddMailboxEmail
+    handler_id: add_mailbox_email
+    label: 'Add Mailbox Email'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 2
+    settings: {  }
 variants: {  }

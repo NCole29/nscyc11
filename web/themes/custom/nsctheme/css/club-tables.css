@@ -48,3 +48,37 @@ Default table style is solo-table and rows are not shaded.
 .schedule-table td:nth-child(3) {
   border-left: 1px solid gray;
 }
+
+/* Custom background color (light blue:#e1eafc or yellow:#FFFDD0) for the details component */
+.info-details {
+  background-color: #FFFDD0 !important;
+  border: 1px solid #9e9c9c;
+  font-size: 14px;
+  padding-left: 12px;
+  padding-right: 12px;
+  margin-bottom: 1rem;
+}
+.info-details summary {
+  margin: 1rem 0 1rem 0;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.info-details p {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.5rem !important;
+}
+.info-details blockquote {
+  padding-left: 0;
+}
+.info-details ul {
+  background-color: #FFFDD0 !important;
+}
+
+.info-details 
+:where(*) blockquote::before,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) blockquote::before {
+  width: 0;
+  height: 0;
+  border-radius: 0;
+}

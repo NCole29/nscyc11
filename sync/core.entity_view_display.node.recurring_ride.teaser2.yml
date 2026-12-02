@@ -101,7 +101,7 @@ third_party_settings:
                 settings:
                   view_mode: teaser
                 third_party_settings: {  }
-            weight: 2
+            weight: 4
             additional: {  }
           f8b6d9b7-b0e7-4351-b7d9-546c7c23c389:
             uuid: f8b6d9b7-b0e7-4351-b7d9-546c7c23c389
@@ -119,14 +119,25 @@ third_party_settings:
                 label: above
                 settings:
                   timezone_override: ''
-                  format: default
+                  format: day_and_date
                   force_chronological: false
                   add_classes: false
                   time_wrapper: false
+                  localize: false
+                  parts:
+                    start: start
+                    end: end
+                    duration: '0'
+                  duration:
+                    separator: ' | '
+                    unit: ''
+                    decimals: 2
+                    suffix: h
                   past_display: 0
                   upcoming_display: 1
                   show_next: true
-                  current_upcoming: true
+                  current_upcoming: false
+                  filter_parameter_key: date
                 third_party_settings: {  }
             weight: 0
             additional: {  }

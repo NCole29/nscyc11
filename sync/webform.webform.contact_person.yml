@@ -1,4 +1,4 @@
-uuid: fe97a783-c7ce-485d-81b1-0bbb57b4335a
+uuid: 235820c2-273a-4bfa-a5d5-7903f251f1d5
 langcode: en
 status: open
 dependencies:
@@ -13,8 +13,8 @@ close: null
 uid: 1
 template: false
 archive: false
-id: contact_form
-title: 'Contact form'
+id: contact_person
+title: 'Contact person'
 description: '<p>This replaces the deprecated Drupal core personal contact form.</p>'
 categories:
   - User

@@ -45,25 +45,6 @@ third_party_settings:
           context_mapping: {  }
           column_widths: 25-75
         components:
-          23c07aab-e50c-4b59-a176-10728cebad70:
-            uuid: 23c07aab-e50c-4b59-a176-10728cebad70
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_location'
-              label: Location
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: above
-                settings:
-                  view_mode: teaser
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
           f099611f-c56f-48f9-9737-69c34a38c70d:
             uuid: f099611f-c56f-48f9-9737-69c34a38c70d
             region: second
@@ -80,7 +61,7 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 0
+            weight: 2
             additional: {  }
           acec0288-6ed7-4050-b0bd-714571f21b09:
             uuid: acec0288-6ed7-4050-b0bd-714571f21b09
@@ -103,41 +84,7 @@ third_party_settings:
                   rel: '0'
                   target: '0'
                 third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          218b9e8d-04d7-4295-92a7-963860dc7990:
-            uuid: 218b9e8d-04d7-4295-92a7-963860dc7990
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_date'
-              label: Date
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: smartdate_default
-                label: above
-                settings:
-                  timezone_override: ''
-                  format: day_and_date
-                  force_chronological: false
-                  add_classes: false
-                  time_wrapper: false
-                  localize: false
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
-          4b8d3900-2b26-49df-95f4-197505dcf547:
-            uuid: 4b8d3900-2b26-49df-95f4-197505dcf547
-            region: first
-            configuration:
-              id: 'extra_field_block:node:event:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 4
+            weight: 3
             additional: {  }
           e2c2d957-28b1-4964-8928-7f4dcd116e30:
             uuid: e2c2d957-28b1-4964-8928-7f4dcd116e30
@@ -182,7 +129,50 @@ third_party_settings:
                     class:
                       - button
                 third_party_settings: {  }
-            weight: 5
+            weight: 4
+            additional: {  }
+          218b9e8d-04d7-4295-92a7-963860dc7990:
+            uuid: 218b9e8d-04d7-4295-92a7-963860dc7990
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_date'
+              label: Date
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: smartdate_default
+                label: above
+                settings:
+                  timezone_override: ''
+                  format: day_and_date
+                  force_chronological: false
+                  add_classes: false
+                  time_wrapper: false
+                  localize: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          23c07aab-e50c-4b59-a176-10728cebad70:
+            uuid: 23c07aab-e50c-4b59-a176-10728cebad70
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_location'
+              label: Location
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: above
+                settings:
+                  view_mode: teaser
+                third_party_settings: {  }
+            weight: 1
             additional: {  }
         third_party_settings: {  }
       -

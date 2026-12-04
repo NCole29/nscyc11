@@ -11,3 +11,5 @@ phpstan.neon
 recipes/
 vendor/
 web/
+# drupal/ai_best_practices: per-developer settings, see its README
+/ai_best_practices.yaml

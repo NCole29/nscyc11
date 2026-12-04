@@ -22,6 +22,50 @@ need for complicated template files.
 **Note:** it's the responsibility of the View maintainer to ensure that the fields
 being mapped to properties contain compatible data.
 
+## Providing values from a style plugin
+
+Some values belong to the whole display rather than each row, and are naturally
+configured on the view's style plugin. A style plugin can offer its own sources
+in the prop and slot drop-downs by implementing
+`Drupal\views_row_sdc\ComponentRowSourceInterface`:
+
+```php
+use Drupal\views\Plugin\views\style\StylePluginBase;
+use Drupal\views\ResultRow;
+use Drupal\views_row_sdc\ComponentRowSourceInterface;
+
+class CalendarStyle extends StylePluginBase implements ComponentRowSourceInterface {
+
+  public function getComponentRowSources(string $component_id, string $name, array $schema): array {
+    // Only offer the image for object props. Slot definitions have no type.
+    if (($schema['type'] ?? NULL) === 'object') {
+      return ['closed_image' => $this->t('Closed door image')];
+    }
+    return [];
+  }
+
+  public function getComponentRowSourceValue(string $key, ResultRow $row): mixed {
+    return match ($key) {
+      'closed_image' => $this->buildClosedImage(),
+      default => NULL,
+    };
+  }
+
+}
+```
+
+- Sources are listed in an option group labelled with the style plugin's
+  title, and stored as `style:<key>`. Keys must not contain `:`.
+- Use `$component_id`, `$name` and `$schema` to offer only sources that suit
+  the prop's type.
+- Scalar values get the same type handling as field values (boolean, integer,
+  number, string). Arrays and objects are passed to props as is.
+- For slots, a render array is used as is, and anything else is output as
+  markup.
+- Returning `NULL` leaves the prop or slot unset, so the component's default
+  applies. The same happens if the display is switched to a style plugin that
+  doesn't implement the interface.
+
 ## Additional Requirements
 
 This module has no additional requirements, but you do need to have some Single

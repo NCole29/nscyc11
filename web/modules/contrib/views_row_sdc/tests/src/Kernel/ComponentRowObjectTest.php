@@ -54,7 +54,7 @@ final class ComponentRowObjectTest extends KernelTestBase {
     $this->installEntitySchema('file');
     $this->installEntitySchema('field_storage_config');
     $this->installEntitySchema('field_config');
-    $this->installConfig(['field']);
+    $this->installConfig(['system', 'field']);
     $this->installEntitySchema('view');
     $this->installSchema('file', ['file_usage']);
 

@@ -1,9 +1,11 @@
 <?php
 
+namespace Drupal\Tests\views_row_sdc\Unit;
+
 use Drupal\Core\Theme\ComponentPluginManager;
 use Drupal\views_row_sdc\Plugin\views\row\ComponentRow;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -12,9 +14,10 @@ use PHPUnit\Framework\Attributes\Group;
  * Unit test of boolean function.
  */
 #[CoversClass(ComponentRow::class)]
-#[CoversFunction('booleanProp')]
-#[CoversFunction('integerProp')]
-#[CoversFunction('stringProp')]
+#[CoversMethod(ComponentRow::class, 'booleanProp')]
+#[CoversMethod(ComponentRow::class, 'integerProp')]
+#[CoversMethod(ComponentRow::class, 'numberProp')]
+#[CoversMethod(ComponentRow::class, 'stringProp')]
 class ComponentRowPropTest extends TestCase {
 
   /**
@@ -85,6 +88,36 @@ class ComponentRowPropTest extends TestCase {
       ['no value', 0],
       ['', 0],
       [' 15 ', 15],
+    ];
+  }
+
+  /**
+   * Test number function returns expected values.
+   */
+  #[Group('views_row_sdc')]
+  #[DataProvider('numberProvider')]
+  public function testNumberProp($input, $expected) {
+    // Get ComponentRow class and call numberProp through reflection.
+    $plugin = $this->getPluginClass();
+    $numberProp = new \ReflectionMethod($plugin, 'numberProp');
+    $actual = $numberProp->invokeArgs($plugin, [$input]);
+    $this->assertSame($expected, $actual);
+  }
+
+  /**
+   * Test values for calling number function.
+   */
+  public static function numberProvider(): array {
+    return [
+      ['2.5', 2.5],
+      ['3', 3.0],
+      ['-0.25', -0.25],
+      ['1e3', 1000.0],
+      [' 7.5 ', 7.5],
+      ['<span>1.5</span>', 1.5],
+      ['0', 0.0],
+      ['cheap', 0.0],
+      ['', 0.0],
     ];
   }
 

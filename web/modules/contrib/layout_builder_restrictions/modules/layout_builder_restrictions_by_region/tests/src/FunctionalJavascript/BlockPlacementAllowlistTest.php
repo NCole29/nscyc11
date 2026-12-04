@@ -213,7 +213,8 @@ class BlockPlacementAllowlistTest extends LayoutBuilderRestrictionsTestBase {
     $this->assertNotEmpty($assert_session->waitForText('Two column'));
     $this->clickLink('Two column');
     $this->assertNotEmpty($assert_session->waitForText('Configure section'));
-    $element = $page->find('xpath', '//*[contains(@class, "ui-dialog-off-canvas")]//*[starts-with(@id,"edit-actions-submit--")]');
+    $element = $assert_session->waitForElementVisible('css', '.ui-dialog-off-canvas [id^="edit-actions-submit--"]');
+    $this->assertNotEmpty($element);
     $element->click();
     $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.ui-dialog-off-canvas'));
     // Select 'Add block' link in First region.
@@ -466,8 +467,10 @@ class BlockPlacementAllowlistTest extends LayoutBuilderRestrictionsTestBase {
     $this->assertNotEmpty($assert_session->waitForLink('Three column'));
     $this->clickLink('Three column');
     $this->assertNotEmpty($assert_session->waitForText('Configure section'));
-    $element = $page->find('xpath', '//*[contains(@class, "ui-dialog-off-canvas")]//*[starts-with(@id,"edit-actions-submit--")]');
+    $element = $assert_session->waitForElementVisible('css', '.ui-dialog-off-canvas [id^="edit-actions-submit--"]');
+    $this->assertNotEmpty($element);
     $element->click();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.ui-dialog-off-canvas'));
     $this->assertNotEmpty($assert_session->waitForText('Save'));
     $page->pressButton('Save');
 

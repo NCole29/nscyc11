@@ -1,0 +1,7 @@
+views.style.views_row_sdc_test_source:
+  type: views_style
+  label: 'Component source test'
+  mapping:
+    heading:
+      type: label
+      label: 'Heading'

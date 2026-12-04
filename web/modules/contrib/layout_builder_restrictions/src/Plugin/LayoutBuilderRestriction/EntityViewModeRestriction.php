@@ -116,7 +116,7 @@ class EntityViewModeRestriction extends LayoutBuilderRestrictionBase {
             $category = 'Custom block types';
             $delta_exploded = explode(':', $delta);
             $uuid = $delta_exploded[1];
-            $delta = $content_block_types_by_uuid[$uuid];
+            $delta = $content_block_types_by_uuid[$uuid] ?? $delta;
           }
         }
         if (in_array($category, $restricted_categories)) {

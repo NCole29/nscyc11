@@ -1,0 +1,45 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Static Card
+description: A card for testing static values in Views Row SDC module.
+status: experimental
+props:
+  type: object
+  additionalProperties: false
+  properties:
+    title:
+      type: string
+      title: Title
+      description: Title of the card.
+      examples: ['An example title']
+    subtitle:
+      type: [string, 'null']
+      title: Subtitle
+      description: Optional subtitle, which may be null.
+    tagline:
+      type: string
+      title: Tagline
+      description: Unconstrained string, which may be empty.
+    code:
+      type: string
+      title: Code
+      description: Short upper case code.
+      maxLength: 5
+      pattern: '^[A-Z]+$'
+    count:
+      type: integer
+      title: Count
+      description: The available count.
+    price:
+      type: number
+      title: Price
+      description: The price.
+    ratio:
+      type: string
+      title: Ratio
+      enum: ['16:9', '4:3']
+      description: Aspect ratio, with colons in the enum values.
+slots:
+  body:
+    title: Body
+    description: Body of the card.

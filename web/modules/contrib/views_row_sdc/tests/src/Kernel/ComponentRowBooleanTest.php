@@ -172,8 +172,8 @@ final class ComponentRowBooleanTest extends KernelTestBase {
     // Assert form values.
     $this->assertArrayHasKey('component_id', $form);
     $this->assertEquals('views_row_sdc_test:boolean_card', $form['component_id']['#default_value']);
-    $this->assertEquals('field:name', $form['sdc_wrapper']['props']['title']['#default_value']);
-    $this->assertEquals('field:flag', $form['sdc_wrapper']['props']['flag']['#default_value']);
+    $this->assertEquals('field:name', $form['sdc_wrapper']['props']['title']['source']['#default_value']);
+    $this->assertEquals('field:flag', $form['sdc_wrapper']['props']['flag']['source']['#default_value']);
   }
 
   /**
@@ -198,8 +198,8 @@ final class ComponentRowBooleanTest extends KernelTestBase {
         'component_id' => 'views_row_sdc_test:boolean_card',
         'sdc_wrapper' => [
           'props' => [
-            'title' => 'field:flag',
-            'flag' => 'field:name',
+            'title' => ['source' => 'field:flag'],
+            'flag' => ['source' => 'field:name'],
           ],
         ],
       ],
@@ -211,8 +211,20 @@ final class ComponentRowBooleanTest extends KernelTestBase {
 
     // Assert plugin options saved.
     $this->assertEquals('views_row_sdc_test:boolean_card', $row_plugin->options['component_id']);
-    $this->assertEquals(['field' => 'flag', 'static' => '', 'type' => 'string'], $row_plugin->options['props']['title']);
-    $this->assertEquals(['field' => 'name', 'static' => '', 'type' => 'boolean'], $row_plugin->options['props']['flag']);
+    $this->assertEquals([
+      'source' => 'field',
+      'field' => 'flag',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+    ], $row_plugin->options['props']['title']);
+    $this->assertEquals([
+      'source' => 'field',
+      'field' => 'name',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'boolean',
+    ], $row_plugin->options['props']['flag']);
   }
 
   /**
@@ -237,8 +249,8 @@ final class ComponentRowBooleanTest extends KernelTestBase {
         'component_id' => 'views_row_sdc_test:boolean_card',
         'sdc_wrapper' => [
           'props' => [
-            'title' => 'field:name',
-            'flag' => 'static:1',
+            'title' => ['source' => 'field:name'],
+            'flag' => ['source' => 'static:1'],
           ],
         ],
       ],
@@ -250,8 +262,20 @@ final class ComponentRowBooleanTest extends KernelTestBase {
 
     // Assert plugin options saved.
     $this->assertEquals('views_row_sdc_test:boolean_card', $row_plugin->options['component_id']);
-    $this->assertEquals(['field' => 'name', 'static' => '', 'type' => 'string'], $row_plugin->options['props']['title']);
-    $this->assertEquals(['field' => '', 'static' => '1', 'type' => 'boolean'], $row_plugin->options['props']['flag']);
+    $this->assertEquals([
+      'source' => 'field',
+      'field' => 'name',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+    ], $row_plugin->options['props']['title']);
+    $this->assertEquals([
+      'source' => 'static',
+      'field' => '',
+      'static' => '1',
+      'static_text' => '',
+      'type' => 'boolean',
+    ], $row_plugin->options['props']['flag']);
   }
 
   /**
@@ -276,8 +300,8 @@ final class ComponentRowBooleanTest extends KernelTestBase {
         'component_id' => 'views_row_sdc_test:boolean_card',
         'sdc_wrapper' => [
           'props' => [
-            'title' => 'field:name',
-            'flag' => '',
+            'title' => ['source' => 'field:name'],
+            'flag' => ['source' => ''],
           ],
         ],
       ],
@@ -289,9 +313,21 @@ final class ComponentRowBooleanTest extends KernelTestBase {
 
     // Assert plugin options saved.
     $this->assertEquals('views_row_sdc_test:boolean_card', $row_plugin->options['component_id']);
-    $this->assertEquals(['field' => 'name', 'static' => '', 'type' => 'string'], $row_plugin->options['props']['title']);
+    $this->assertEquals([
+      'source' => 'field',
+      'field' => 'name',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+    ], $row_plugin->options['props']['title']);
     // None selected for "flag". Both field and static should be blank.
-    $this->assertEquals(['field' => '', 'static' => '', 'type' => 'boolean'], $row_plugin->options['props']['flag']);
+    $this->assertEquals([
+      'source' => '',
+      'field' => '',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'boolean',
+    ], $row_plugin->options['props']['flag']);
   }
 
 }

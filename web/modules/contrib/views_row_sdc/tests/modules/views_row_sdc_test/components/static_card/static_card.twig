@@ -1,0 +1,29 @@
+{%
+  set classes = [
+    'card',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  <div class="title">Title: {{ title }}</div>
+  {% if subtitle is not null %}
+    <div class="subtitle">Subtitle: [{{ subtitle }}]</div>
+  {% endif %}
+  {% if tagline is not null %}
+    <div class="tagline">Tagline: [{{ tagline }}]</div>
+  {% endif %}
+  {% if code %}
+    <div class="code">Code: {{ code }}</div>
+  {% endif %}
+  {% if count is not null %}
+    <div class="count">Count: {{ count }}</div>
+  {% endif %}
+  {% if price is not null %}
+    <div class="price">Price: {{ price }}</div>
+  {% endif %}
+  {% if ratio %}
+    <div class="ratio">Ratio: {{ ratio }}</div>
+  {% endif %}
+  {% if body %}
+    <div class="body">Body: {{ body }}</div>
+  {% endif %}
+</div>

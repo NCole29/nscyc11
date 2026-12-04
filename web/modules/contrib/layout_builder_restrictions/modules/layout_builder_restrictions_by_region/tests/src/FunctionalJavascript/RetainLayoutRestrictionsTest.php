@@ -33,7 +33,7 @@ class RetainLayoutRestrictionsTest extends WebDriverTestBase {
    *
    * @var string
    */
-  protected $defaultTheme = 'olivero';
+  protected $defaultTheme = 'stark';
 
   /**
    * {@inheritdoc}
@@ -107,7 +107,7 @@ class RetainLayoutRestrictionsTest extends WebDriverTestBase {
     $page->checkField('layout[enabled]');
     $page->checkField('layout[allow_custom]');
     $page->pressButton('Save');
-    $assert_session->linkExists('Manage layout');
+    $this->assertNotNull($assert_session->waitForLink('Manage layout'));
 
     // Allow One Column Layout, with all-region restriction.
     $this->drupalGet("$field_ui_prefix/display/default");
@@ -121,14 +121,15 @@ class RetainLayoutRestrictionsTest extends WebDriverTestBase {
     $element->click();
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-onecol-table"]/tbody/tr[@data-region="all_regions"]//a');
     $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Allowed blocks'));
+
     // Set 'Content' fields category to be restricted.
-    $element = $page->find('xpath', '//*[contains(@class, "form-item-allowed-blocks-content-fields-restriction")]/input[@value="restrict_all"]');
+    $element = $assert_session->waitForElementVisible('css', '#drupal-modal .form-item-allowed-blocks-content-fields-restriction input[value="restrict_all"]');
+    $this->assertNotNull($element, 'The modal contains the content field restriction.');
     $element->click();
-    $element = $page->find('xpath', '//*[starts-with(@id,"edit-submit--")]');
-    $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Save'));
+    $assert_session->elementExists('css', '#drupal-modal')->pressButton('Save');
+    $assert_session->assertWaitOnAjaxRequest();
     $page->pressButton('Save');
+    $this->assertTrue($assert_session->waitForText('Your settings have been saved.'));
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-onecol"]/summary');
     $element->click();
     $assert_session->elementNotContains('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-onecol-table"]/tbody/tr[@data-region="all_regions"]', 'Unrestricted');

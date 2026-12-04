@@ -3,6 +3,7 @@
 namespace Drupal\coffee\Controller;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Access\AccessManagerInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Controller\ControllerBase;
@@ -142,6 +143,11 @@ class CoffeeController extends ControllerBase {
     $commands = $this->moduleHandler()->invokeAll('coffee_commands');
 
     if (!empty($commands)) {
+      foreach ($commands as &$command) {
+        $command['label'] = Html::escape($command['label']);
+        $command['value'] = UrlHelper::stripDangerousProtocols($command['value']);
+      }
+      unset($command);
       $output = array_merge($output, $commands);
     }
 

@@ -203,8 +203,10 @@ class BlockPlacementDenylistTest extends LayoutBuilderRestrictionsTestBase {
     $this->navigateToNodeLayout($node_id);
     // Remove default one-column layout and replace with two-column layout.
     $this->clickLink('Remove Section 1');
-    $this->assertNotEmpty($assert_session->waitForText('Remove'));
-    $page->pressButton('Remove');
+    $button = $assert_session->waitForButton('Remove');
+    $this->assertNotEmpty($button);
+    $button->press();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.layout-builder-remove-section.confirmation'));
     $page->pressButton('Save');
     $this->navigateToNodeLayout($node_id);
     $this->assertNotEmpty($assert_session->waitForLink('Add section'));
@@ -212,7 +214,8 @@ class BlockPlacementDenylistTest extends LayoutBuilderRestrictionsTestBase {
     $this->assertNotEmpty($assert_session->waitForLink('Two column'));
     $this->clickLink('Two column');
     $this->assertNotEmpty($assert_session->waitForText('Configure section'));
-    $element = $page->find('xpath', '//*[contains(@class, "ui-dialog-off-canvas")]//*[starts-with(@id,"edit-actions-submit--")]');
+    $element = $assert_session->waitForElementVisible('css', '.ui-dialog-off-canvas [id^="edit-actions-submit--"]');
+    $this->assertNotEmpty($element);
     $element->click();
     $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.ui-dialog-off-canvas'));
 
@@ -409,9 +412,13 @@ class BlockPlacementDenylistTest extends LayoutBuilderRestrictionsTestBase {
     $element->click();
     $this->assertNotEmpty($assert_session->waitForText('Allowed blocks'));
 
-    // System blocks are disallowed.
-    $element = $page->find('xpath', '//*[starts-with(@id, "edit-allowed-blocks-system-restriction-allowlisted--")]');
+    // System blocks are disallowed. Wait for the control in the modal and
+    // bring it into view before WebDriver moves the pointer to it.
+    $locator = '#drupal-modal input[id^="edit-allowed-blocks-system-restriction-allowlisted--"]';
+    $element = $assert_session->waitForElementVisible('css', $locator);
     $this->assertNotEmpty($element);
+    $selector = json_encode($locator, JSON_THROW_ON_ERROR);
+    $this->getSession()->executeScript("document.querySelector($selector).scrollIntoView({behavior: 'instant', block: 'center'});");
     $element->click();
     $element = $page->find('xpath', '//*[starts-with(@id,"edit-submit--")]');
     $element->click();
@@ -489,8 +496,10 @@ class BlockPlacementDenylistTest extends LayoutBuilderRestrictionsTestBase {
     $this->assertNotEmpty($assert_session->waitForLink('Three column'));
     $this->clickLink('Three column');
     $this->assertNotEmpty($assert_session->waitForText('Configure section'));
-    $element = $page->find('xpath', '//*[contains(@class, "ui-dialog-off-canvas")]//*[starts-with(@id,"edit-actions-submit--")]');
+    $element = $assert_session->waitForElementVisible('css', '.ui-dialog-off-canvas [id^="edit-actions-submit--"]');
+    $this->assertNotEmpty($element);
     $element->click();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.ui-dialog-off-canvas'));
     $this->assertNotEmpty($assert_session->waitForText('Save'));
     $page->pressButton('Save');
 
@@ -535,7 +544,7 @@ class BlockPlacementDenylistTest extends LayoutBuilderRestrictionsTestBase {
     $element->click();
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-twocol-section-table"]/tbody/tr[@data-region="all_regions"]//a');
     $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Allowed blocks'));
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', '#drupal-modal .form-item-allowed-blocks-content-fields-restriction input'));
 
     $assert_session->checkboxChecked('Allow all existing & new Content fields blocks.');
     $assert_session->checkboxNotChecked('Restrict specific Content fields blocks:');

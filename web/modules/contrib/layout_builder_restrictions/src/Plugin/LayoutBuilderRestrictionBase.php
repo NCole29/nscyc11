@@ -6,6 +6,7 @@ use Drupal\Component\Plugin\PluginBase;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\layout_builder\SectionStorageInterface;
 use Drupal\layout_builder_restrictions\Traits\PluginHelperTrait;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Base class for Layout builder restriction plugin plugins.
@@ -13,6 +14,13 @@ use Drupal\layout_builder_restrictions\Traits\PluginHelperTrait;
 abstract class LayoutBuilderRestrictionBase extends PluginBase implements LayoutBuilderRestrictionInterface, ContainerFactoryPluginInterface {
 
   use PluginHelperTrait;
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+    return new static($configuration, $plugin_id, $plugin_definition);
+  }
 
   /**
    * Alter the block definitions.

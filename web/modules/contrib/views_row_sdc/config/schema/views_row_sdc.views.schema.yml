@@ -12,15 +12,28 @@ views.row.sdc_component:
         type: mapping
         label: 'Prop field and type'
         mapping:
+          source:
+            type: string
+            label: 'Source: field, static, style, text, empty, null, or blank if unmapped'
           field:
             type: string
             label: 'Property field name, or blank for static'
           static:
             type: string
-            label: 'The static prop value, or blank if field mapped'
+            label: 'The static enum or boolean value, or blank if not used'
+          style:
+            type: string
+            label: 'Source key provided by the style plugin'
+          static_text:
+            type: string
+            label: 'Static text value, or blank if not used'
+            translatable: true
           type:
             type: string
             label: 'Property type'
+          nullable:
+            type: boolean
+            label: 'Whether the property accepts null'
           enum:
             type: sequence
             label: 'Array of enum options'
@@ -34,6 +47,16 @@ views.row.sdc_component:
         type: mapping
         label: 'Slot field'
         mapping:
+          source:
+            type: string
+            label: 'Source: field, style, text, or blank if unmapped'
           field:
             type: string
             label: 'Slot field name'
+          style:
+            type: string
+            label: 'Source key provided by the style plugin'
+          static_text:
+            type: string
+            label: 'Static text value, or blank if not used'
+            translatable: true

@@ -193,10 +193,14 @@ final class ComponentRowTest extends KernelTestBase {
     $this->assertArrayHasKey('sdc_wrapper', $form);
     $this->assertArrayHasKey('props', $form['sdc_wrapper']);
     $this->assertArrayHasKey('flag', $form['sdc_wrapper']['props']);
-    $this->assertArrayHasKey('#options', $form['sdc_wrapper']['props']['flag']);
-    $this->assertArrayHasKey('field:name', $form['sdc_wrapper']['props']['flag']['#options']);
-    $this->assertArrayHasKey('static:1', $form['sdc_wrapper']['props']['flag']['#options']);
-    $this->assertArrayHasKey('static:0', $form['sdc_wrapper']['props']['flag']['#options']);
+    $this->assertArrayHasKey('#options', $form['sdc_wrapper']['props']['flag']['source']);
+    // Options are grouped into static values and fields.
+    $options = $form['sdc_wrapper']['props']['flag']['source']['#options'];
+    $this->assertSame(['Static values', 'Fields'], array_keys($options));
+    $this->assertArrayHasKey('field:name', $options['Fields']);
+    // Booleans list True/False only, with no free-text static value.
+    $this->assertSame(['static:1', 'static:0'], array_keys($options['Static values']));
+    $this->assertArrayNotHasKey('value', $form['sdc_wrapper']['props']['flag']);
   }
 
   /**
@@ -234,16 +238,18 @@ final class ComponentRowTest extends KernelTestBase {
     $this->assertArrayHasKey('sdc_wrapper', $form);
     $this->assertArrayHasKey('props', $form['sdc_wrapper']);
     $this->assertArrayHasKey('alignment', $form['sdc_wrapper']['props']);
-    $this->assertArrayHasKey('#options', $form['sdc_wrapper']['props']['alignment']);
-    $this->assertArrayHasKey('field:name', $form['sdc_wrapper']['props']['alignment']['#options']);
-    // Check alignment keys and values.
-    $this->assertArrayHasKey('static:lawful', $form['sdc_wrapper']['props']['alignment']['#options']);
-    $this->assertEquals('Totally Lawful', $form['sdc_wrapper']['props']['alignment']['#options']['static:lawful']);
-    $this->assertArrayHasKey('static:neutral', $form['sdc_wrapper']['props']['alignment']['#options']);
-    $this->assertEquals('Absolutely Neutral', $form['sdc_wrapper']['props']['alignment']['#options']['static:neutral']);
-    $this->assertArrayHasKey('static:chaotic', $form['sdc_wrapper']['props']['alignment']['#options']);
+    $this->assertArrayHasKey('#options', $form['sdc_wrapper']['props']['alignment']['source']);
+    // Options are grouped into static values and fields.
+    $options = $form['sdc_wrapper']['props']['alignment']['source']['#options'];
+    $this->assertSame(['Static values', 'Fields'], array_keys($options));
+    $this->assertArrayHasKey('field:name', $options['Fields']);
+    // Check alignment keys and values. Enums have no free-text static value.
+    $this->assertSame(['static:lawful', 'static:neutral', 'static:chaotic'], array_keys($options['Static values']));
+    $this->assertEquals('Totally Lawful', $options['Static values']['static:lawful']);
+    $this->assertEquals('Absolutely Neutral', $options['Static values']['static:neutral']);
     // Note chaotic has no descriptive text.
-    $this->assertEquals('chaotic', $form['sdc_wrapper']['props']['alignment']['#options']['static:chaotic']);
+    $this->assertEquals('chaotic', $options['Static values']['static:chaotic']);
+    $this->assertArrayNotHasKey('value', $form['sdc_wrapper']['props']['alignment']);
   }
 
   /**
@@ -301,9 +307,9 @@ final class ComponentRowTest extends KernelTestBase {
     $this->assertArrayHasKey('sdc_wrapper', $form);
     $this->assertArrayHasKey('props', $form['sdc_wrapper']);
     $this->assertArrayHasKey('title', $form['sdc_wrapper']['props']);
-    $this->assertEquals('field:name', $form['sdc_wrapper']['props']['title']['#default_value']);
-    $this->assertEquals('field:bio', $form['sdc_wrapper']['props']['subtitle']['#default_value']);
-    $this->assertEquals('field:image', $form['sdc_wrapper']['slots']['media']['#default_value']);
+    $this->assertEquals('field:name', $form['sdc_wrapper']['props']['title']['source']['#default_value']);
+    $this->assertEquals('field:bio', $form['sdc_wrapper']['props']['subtitle']['source']['#default_value']);
+    $this->assertEquals('field:image', $form['sdc_wrapper']['slots']['media']['source']['#default_value']);
   }
 
   /**

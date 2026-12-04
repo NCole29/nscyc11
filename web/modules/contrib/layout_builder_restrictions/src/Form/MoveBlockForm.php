@@ -24,15 +24,12 @@ class MoveBlockForm extends MoveBlockFormCore {
     $to_region = $this->getSelectedRegion($form_state);
     $to_delta = $this->getSelectedDelta($form_state);
     $from_delta = $this->delta;
-    // $original_section = $this->sectionStorage->getSection($from_delta);
-    // $component = $original_section->getComponent($this->uuid);
-    // Retrieve defined Layout Builder Restrictions plugins.
+    // Use the same enabled plugins and order as drag-and-drop moves.
     // @phpstan-ignore-line
     $layout_builder_restrictions_manager = \Drupal::service('plugin.manager.layout_builder_restriction');
-    $restriction_definitions = $layout_builder_restrictions_manager->getDefinitions();
-    foreach ($restriction_definitions as $restriction_definition) {
-      // @todo respect ordering of plugins (see #3045266)
-      $plugin_instance = $layout_builder_restrictions_manager->createInstancE($restriction_definition['id']);
+    $restriction_plugins = $layout_builder_restrictions_manager->getSortedPlugins();
+    foreach (array_keys($restriction_plugins) as $id) {
+      $plugin_instance = $layout_builder_restrictions_manager->createInstance($id);
       $block_status = $plugin_instance->blockAllowedinContext($this->sectionStorage, $from_delta, $to_delta, $to_region, $this->uuid, NULL);
       if ($block_status !== TRUE) {
         $form_state->setErrorByName('region', $block_status);

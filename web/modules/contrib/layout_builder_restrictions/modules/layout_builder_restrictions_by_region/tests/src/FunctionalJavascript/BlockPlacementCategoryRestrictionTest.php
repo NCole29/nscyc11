@@ -84,6 +84,9 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     $assert_session = $this->assertSession();
     $page = $this->getSession()->getPage();
     $field_ui_prefix = 'admin/structure/types/manage/bundle_with_section_field';
+    $restriction_form_selector = '#drupal-modal form[id^="layout-builder-by-region-allowed-blocks"]';
+    $content_fields_option = $restriction_form_selector . ' input[name="allowed_blocks[Content fields][restriction]"][value="all"]';
+    $inline_blocks_option = $restriction_form_selector . ' input[name="allowed_blocks[Inline blocks][restriction]"][value="all"]';
 
     // From the manage display page, go to manage the layout.
     $this->drupalGet("$field_ui_prefix/display/default");
@@ -123,13 +126,13 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     $element->click();
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-onecol-table"]/tbody/tr[@data-region="all_regions"]//a');
     $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Allowed blocks'));
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', $content_fields_option));
     // Set 'Content' fields category to be restricted.
     $element = $page->find('xpath', '//*[contains(@class, "form-item-allowed-blocks-content-fields-restriction")]/input[@value="restrict_all"]');
     $element->click();
-    $element = $page->find('xpath', '//*[starts-with(@id,"edit-submit--")]');
-    $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Save'));
+    $element = $assert_session->elementExists('css', $restriction_form_selector . ' input[type="submit"]');
+    $element->press();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', $restriction_form_selector));
     $page->pressButton('Save');
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-onecol"]/summary');
     $element->click();
@@ -138,8 +141,10 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     $this->clickLink('Manage layout');
     // Remove default one-column layout and replace with two-column layout.
     $this->clickLink('Remove Section 1');
-    $this->assertNotEmpty($assert_session->waitForText('Remove'));
-    $page->pressButton('Remove');
+    $remove_button = $assert_session->waitForElementVisible('css', '#drupal-off-canvas input[type="submit"][value="Remove"]');
+    $this->assertNotNull($remove_button);
+    $remove_button->press();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.layout-builder-remove-section.confirmation'));
     $page->pressButton('Save layout');
     $this->assertNotEmpty($assert_session->waitForText('Manage layout'));
     $this->clickLink('Manage layout');
@@ -180,7 +185,7 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     $element->click();
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-twocol-section-table"]/tbody/tr[@data-region="first"]//a');
     $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Allowed blocks'));
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', $content_fields_option));
 
     // Impose Custom Block type restrictions.
     $assert_session->checkboxChecked('Allow all existing & new Content fields blocks.');
@@ -194,9 +199,9 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     // Set block types category to be restricted.
     $element = $page->find('xpath', '//*[contains(@class, "form-item-allowed-blocks-custom-block-types-restriction")]/input[@value="restrict_all"]');
     $element->click();
-    $element = $page->find('xpath', '//*[starts-with(@id,"edit-submit--")]');
-    $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Save'));
+    $element = $assert_session->elementExists('css', $restriction_form_selector . ' input[type="submit"]');
+    $element->press();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', $restriction_form_selector));
     $page->pressButton('Save');
 
     $this->drupalGet("$field_ui_prefix/display/default");
@@ -232,7 +237,7 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     $element->click();
     $element = $page->find('xpath', '//*[@id="edit-layout-builder-restrictions-allowed-blocks-by-layout-layout-twocol-section-table"]/tbody/tr[@data-region="first"]//a');
     $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Allowed blocks'));
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', $inline_blocks_option));
 
     // Impose Custom Block type restrictions.
     $assert_session->checkboxChecked('Allow all existing & new Inline blocks blocks.');
@@ -241,9 +246,9 @@ class BlockPlacementCategoryRestrictionTest extends LayoutBuilderRestrictionsTes
     // Set Inline blocks category to be restricted.
     $element = $page->find('xpath', '//*[contains(@class, "form-item-allowed-blocks-inline-blocks-restriction")]/input[@value="restrict_all"]');
     $element->click();
-    $element = $page->find('xpath', '//*[starts-with(@id,"edit-submit--")]');
-    $element->click();
-    $this->assertNotEmpty($assert_session->waitForText('Save'));
+    $element = $assert_session->elementExists('css', $restriction_form_selector . ' input[type="submit"]');
+    $element->press();
+    $this->assertNotEmpty($assert_session->waitForElementRemoved('css', $restriction_form_selector));
     $page->pressButton('Save');
 
     $this->drupalGet("$field_ui_prefix/display/default");

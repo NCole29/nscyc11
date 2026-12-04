@@ -201,8 +201,195 @@ class RowSettingsUpdateTest extends WebDriverTestBase {
     // Confirm prop and slot mappings stored correctly.
     $this->assertEquals('title', $options['props']['title']['field']);
     $this->assertEquals('string', $options['props']['title']['type']);
-    $this->assertNotContains('subtitle', $options['props']);
+    // Subtitle was left as "- None -", so is stored as unmapped.
+    $this->assertSame('', $options['props']['subtitle']['source']);
+    $this->assertSame('', $options['props']['subtitle']['field']);
+    $this->assertSame('', $options['props']['subtitle']['static_text']);
     $this->assertEquals('title', $options['slots']['media']['field']);
+  }
+
+  /**
+   * Set the view to use the static card, then open the row settings dialog.
+   */
+  protected function openStaticCardSettings(): void {
+    $view = View::load('test_view');
+    $display = $view->get('display');
+    $display['default']['display_options']['row'] = [
+      'type' => 'sdc_component',
+      'options' => [
+        'component_id' => 'views_row_sdc_test:static_card',
+      ],
+    ];
+    $view->set('display', $display);
+    $view->save();
+
+    $this->drupalGet('/admin/structure/views/view/test_view/edit');
+    $this->getSession()->getPage()->clickLink('Change settings for this style');
+    $this->assertNotEmpty($this->waitForAppearance('css', '[name="row_options[sdc_wrapper][props][title][source]"]'));
+  }
+
+  /**
+   * Press the Apply button in the dialog.
+   */
+  protected function pressDialogApply(): void {
+    $this->getSession()->getPage()->find('css', '.ui-dialog-buttonset')->pressButton('Apply');
+  }
+
+  /**
+   * Test mapping options are grouped into static values and fields.
+   */
+  public function testStaticValueOptionGroups(): void {
+    $this->openStaticCardSettings();
+    $assert = $this->assertSession();
+
+    $title = '//select[@name="row_options[sdc_wrapper][props][title][source]"]';
+    $assert->elementExists('xpath', $title . '/optgroup[@label="Static values"]/option[@value="empty:"]');
+    $assert->elementExists('xpath', $title . '/optgroup[@label="Static values"]/option[@value="text:"]');
+    $assert->elementNotExists('xpath', $title . '//option[@value="null:"]');
+    $assert->elementExists('xpath', $title . '/optgroup[@label="Fields"]/option[@value="field:title"]');
+
+    $subtitle = '//select[@name="row_options[sdc_wrapper][props][subtitle][source]"]';
+    $assert->elementExists('xpath', $subtitle . '/optgroup[@label="Static values"]/option[@value="null:"]');
+
+    $ratio = '//select[@name="row_options[sdc_wrapper][props][ratio][source]"]';
+    $assert->elementExists('xpath', $ratio . '/optgroup[@label="Static values"]/option[@value="static:16:9"]');
+    $assert->elementNotExists('xpath', $ratio . '//option[@value="text:"]');
+
+    $body = '//select[@name="row_options[sdc_wrapper][slots][body][source]"]';
+    $assert->elementExists('xpath', $body . '/optgroup[@label="Static values"]/option[@value="text:"]');
+    $assert->elementExists('xpath', $body . '/optgroup[@label="Fields"]/option[@value="field:title"]');
+  }
+
+  /**
+   * Test the static value textfield is only shown when selected.
+   */
+  public function testStaticValueTextfieldVisibility(): void {
+    $this->openStaticCardSettings();
+    $page = $this->getSession()->getPage();
+    $value_selector = '[name="row_options[sdc_wrapper][props][title][value]"]';
+
+    $value = $page->find('css', $value_selector);
+    $this->assertNotEmpty($value);
+    $this->assertFalse($value->isVisible(), 'Static value textfield hidden initially.');
+
+    $page->selectFieldOption('row_options[sdc_wrapper][props][title][source]', 'text:');
+    $this->assertNotEmpty($this->assertSession()->waitForElementVisible('css', $value_selector));
+
+    $page->selectFieldOption('row_options[sdc_wrapper][props][title][source]', 'field:title');
+    $this->assertTrue($page->waitFor(5, fn() => !$page->find('css', $value_selector)->isVisible()), 'Static value textfield hidden again.');
+
+    // "Empty string" and "Null" don't need a textfield.
+    $page->selectFieldOption('row_options[sdc_wrapper][props][title][source]', 'empty:');
+    $this->assertTrue($page->waitFor(5, fn() => !$page->find('css', $value_selector)->isVisible()), 'Textfield hidden for empty string.');
+    $subtitle_selector = '[name="row_options[sdc_wrapper][props][subtitle][value]"]';
+    $page->selectFieldOption('row_options[sdc_wrapper][props][subtitle][source]', 'null:');
+    $this->assertTrue($page->waitFor(5, fn() => !$page->find('css', $subtitle_selector)->isVisible()), 'Textfield hidden for null.');
+  }
+
+  /**
+   * Test static values save to config and show when the form is reopened.
+   */
+  public function testSaveStaticValues(): void {
+    $this->openStaticCardSettings();
+    $page = $this->getSession()->getPage();
+
+    $page->selectFieldOption('row_options[sdc_wrapper][props][title][source]', 'text:');
+    $page->fillField('row_options[sdc_wrapper][props][title][value]', 'My static title');
+    $page->selectFieldOption('row_options[sdc_wrapper][props][subtitle][source]', 'null:');
+    $page->selectFieldOption('row_options[sdc_wrapper][props][tagline][source]', 'empty:');
+    $page->selectFieldOption('row_options[sdc_wrapper][props][count][source]', 'text:');
+    $page->fillField('row_options[sdc_wrapper][props][count][value]', '42');
+    $page->selectFieldOption('row_options[sdc_wrapper][props][ratio][source]', 'static:16:9');
+    $page->selectFieldOption('row_options[sdc_wrapper][slots][body][source]', 'text:');
+    $page->fillField('row_options[sdc_wrapper][slots][body][value]', 'Body text');
+
+    $this->pressDialogApply();
+    $this->assertNotEmpty($this->waitForAppearance('css', '#edit-actions-submit'));
+    $this->submitForm([], 'Save');
+    $this->waitForAppearance('css', '.messages');
+
+    $options = View::load('test_view')->getDisplay('default')['display_options']['row']['options'];
+    $this->assertEquals([
+      'source' => 'text',
+      'field' => '',
+      'static' => '',
+      'static_text' => 'My static title',
+      'type' => 'string',
+    ], $options['props']['title']);
+    $this->assertEquals([
+      'source' => 'null',
+      'field' => '',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+      'nullable' => TRUE,
+    ], $options['props']['subtitle']);
+    $this->assertEquals([
+      'source' => 'empty',
+      'field' => '',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+    ], $options['props']['tagline']);
+    $this->assertEquals([
+      'source' => 'text',
+      'field' => '',
+      'static' => '',
+      'static_text' => '42',
+      'type' => 'integer',
+    ], $options['props']['count']);
+    $this->assertEquals('static', $options['props']['ratio']['source']);
+    $this->assertEquals('16:9', $options['props']['ratio']['static']);
+    $this->assertEquals(['source' => 'text', 'field' => '', 'static_text' => 'Body text'], $options['slots']['body']);
+
+    // Reopen the settings and check the static values are shown.
+    $page->clickLink('Change settings for this style');
+    $this->assertNotEmpty($this->waitForAppearance('css', '[name="row_options[sdc_wrapper][props][title][source]"]'));
+    $assert = $this->assertSession();
+    $assert->fieldValueEquals('row_options[sdc_wrapper][props][title][source]', 'text:');
+    $assert->fieldValueEquals('row_options[sdc_wrapper][props][title][value]', 'My static title');
+    $this->assertTrue($page->findField('row_options[sdc_wrapper][props][title][value]')->isVisible());
+    $assert->fieldValueEquals('row_options[sdc_wrapper][props][subtitle][source]', 'null:');
+    $assert->fieldValueEquals('row_options[sdc_wrapper][props][tagline][source]', 'empty:');
+    $this->assertFalse($page->findField('row_options[sdc_wrapper][props][tagline][value]')->isVisible());
+    $assert->fieldValueEquals('row_options[sdc_wrapper][props][count][value]', '42');
+    $assert->fieldValueEquals('row_options[sdc_wrapper][props][ratio][source]', 'static:16:9');
+    $assert->fieldValueEquals('row_options[sdc_wrapper][slots][body][value]', 'Body text');
+  }
+
+  /**
+   * Test an invalid static integer value shows a validation error.
+   */
+  public function testStaticValueValidation(): void {
+    $this->openStaticCardSettings();
+    $page = $this->getSession()->getPage();
+
+    $page->selectFieldOption('row_options[sdc_wrapper][props][count][source]', 'text:');
+    $page->fillField('row_options[sdc_wrapper][props][count][value]', 'abc');
+    $this->pressDialogApply();
+
+    // The dialog stays open with the textfield marked as having an error.
+    $this->assertNotEmpty($this->waitForAppearance('css', '[name="row_options[sdc_wrapper][props][count][value]"].error'));
+  }
+
+  /**
+   * Test "Static text" with no text entered shows a validation error.
+   */
+  public function testStaticTextRequired(): void {
+    $this->openStaticCardSettings();
+    $page = $this->getSession()->getPage();
+
+    $page->selectFieldOption('row_options[sdc_wrapper][props][title][source]', 'text:');
+    $value = $this->assertSession()->waitForElementVisible('css', '[name="row_options[sdc_wrapper][props][title][value]"]');
+    $this->assertNotEmpty($value);
+    // #states marks the textfield as required.
+    $this->assertTrue($value->hasAttribute('required'));
+
+    // Remove the browser's required check so the server-side check runs.
+    $this->getSession()->executeScript('document.querySelector(\'[name="row_options[sdc_wrapper][props][title][value]"]\').removeAttribute("required");');
+    $this->pressDialogApply();
+
+    $this->assertNotEmpty($this->waitForAppearance('css', '[name="row_options[sdc_wrapper][props][title][value]"].error'));
   }
 
 }

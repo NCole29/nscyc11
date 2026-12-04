@@ -19,6 +19,9 @@ blocks and which layouts should be available for placement in Layout Builder.
 Each entity type can individually set which blocks are available to be placed,
 and each entity type's view mode can have different settings.
 
+For examples of how display settings combine with rules for a layout or
+region, see [Restricting blocks to specific layouts and regions](docs/by-region.md#combining-display-layout-and-region-restrictions).
+
 Developers can add additional/alternate restriction contexts via Drupal plugins
 (see below).
 

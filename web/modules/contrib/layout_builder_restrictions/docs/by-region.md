@@ -24,3 +24,11 @@ Once enabled, a new layer of restrictions are possible in the same "Manage Layou
 4.  **Restrict specific blocks (deny-list).** When this is used, only explicitly selected blocks will be restricted. For example, if you deny-list the "Basic block," then subsequently add a new "Secondary block" custom block type, it will immediately be available, while the "Basic block" will continue to be restricted.
 
 Once the per-layout restrictions have been saved, they will work in conjunction with any global block restrictions you have set for the entity. For example, if you restricted the "Basic block" globally, it will be restricted on all layouts, regardless of what further restrictions you may have set for a specific layout or region in a layout. In contrast, a block restriction that is specific to a given layout or layout region will _not_ affect other layouts or regions.
+
+## Combining display, layout, and region restrictions
+
+For each layout, choose **all regions** or **individual regions**. All-regions settings apply to every region, including ones a layout adds dynamically. Individual-region settings apply to the regions configured in the form. A region without its own setting follows the display-wide restrictions and any other enabled restriction plugins.
+
+In the block chooser, a display-wide denial still applies in a region that allows the same block. To make a category available in only a few regions, leave the category available on the display and apply its restrictions at the layout or region level.
+
+Some layouts add regions when an editor configures a section. The restriction form lists the regions the layout defines in advance. To apply one rule to generated regions and another to a known region, combine individual-region settings with a [site-specific restriction plugin](plugins.md#combine-rules-in-a-site-specific-plugin).

@@ -237,6 +237,7 @@ class MoveBlockDenylistTest extends WebDriverTestBase {
       ['Links', 'Body (current)']
     );
     $page->selectFieldOption('Region', '0:first');
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', '#layout-builder-components-table[aria-label="Blocks in Section: 1, Region: first"]'));
     $this->assertBlockTable(['Powered by Drupal', 'Body (current)']);
     $this->moveBlockWithKeyboard(
       'up',
@@ -261,6 +262,7 @@ class MoveBlockDenylistTest extends WebDriverTestBase {
       ['Body (current)', 'Powered by Drupal']
     );
     $page->selectFieldOption('Region', '0:second');
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', '#layout-builder-components-table[aria-label="Blocks in Section: 1, Region: second"]'));
     $this->assertBlockTable(['Body (current)']);
     $page->pressButton('Move');
     $this->assertNotEmpty($assert_session->waitForElementRemoved('css', '.ui-dialog-off-canvas'));
@@ -273,6 +275,7 @@ class MoveBlockDenylistTest extends WebDriverTestBase {
     // Move the body block to the Content region of a one-column layout.
     $this->openMoveForm(0, 'second', 'block-field-blocknodebundle-with-section-fieldbody', ['Body (current)']);
     $page->selectFieldOption('Region', '1:content');
+    $this->assertNotEmpty($assert_session->waitForElementVisible('css', '#layout-builder-components-table[aria-label="Blocks in Section: 2, Region: content"]'));
     $this->assertBlockTable(['Links', 'Body (current)']);
     $page->pressButton('Move');
     $this->assertNotEmpty($assert_session->waitForText('Content cannot be placed'));

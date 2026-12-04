@@ -149,7 +149,11 @@
           }
           return $('<li></li>')
             .data('item.autocomplete', item)
-            .append('<a>' + item.label + '<small class="description">' + description + '</small></a>')
+            // The label already comes escaped from the server, insert it
+            // without escaping again.
+            .append($('<a>').html(item.label)
+              // Escape the description.
+              .append($('<small class="description">').text(description)))
             .appendTo(ul);
         };
 

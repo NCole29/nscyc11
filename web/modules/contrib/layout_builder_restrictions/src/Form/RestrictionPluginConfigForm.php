@@ -2,7 +2,9 @@
 
 namespace Drupal\layout_builder_restrictions\Form;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Config\ConfigManager;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\layout_builder_restrictions\Plugin\LayoutBuilderRestrictionManager;
@@ -30,9 +32,12 @@ class RestrictionPluginConfigForm extends ConfigFormBase {
    * Constructs a new RestrictionPluginConfigForm object.
    */
   public function __construct(
+    ConfigFactoryInterface $config_factory,
+    TypedConfigManagerInterface $typed_config_manager,
     LayoutBuilderRestrictionManager $plugin_manager_layout_builder_restriction,
     ConfigManager $config_manager,
   ) {
+    parent::__construct($config_factory, $typed_config_manager);
     $this->pluginManagerLayoutBuilderRestriction = $plugin_manager_layout_builder_restriction;
     $this->configManager = $config_manager;
   }
@@ -42,6 +47,8 @@ class RestrictionPluginConfigForm extends ConfigFormBase {
    */
   public static function create(ContainerInterface $container) {
     return new static(
+      $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('plugin.manager.layout_builder_restriction'),
       $container->get('config.manager')
     );
@@ -58,7 +65,7 @@ class RestrictionPluginConfigForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   protected function getEditableConfigNames() {
-    return [];
+    return ['layout_builder_restrictions.plugins'];
   }
 
   /**
@@ -150,5 +157,4 @@ class RestrictionPluginConfigForm extends ConfigFormBase {
     $plugin_weighting_config->set('plugin_config', $data_to_save);
     $plugin_weighting_config->save();
   }
-
 }

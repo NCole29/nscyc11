@@ -171,8 +171,8 @@ final class ComponentRowEnumTest extends KernelTestBase {
     // Assert form values.
     $this->assertArrayHasKey('component_id', $form);
     $this->assertEquals('views_row_sdc_test:enum_card', $form['component_id']['#default_value']);
-    $this->assertEquals('field:name', $form['sdc_wrapper']['props']['title']['#default_value']);
-    $this->assertEquals('field:alignment', $form['sdc_wrapper']['props']['alignment']['#default_value']);
+    $this->assertEquals('field:name', $form['sdc_wrapper']['props']['title']['source']['#default_value']);
+    $this->assertEquals('field:alignment', $form['sdc_wrapper']['props']['alignment']['source']['#default_value']);
   }
 
   /**
@@ -197,8 +197,8 @@ final class ComponentRowEnumTest extends KernelTestBase {
         'component_id' => 'views_row_sdc_test:enum_card',
         'sdc_wrapper' => [
           'props' => [
-            'title' => 'field:alignment',
-            'alignment' => 'field:name',
+            'title' => ['source' => 'field:alignment'],
+            'alignment' => ['source' => 'field:name'],
           ],
         ],
       ],
@@ -210,10 +210,18 @@ final class ComponentRowEnumTest extends KernelTestBase {
 
     // Assert plugin options saved.
     $this->assertEquals('views_row_sdc_test:enum_card', $row_plugin->options['component_id']);
-    $this->assertEquals(['field' => 'alignment', 'static' => '', 'type' => 'string'], $row_plugin->options['props']['title']);
     $this->assertEquals([
+      'source' => 'field',
+      'field' => 'alignment',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+    ], $row_plugin->options['props']['title']);
+    $this->assertEquals([
+      'source' => 'field',
       'field' => 'name',
       'static' => '',
+      'static_text' => '',
       'type' => 'string',
       'enum' => ['lawful', 'neutral', 'chaotic'],
     ], $row_plugin->options['props']['alignment']);
@@ -241,8 +249,8 @@ final class ComponentRowEnumTest extends KernelTestBase {
         'component_id' => 'views_row_sdc_test:enum_card',
         'sdc_wrapper' => [
           'props' => [
-            'title' => 'field:name',
-            'alignment' => 'static:neutral',
+            'title' => ['source' => 'field:name'],
+            'alignment' => ['source' => 'static:neutral'],
           ],
         ],
       ],
@@ -254,10 +262,18 @@ final class ComponentRowEnumTest extends KernelTestBase {
 
     // Assert plugin options saved.
     $this->assertEquals('views_row_sdc_test:enum_card', $row_plugin->options['component_id']);
-    $this->assertEquals(['field' => 'name', 'static' => '', 'type' => 'string'], $row_plugin->options['props']['title']);
     $this->assertEquals([
+      'source' => 'field',
+      'field' => 'name',
+      'static' => '',
+      'static_text' => '',
+      'type' => 'string',
+    ], $row_plugin->options['props']['title']);
+    $this->assertEquals([
+      'source' => 'static',
       'field' => '',
       'static' => 'neutral',
+      'static_text' => '',
       'type' => 'string',
       'enum' => ['lawful', 'neutral', 'chaotic'],
     ], $row_plugin->options['props']['alignment']);

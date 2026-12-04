@@ -3578,18 +3578,18 @@
         },
         {
             "name": "drupal/allowed_formats",
-            "version": "3.0.1",
-            "version_normalized": "3.0.1.0",
+            "version": "3.0.2",
+            "version_normalized": "3.0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/allowed_formats.git",
-                "reference": "3.0.1"
+                "reference": "3.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/allowed_formats-3.0.1.zip",
-                "reference": "3.0.1",
-                "shasum": "9dfaed3ab8425ee94146914fdb492cefc6c6bb4d"
+                "url": "https://ftp.drupal.org/files/projects/allowed_formats-3.0.2.zip",
+                "reference": "3.0.2",
+                "shasum": "af07b22a30c907d129826c806eccbdb7eb7df8b0"
             },
             "require": {
                 "drupal/core": "^10.1 || ^11"
@@ -3600,8 +3600,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.1",
-                    "datestamp": "1723158950",
+                    "version": "3.0.2",
+                    "datestamp": "1796235119",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3637,6 +3637,10 @@
             ],
             "description": "Hides info about the selected text format. The 'allowed formats' functionality has been moved to core since Drupal 10.1.0.",
             "homepage": "https://www.drupal.org/project/allowed_formats",
+            "keywords": [
+                "Content editing experience",
+                "Minimally maintained"
+            ],
             "support": {
                 "source": "http://cgit.drupalcode.org/allowed_formats",
                 "issues": "https://www.drupal.org/project/issues/allowed_formats"
@@ -4114,18 +4118,18 @@
         },
         {
             "name": "drupal/coffee",
-            "version": "2.0.1",
-            "version_normalized": "2.0.1.0",
+            "version": "2.0.2",
+            "version_normalized": "2.0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/coffee.git",
-                "reference": "2.0.1"
+                "reference": "2.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/coffee-2.0.1.zip",
-                "reference": "2.0.1",
-                "shasum": "cc19f67fbf48c5946f8053093e100cbd07e96167"
+                "url": "https://ftp.drupal.org/files/projects/coffee-2.0.2.zip",
+                "reference": "2.0.2",
+                "shasum": "d4319264d380fa7a670c987fede8cea61a287e79"
             },
             "require": {
                 "drupal/core": "^10.2 || ^11.0"
@@ -4133,8 +4137,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.1",
-                    "datestamp": "1736247807",
+                    "version": "2.0.2",
+                    "datestamp": "1796233062",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4179,6 +4183,7 @@
             "description": "Provides an Alfred like search box to navigate within your site.",
             "homepage": "https://drupal.org/project/coffee",
             "keywords": [
+                "Administration tools",
                 "Drupal"
             ],
             "support": {
@@ -6299,28 +6304,34 @@
         },
         {
             "name": "drupal/geofield_map",
-            "version": "11.1.9",
-            "version_normalized": "11.1.9.0",
+            "version": "11.1.10",
+            "version_normalized": "11.1.10.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/geofield_map.git",
-                "reference": "11.1.9"
+                "reference": "11.1.10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/geofield_map-11.1.9.zip",
-                "reference": "11.1.9",
-                "shasum": "635d35241f9cc389dc27480c2f50436eca5ef9db"
+                "url": "https://ftp.drupal.org/files/projects/geofield_map-11.1.10.zip",
+                "reference": "11.1.10",
+                "shasum": "0aa34e1878a09792e2219c9ceb440d11f6e96178"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11",
                 "drupal/geofield": "^1.31 || ^10.3"
             },
+            "require-dev": {
+                "drupal/key": "^1.0"
+            },
+            "suggest": {
+                "drupal/key": "Allows storing the Google Maps API key with the Key module."
+            },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "11.1.9",
-                    "datestamp": "1777543475",
+                    "version": "11.1.10",
+                    "datestamp": "1796235666",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -6341,6 +6352,10 @@
             ],
             "description": "Geofield Map is an advanced, complete and easy-to-use Geo Mapping solution for Drupal 8, based on and fully compatible with the Geofield module.",
             "homepage": "https://www.drupal.org/project/geofield_map",
+            "keywords": [
+                "Actively maintained",
+                "Content editing experience"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/geofield_map",
                 "issues": "https://www.drupal.org/project/issues/geofield_map"
@@ -7240,18 +7255,18 @@
         },
         {
             "name": "drupal/layout_builder_restrictions",
-            "version": "3.0.6",
-            "version_normalized": "3.0.6.0",
+            "version": "3.0.9",
+            "version_normalized": "3.0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/layout_builder_restrictions.git",
-                "reference": "3.0.6"
+                "reference": "3.0.9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/layout_builder_restrictions-3.0.6.zip",
-                "reference": "3.0.6",
-                "shasum": "48733b3426155a9eb7e4c240c414bbc78ce00cf8"
+                "url": "https://ftp.drupal.org/files/projects/layout_builder_restrictions-3.0.9.zip",
+                "reference": "3.0.9",
+                "shasum": "ab6df514f488154cf111d577adc1377381ea2cc0"
             },
             "require": {
                 "drupal/core": "^10 || ^11 || ^12"
@@ -7259,8 +7274,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.6",
-                    "datestamp": "1786979082",
+                    "version": "3.0.9",
+                    "datestamp": "1796143484",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -7293,16 +7308,8 @@
                     "homepage": "https://www.drupal.org/user/1014468"
                 },
                 {
-                    "name": "gravelpot",
-                    "homepage": "https://www.drupal.org/user/748208"
-                },
-                {
                     "name": "jeff cardwell",
                     "homepage": "https://www.drupal.org/user/2913129"
-                },
-                {
-                    "name": "lreynaga",
-                    "homepage": "https://www.drupal.org/user/3400232"
                 },
                 {
                     "name": "mark_fullmer",
@@ -9765,18 +9772,18 @@
         },
         {
             "name": "drupal/views_row_sdc",
-            "version": "1.2.1",
-            "version_normalized": "1.2.1.0",
+            "version": "1.3.0",
+            "version_normalized": "1.3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/views_row_sdc.git",
-                "reference": "1.2.1"
+                "reference": "1.3.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/views_row_sdc-1.2.1.zip",
-                "reference": "1.2.1",
-                "shasum": "513eb17a66a59b6f640faa5d2c4957ad5445806c"
+                "url": "https://ftp.drupal.org/files/projects/views_row_sdc-1.3.0.zip",
+                "reference": "1.3.0",
+                "shasum": "48de50cb5aa70df707cbdf13ef1235e552be5a24"
             },
             "require": {
                 "drupal/core": "^11.3 || ^12",
@@ -9789,8 +9796,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.2.1",
-                    "datestamp": "1784766705",
+                    "version": "1.3.0",
+                    "datestamp": "1796060119",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -9811,6 +9818,10 @@
             ],
             "description": "Use a single directory component to display each item in a view.",
             "homepage": "https://www.drupal.org/project/views_row_sdc",
+            "keywords": [
+                "Content display",
+                "Seeking co-maintainer(s)"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/views_row_sdc",
                 "issues": "https://www.drupal.org/project/issues/views_row_sdc"

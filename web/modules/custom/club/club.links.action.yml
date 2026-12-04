@@ -20,7 +20,7 @@ node.add_recurring_ride:
     node_type: 'recurring_ride'
   title: 'Add recurring ride'
   appears_on:
-    - view.content_rides.rides
+    - view.content_rides.recurring_rides
 
 node.add_statistic:
   route_name: 'node.add'

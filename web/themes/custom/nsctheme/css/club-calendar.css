@@ -24,6 +24,10 @@
   --calendar-view-color-dark: #134a85;
 }
 
+.calendar-view-pager .pager__item > .form-item {
+  color:  #0F3967;
+}
+
 /* Use white text in header when background is dark */
 .calendar-view-table th {
   color: #fff !important;

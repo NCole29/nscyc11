@@ -24,6 +24,13 @@
   height:auto!important; /* height: 100%; */
 }
 
+/* Display in content type form - change height from 100% to auto to get accurate thumbnail */
+.media-library-item .media-library-item__preview .field svg,
+.media-library-item .media-library-item__preview .field img {
+  width: 100%;
+  height: auto!important;
+}
+
 /* Custom background color (light blue:#e1eafc or yellow:#FFFDD0) for the details component */
 .info-details {
   background-color: #FFFDD0 !important;

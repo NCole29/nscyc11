@@ -116,13 +116,13 @@ abstract class CalendarViewPagerBase extends BasePager implements CalendarViewPa
         2 => $date_formatter->format($input['current'], $date_format, $date_pattern),
         3 => $date_formatter->format($input['next'], $date_format, $date_pattern),
       ],
-      '#parameters' => $input + [
+      '#parameters' => array_merge($input, [
         'date_format' => $date_format,
         'date_pattern' => $date_pattern,
         'use_previous_next' => $this->options['use_previous_next'] ?? TRUE,
         'display_reset' => $this->options['display_reset'] ?? TRUE,
         'pager_type' => $this->getPluginId(),
-      ],
+      ]),
       '#view' => $this->view,
       '#route_name' => !empty($this->view->live_preview) ? '<current>' : '<none>',
     ];

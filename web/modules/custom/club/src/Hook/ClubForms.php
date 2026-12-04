@@ -138,10 +138,11 @@ class ClubForms {
         }
 
         if ($nodeType == 'ride') {
+          /* TEMPORARY WHILE UPDATING SITE
           if ($operation != 'quick_node_clone') {
             $form['field_cancel']['#disabled'] = TRUE;
           }
-
+        */
           if ($operation == 'edit') {
             if ($this->pastDate($node) == 1) {
             $form['custom_message'] = [

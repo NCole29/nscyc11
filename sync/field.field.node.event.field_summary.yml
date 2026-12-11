@@ -16,7 +16,7 @@ entity_type: node
 bundle: event
 label: 'Summary for home page'
 description: ''
-required: false
+required: true
 translatable: true
 default_value: {  }
 default_value_callback: ''

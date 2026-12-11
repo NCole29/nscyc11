@@ -2,21 +2,17 @@
 
 namespace Drupal\club_leader\Entity;
 
-use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
-use Drupal\datetime\Plugin\Field\FieldType\DateTimeItem;
 use Drupal\Core\Entity\ContentEntityBase;
-use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\EntityChangedTrait;
 use Drupal\Core\Entity\EntityPublishedTrait;
-use Drupal\Core\Entity\EntityPublishedInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
-use Drupal\user\EntityOwnerInterface;
+use Drupal\Core\Url;
 use Drupal\user\EntityOwnerTrait;
 use Drupal\user\UserInterface;
 use Drupal\club_leader\ClubLeaderInterface;
 use Drupal\club_leader\Utility\ClubLeaderCleanup;
-
 
 /**
  * Defines the 'club_leader' entity.
@@ -38,77 +34,41 @@ use Drupal\club_leader\Utility\ClubLeaderCleanup;
  *   entity_keys = {
  *     "id" = "id",
  *     "uuid" = "uuid",
- *     "published" = "published"
+ *     "owner" = "uid",
+ *     "published" = "published",
  *   },
  *   links = {
- *     "edit-form" =   "/admin/structure/club_leader/{club_leader}/edit",
- *     "delete-form" = "/admin/structure/club_leader/{club_leader}/delete"
+ *     "edit-form" = "/admin/structure/club_leader/{club_leader}/edit",
+ *     "delete-form" = "/admin/structure/club_leader/{club_leader}/delete",
  *   },
  *   field_ui_base_route = "club_leader.leader_settings",
  * )
- *
  */
 class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
 
-  use EntityChangedTrait, EntityOwnerTrait,EntityPublishedTrait;
+  use EntityChangedTrait;
+  use EntityOwnerTrait;
+  use EntityPublishedTrait;
 
   /**
-   * {@inheritdoc}
+   * Temporary entity data.
    *
-   * When a new entity instance is added, set the uid entity reference to
-   * the current user as the creator of the instance.
+   * @var array
    */
-  public static function preCreate(EntityStorageInterface $storage_controller, array &$values) {
-    parent::preCreate($storage_controller, $values);
-    $values += [
-      'uid' => \Drupal::currentUser()->id(),
-    ];
-  }
-
-    /**
-   * {@inheritdoc}
-   */
-  public function getOwner() {
-    return $this->get('uid')->entity;
-  }
+  protected array $data = [];
 
   /**
-   * {@inheritdoc}
-   */
-  public function getOwnerId() {
-    return $this->get('uid')->target_id;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function setOwnerId($uid) {
-    $this->set('uid', $uid);
-    return $this;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function setOwner(UserInterface $account) {
-    $this->set('uid', $account->id());
-    return $this;
-  }
-
-  /**
-   * {@inheritdoc}
+   * Temporary original entity data.
    *
+   * @var array
+   */
+  protected array $originalData = [];
+
+  /**
+   * {@inheritdoc}
    */
   public static function baseFieldDefinitions(EntityTypeInterface $entity_type) {
-    $fields['id'] = BaseFieldDefinition::create('integer')
-      ->setLabel(t('Sequential record ID'))
-      ->setDescription(t('The ID of the Club leader entity.'))
-      ->setReadOnly(TRUE);
-
-    $fields['uuid'] = BaseFieldDefinition::create('uuid')
-      ->setLabel(t('UUID'))
-      ->setDescription(t('The UUID of the Club leader entity.'))
-      ->setReadOnly(TRUE);
+    $fields = parent::baseFieldDefinitions($entity_type);
 
     $fields['fid'] = BaseFieldDefinition::create('integer')
       ->setLabel(t('Feed ID'))
@@ -119,8 +79,9 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
     // Leader - entity reference field with autocomplete form.
     $fields['leader'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Leader'))
-      ->setDescription(t("Enter name and select from list.<br>By default, selection is limited to persons with roles in addition to 'authenticated user'. To limit to specific roles 
-      (e.g., members) edit the <a href='/admin/structure/views'>Club eligible leaders</a> view."))
+       ->setDescription(t("Enter name and select from list.<br>By default, selection is limited to persons with roles in addition to 'authenticated user'. To limit to specific roles (e.g., members) edit the <a href=':url'>Club eligible leaders</a> view.", [
+        ':url' => Url::fromRoute('entity.view.collection')->toString(),
+      ]))
       ->setSetting('target_type', 'user')
       ->setSetting('handler', 'views')
       ->setSetting('handler_settings', [
@@ -128,7 +89,7 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
           'view_name' => 'club_leaders_eligible',
           'display_name' => 'entity_reference',
           'arguments' => [],
-        ]
+        ],
       ])
       ->setDisplayOptions('form', [
         'type' => 'entity_reference_autocomplete',
@@ -142,6 +103,7 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
       ])
       ->setDisplayOptions('view', [
         'label' => 'inline',
+        'type' => 'entity_reference_label',
         'weight' => -4,
       ])
       ->setDisplayConfigurable('form', TRUE)
@@ -159,10 +121,10 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
         'type' => 'string',
         'weight' => -3,
       ])
-      ->setDisplayOptions('form', array(
+      ->setDisplayOptions('form', [
         'type' => 'string_textfield',
         'weight' => -3,
-          ))
+      ])
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
@@ -177,18 +139,18 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
           'view_name' => 'club_taxonomies',
           'display_name' => 'not_eliminated',
           'arguments' => [],
-        ]
+        ],
       ])
       ->setRequired(TRUE)
-      ->setDisplayOptions('view', array(
+      ->setDisplayOptions('view', [
         'label' => 'inline',
-        'type' => 'string',
+        'type' => 'entity_reference_label',
         'weight' => 1,
-        ))
-      ->setDisplayOptions('form', array(
+      ])
+      ->setDisplayOptions('form', [
         'type' => 'options_select',
         'weight' => 1,
-          ))
+      ])
       ->setDisplayConfigurable('view', TRUE)
       ->setDisplayConfigurable('form', TRUE);
 
@@ -197,33 +159,29 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
       ->setDescription(t('Year of start date.'))
       ->setDisplayOptions('view', [
         'label' => 'inline',
-        'type' => 'integer',
+        'type' => 'number_integer',
         'weight' => -5,
       ])
       ->setDisplayConfigurable('view', TRUE)
       ->setDisplayConfigurable('form', TRUE);
-            
-    // Owner field of the contact.
+
+    // Owner field of the entity.
     $fields['uid'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Submitted by'))
       ->setSetting('target_type', 'user')
       ->setSetting('handler', 'default')
-      ->setDisplayOptions('view', array(
+      ->setDisplayOptions('view', [
         'label' => 'inline',
         'type' => 'entity_reference_label',
         'weight' => -3,
-      ))
+      ])
       ->setDisplayConfigurable('form', FALSE)
       ->setDisplayConfigurable('view', TRUE);
 
-    $fields['langcode'] = BaseFieldDefinition::create('language')
-      ->setLabel(t('Language code'))
-      ->setDescription(t('The language code of ContentEntityExample entity.'));
-	  
     $fields['created'] = BaseFieldDefinition::create('created')
       ->setLabel(t('Created'))
       ->setDescription(t('The time that the entity was created.'));
-	  
+
     $fields['changed'] = BaseFieldDefinition::create('changed')
       ->setLabel(t('Changed'))
       ->setDescription(t('The time that the entity was last edited.'));
@@ -252,7 +210,7 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
    * {@inheritdoc}
    */
   public function getOriginalData() {
-	    return $this->originalData;
+    return $this->originalData;
 	}
 
   /**
@@ -260,72 +218,105 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
    */
   public function setOriginalData(array $data) {
     $this->originalData = $data;
+    return $this;
   }
-  
-   /**
+
+  /**
    * {@inheritdoc}
    */
   public function getRole($position) {
+    if (empty($position)) {
+      return NULL;
+    }
     $term = $this->entityTypeManager()->getStorage('taxonomy_term')->load($position);
-    $this->role = $term->get('field_website_role')->target_id;
-	  return $this->role;
+    if (!$term || !$term->hasField('field_website_role') || $term->get('field_website_role')->isEmpty()) {
+      return NULL;
+    }
+    return $term->get('field_website_role')->target_id;
   }
-  
+
   /**
    * {@inheritdoc}
    */
   public function preSave(EntityStorageInterface $storage) {
     parent::preSave($storage);
-    
-    // Check if position is changing, if yes, and ROLE is changing then remove orig role.
-    // Execute on edit not add, so check for original record ID.
-    if ($this->original) {
-      if ($this->position->target_id <> $this->original->position->target_id) {
 
-        $user = $this->entityTypeManager()->getStorage('user')->load($this->original->leader->target_id);
-        $orig_role = $this->getRole($this->original->position->target_id);
-        $new_role = $this->getRole($this->position->target_id);
-    
-        // Remove Drupal role associated with original position when club position is changed.
-        if ($new_role <> $orig_role & !empty($orig_role) & $user->hasRole($orig_role)) {
-          $user->removeRole($orig_role);
-          $user->save();
+    // Fill Year from Start date.
+    if ($this->hasField('field_start_date') && !$this->get('field_start_date')->isEmpty()) {
+      $start_date = $this->get('field_start_date')->date;
+      if ($start_date) {
+        $this->set('year', (int) $start_date->format('Y'));
+      }
+    }
+
+    // Auto fill name from the referenced Drupal user if name is empty.
+    if (!$this->get('leader')->isEmpty() && $this->get('name')->isEmpty()) {
+      $leader_entity = $this->get('leader')->entity;
+      if ($leader_entity) {
+        $this->set('name', mb_substr((string) $leader_entity->label(), 0, 50));
+      }
+    }
+
+    // When editing an existing record and position changes, remove the old role
+    // if it differs from the new role.
+    if ($this->original) {
+      $old_pos_id = $this->original->get('position')->target_id;
+      $new_pos_id = $this->get('position')->target_id;
+      $old_leader_id = $this->original->get('leader')->target_id;
+
+      if ($old_pos_id !== $new_pos_id && !empty($old_leader_id)) {
+        $orig_user = $this->entityTypeManager()->getStorage('user')->load($old_leader_id);
+        $orig_role = $this->getRole($old_pos_id);
+        $new_role = $this->getRole($new_pos_id);
+																							  
+        if ($orig_user instanceof UserInterface && !empty($orig_role) && $orig_role !== $new_role && $orig_user->hasRole($orig_role)) {
+          $orig_user->removeRole($orig_role);
+          $orig_user->save();
         }
       }
-    } 
+    }
   }
+
   
   /**
    * {@inheritdoc}
    */
   public function save() {
-    // Fill Year of Start date.
-    $year = $this->field_start_date->date->format('Y'); 
-    $this->set('year', $year);
+    $result = parent::save();
 
-    // Fill name if leader is Drupal user and name field is empty (don't overwrite contents).
-    if ( !empty($this->leader) and ($this->name->value == NULL)) {
-      $this->name = $this->leader->entity->label();
+    $leader_id = $this->get('leader')->target_id;
+    $position_id = $this->get('position')->target_id;
+
+    if (!empty($leader_id) && !empty($position_id)) {
+      $position_role = $this->getRole($position_id);
+      $user = $this->entityTypeManager()->getStorage('user')->load($leader_id);
+
+      if ($user instanceof UserInterface && !empty($position_role)) {
+        $is_current = FALSE;
+        if ($this->hasField('field_end_date') && !$this->get('field_end_date')->isEmpty()) {
+          $end_date = $this->get('field_end_date')->date;
+          if ($end_date) {
+            $is_current = ($end_date->getTimestamp() >= strtotime('today midnight'));
+          }
+        }
+
+        $role_changed = FALSE;
+        if ($is_current && !$user->hasRole($position_role)) {
+          $user->addRole($position_role);
+          $role_changed = TRUE;
+        }
+        elseif (!$is_current && $user->hasRole($position_role)) {
+          $user->removeRole($position_role);
+          $role_changed = TRUE;
+        }
+
+        if ($role_changed) {
+          $user->save();
+        }
+      }
     }
 
-    // If leader is Drupal user, assign or remove website ROLE associated with position (see taxonomy).
-    if ( !empty($this->leader) & !is_null($this->position)) {
-	    $position_role = $this->getRole($this->position->target_id);
+    return $result;
+  }
 
-      $user = $this->entityTypeManager()->getStorage('user')->load($this->leader->target_id);
-      $today = strtotime(date('d-m-Y'));
-      $isCurrent = ($this->field_end_date->value > $today);
-
-      // Add or delete role depending on isCurrent.
-      if ($isCurrent & !$user->hasRole($position_role)) {
-        $user->addRole($position_role);
-      } elseif (!$isCurrent & $user->hasRole($position_role)) {
-        $user->removeRole($position_role);
-      } 
-      $user->save();
-      parent::save();
-      //$cleanup = new ClubLeaderCleanup;
-      //$cleanup->roleCleanup();
-    }
-  }  
 }

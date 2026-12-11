@@ -3,12 +3,10 @@
 namespace Drupal\club_ride_tools;
 
 use Drupal\views\EntityViewsData;
-use Drupal\views\EntityViewsDataInterface;
 
 /**
- * Class implementing EntityViewsDataInterface exposes custom entity to views.
- * Reference this class in ClubRoute.php annotation handlers.
-  */
+ * Exposes club_route entities to Views.
+ */
+class ClubRouteViews extends EntityViewsData {
 
-class ClubRouteViews extends EntityViewsData implements EntityViewsDataInterface {
 }

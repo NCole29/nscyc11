@@ -13,7 +13,7 @@ id: node.event.field_image
 field_name: field_image
 entity_type: node
 bundle: event
-label: Image
+label: 'Image for home page'
 description: 'An image is required. You can keep the default image, upload a new one, or choose one from the library. The library includes two "Upcoming Event" images and a "Free event" generic image.'
 required: true
 translatable: false

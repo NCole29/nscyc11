@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.event.banner_image
+    - field.field.node.event.field_cancel
     - field.field.node.event.field_components
     - field.field.node.event.field_contact_person
     - field.field.node.event.field_contact_us
@@ -35,6 +36,7 @@ dependencies:
     - options
     - text
     - user
+    - webform
 third_party_settings:
   layout_builder:
     enabled: true
@@ -96,7 +98,7 @@ third_party_settings:
                   view_mode: default
                   link: true
                 third_party_settings: {  }
-            weight: 5
+            weight: 6
             additional: {  }
           2ba2f98c-84b5-4d96-b7fb-f27765d85633:
             uuid: 2ba2f98c-84b5-4d96-b7fb-f27765d85633
@@ -119,7 +121,7 @@ third_party_settings:
                   rel: '0'
                   target: '0'
                 third_party_settings: {  }
-            weight: 6
+            weight: 7
             additional: {  }
           bb1f35bd-1016-4ab5-a92f-145402ef2b4f:
             uuid: bb1f35bd-1016-4ab5-a92f-145402ef2b4f
@@ -143,7 +145,7 @@ third_party_settings:
                   time_wrapper: false
                   localize: false
                 third_party_settings: {  }
-            weight: 4
+            weight: 5
             additional: {  }
           307c4c86-7efc-466b-a148-49b9d3ca3e1e:
             uuid: 307c4c86-7efc-466b-a148-49b9d3ca3e1e
@@ -181,29 +183,6 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 9
             additional: {  }
-          f20c6178-4540-4140-86da-05c24e7a3b6c:
-            uuid: f20c6178-4540-4140-86da-05c24e7a3b6c
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_webform'
-              label: 'Registration form'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: webform_entity_reference_link
-                label: visually_hidden
-                settings:
-                  label: Register
-                  dialog: narrow
-                  attributes:
-                    class:
-                      - button
-                third_party_settings: {  }
-            weight: 7
-            additional: {  }
           c4f23eb5-ff3f-40a6-ab21-c0bf85afac2c:
             uuid: c4f23eb5-ff3f-40a6-ab21-c0bf85afac2c
             region: first
@@ -222,7 +201,7 @@ third_party_settings:
                   thousand_separator: ''
                   prefix_suffix: true
                 third_party_settings: {  }
-            weight: 8
+            weight: 10
             additional: {  }
           ed18025d-f7ca-4b98-8ed4-0cb26ca13dee:
             uuid: ed18025d-f7ca-4b98-8ed4-0cb26ca13dee
@@ -242,7 +221,7 @@ third_party_settings:
                   timezone_override: ''
                   format_type: medium
                 third_party_settings: {  }
-            weight: 9
+            weight: 11
             additional: {  }
           4fa46326-4018-4b6e-95ee-8535466371e1:
             uuid: 4fa46326-4018-4b6e-95ee-8535466371e1
@@ -252,7 +231,69 @@ third_party_settings:
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
-            weight: 10
+            weight: 12
+            additional: {  }
+          669a0c09-31d5-448d-90bd-2c3b31912747:
+            uuid: 669a0c09-31d5-448d-90bd-2c3b31912747
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_cancel'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          c5b9bd6f-8de5-4e26-addd-c842988b061a:
+            uuid: c5b9bd6f-8de5-4e26-addd-c842988b061a
+            region: first
+            configuration:
+              id: 'field_block:node:event:field_cancel'
+              label: Cancel
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: hidden
+                settings:
+                  format: custom
+                  format_custom_false: ''
+                  format_custom_true: '<h2>**  Canceled  **</h2>'
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          df630c52-c05f-485f-8457-afdf8e7fc385:
+            uuid: df630c52-c05f-485f-8457-afdf8e7fc385
+            region: first
+            configuration:
+              id: 'field_block:node:event:field_webform'
+              label: 'Registration form'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: webform_entity_reference_link
+                label: above
+                settings:
+                  label: Register
+                  dialog: normal
+                  attributes:
+                    class:
+                      - button
+                third_party_settings: {  }
+            weight: 9
             additional: {  }
         third_party_settings: {  }
       -
@@ -290,6 +331,16 @@ content:
     third_party_settings: {  }
     weight: -20
     region: first
+  field_cancel:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
   field_components:
     type: entity_reference_revisions_entity_view
     label: hidden
@@ -370,6 +421,15 @@ content:
     third_party_settings: {  }
     weight: 21
     region: first
+  field_webform:
+    type: webform_entity_reference_entity_view
+    label: above
+    settings:
+      source_entity: true
+      lazy: false
+    third_party_settings: {  }
+    weight: 22
+    region: first
   links:
     settings: {  }
     third_party_settings: {  }
@@ -382,7 +442,6 @@ hidden:
   field_registration_type: true
   field_resize_banner_image: true
   field_resize_text_image: true
-  field_webform: true
   field_webform_closing: true
   field_webform_limit: true
   field_webform_results: true

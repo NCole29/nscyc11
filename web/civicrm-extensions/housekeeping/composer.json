@@ -1,0 +1,5 @@
+{
+    "name": "civicrm/housekeeping",
+    "type": "civicrm-ext",
+    "description": "Purges the log files, caches and database tables that CiviCRM creates but never removes"
+}

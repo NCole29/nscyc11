@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @file
+ * Module hooks for Club module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Cache\Cache;
+
+/**
+ * Implements hook_civicrm_post().
+ */
+function club_civicrm_post(string $op, string $objectName, int $objectId, &$objectRef): void {
+  if (!in_array($op, ['create', 'edit'], TRUE)) {
+    return;
+  }
+
+  $contact_id = NULL;
+
+  if ($objectName === 'Custom' && is_array($objectRef)) {
+    // Custom field updates pass field records in $objectRef with entityID.
+    $first_field = reset($objectRef);
+    if (!empty($first_field['entityID'])) {
+      $contact_id = (int) $first_field['entityID'];
+    }
+  }
+  elseif (in_array($objectName, ['Individual', 'Contact'], TRUE)) {
+    $contact_id = (int) $objectId;
+  }
+
+  if ($contact_id) {
+    Cache::invalidateTags([
+      'club:contact:' . $contact_id,
+      'civicrm_contact_list',
+    ]);
+  }
+}

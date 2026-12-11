@@ -12,7 +12,7 @@ template: false
 archive: false
 id: century_members
 title: 'Century (members)'
-description: ''
+description: '<p><strong style="-webkit-text-stroke-width:0px;background-color:rgba(5, 80, 230, 0.05);color:rgb(34, 35, 48);font-family:Ginter, Inter, &quot;Helvetica Neue&quot;, BlinkMacSystemFont, -apple-system, &quot;Segoe UI&quot;, Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:bolder;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Data are sent to CiviCRM; webform submission data are automatically purged.</strong></p>'
 categories:
   - 'Paid event'
 elements: |-
@@ -42,127 +42,39 @@ elements: |-
         '#form_key': civicrm_1_contact_1_contact_existing
         '#parent': civicrm_1_contact_1_fieldset_fieldset
         '#extra': {  }
-      name_flex:
-        '#type': webform_flexbox
-        civicrm_1_contact_1_contact_first_name:
-          '#type': textfield
-          '#counter_type': character
-          '#counter_maximum': 64
-          '#counter_maximum_message': ' '
-          '#contact_type': individual
-          '#form_key': civicrm_1_contact_1_contact_first_name
-          '#extra':
-            width: 20
-          '#parent': civicrm_1_contact_1_fieldset_fieldset
-          '#title': 'First Name'
-          '#required': true
-        civicrm_1_contact_1_contact_last_name:
-          '#type': textfield
-          '#counter_type': character
-          '#counter_maximum': 64
-          '#counter_maximum_message': ' '
-          '#contact_type': individual
-          '#form_key': civicrm_1_contact_1_contact_last_name
-          '#extra':
-            width: 20
-          '#parent': civicrm_1_contact_1_fieldset_fieldset
-          '#title': 'Last Name'
-          '#required': true
-        civicrm_1_contact_1_email_email:
-          '#type': email
-          '#title': Email
-          '#size': 25
-          '#form_key': civicrm_1_contact_1_email_email
-          '#extra':
-            width: 20
-          '#parent': civicrm_1_contact_1_fieldset_fieldset
-          '#required': true
-      civicrm_1_contact_1_cg1_fieldset:
-        '#type': fieldset
-        '#title': '<h3>Emergency Contact</h3>'
-        '#form_key': civicrm_1_contact_1_cg1_fieldset
-        '#parent': contact_pagebreak
-        emerg_flex:
-          '#type': webform_flexbox
-          civicrm_1_contact_1_cg1_custom_1:
-            '#type': textfield
-            '#data_type': String
-            '#form_key': civicrm_1_contact_1_cg1_custom_1
-            '#extra':
-              width: 20
-            '#parent': civicrm_1_contact_1_cg1_fieldset
-            '#title': Name
-            '#required': true
-          civicrm_1_contact_1_cg1_custom_2:
-            '#type': textfield
-            '#title': Phone
-            '#input_mask': '(999) 999-9999'
-            '#required': true
-            '#data_type': String
-            '#form_key': civicrm_1_contact_1_cg1_custom_2
-            '#extra':
-              width: 20
-            '#parent': civicrm_1_contact_1_cg1_fieldset
-      registration_section:
-        '#type': webform_section
-        '#title': Registration
-        '#title_tag': h3
-        registration_container:
-          '#type': container
-          century_registration:
-            '#type': checkbox
-            '#title': 'Century registration'
-            '#description_display': after
-            '#default_value': true
-            '#return_value': '1'
-          civicrm_1_participant_1_participant_fee_amount:
-            '#type': civicrm_number
-            '#title': Fee
-            '#title_display': invisible
-            '#field_prefix': $
-            '#autocomplete': ''
-            '#readonly': true
-            '#states':
-              invisible:
-                ':input[name="century_registration"]':
-                  unchecked: true
-            '#default_value': '50'
-            '#options': yes_no
-            '#extra':
-              aslist: 1
-              multiple: 0
-            '#form_key': civicrm_1_participant_1_participant_fee_amount
-            '#parent': contact_pagebreak
-      section_waiver:
-        '#type': webform_section
-        '#title': 'Agree to the waiver'
-        '#description': |-
-          <p>You must indicate that you have read the waiver and agree to the waiver.</p>
-
-          <h4>&nbsp;<a href="/event-waiver" target="_blank">Read the waiver</a>.</h4>
-        '#title_tag': h3
-        i_have_read_the_waiver:
-          '#type': checkbox
-          '#title': 'I have read the waiver'
-          '#title_display': inline
-          '#required': true
-        civicrm_1_participant_1_cg5_custom_7:
-          '#type': civicrm_options
-          '#title': 'Agree to the waiver'
-          '#title_display': none
-          '#civicrm_live_options': 0
-          '#options':
-            1: 'I agree to the waiver'
-          '#required': true
-          '#required_error': 'You must agree to the waiver'
-          '#states':
-            visible:
-              ':input[name="i_have_read_the_waiver"]':
-                checked: true
-          '#form_key': civicrm_1_participant_1_cg5_custom_7
-          '#parent': contact_pagebreak
-          '#default_option': ''
-          '#default_value': ''
+      civicrm_1_contact_1_contact_first_name:
+        '#type': textfield
+        '#counter_type': character
+        '#counter_maximum': 64
+        '#counter_maximum_message': ' '
+        '#contact_type': individual
+        '#form_key': civicrm_1_contact_1_contact_first_name
+        '#extra':
+          width: 20
+        '#parent': civicrm_1_contact_1_fieldset_fieldset
+        '#title': 'First Name'
+        '#required': true
+      civicrm_1_contact_1_contact_last_name:
+        '#type': textfield
+        '#counter_type': character
+        '#counter_maximum': 64
+        '#counter_maximum_message': ' '
+        '#contact_type': individual
+        '#form_key': civicrm_1_contact_1_contact_last_name
+        '#extra':
+          width: 20
+        '#parent': civicrm_1_contact_1_fieldset_fieldset
+        '#title': 'Last Name'
+        '#required': true
+      civicrm_1_contact_1_email_email:
+        '#type': email
+        '#title': Email
+        '#size': 25
+        '#form_key': civicrm_1_contact_1_email_email
+        '#extra':
+          width: 20
+        '#parent': civicrm_1_contact_1_fieldset_fieldset
+        '#required': true
       civicrm_1_contact_1_contact_contact_id:
         '#type': hidden
         '#form_key': civicrm_1_contact_1_contact_contact_id
@@ -175,6 +87,70 @@ elements: |-
         '#parent': civicrm_1_contact_1_fieldset_fieldset
         '#extra': {  }
         '#title': 'User ID'
+    civicrm_1_contact_1_cg1_fieldset:
+      '#type': fieldset
+      '#title': '<h3>Emergency Contact</h3>'
+      '#form_key': civicrm_1_contact_1_cg1_fieldset
+      '#parent': contact_pagebreak
+      civicrm_1_contact_1_cg1_custom_1:
+        '#type': textfield
+        '#data_type': String
+        '#form_key': civicrm_1_contact_1_cg1_custom_1
+        '#extra':
+          width: 20
+        '#parent': civicrm_1_contact_1_cg1_fieldset
+        '#title': Name
+        '#required': true
+      civicrm_1_contact_1_cg1_custom_2:
+        '#type': textfield
+        '#title': Phone
+        '#input_mask': '(999) 999-9999'
+        '#required': true
+        '#data_type': String
+        '#form_key': civicrm_1_contact_1_cg1_custom_2
+        '#extra':
+          width: 20
+        '#parent': civicrm_1_contact_1_cg1_fieldset
+  section_waiver:
+    '#type': webform_section
+    '#title': 'Agree to the waiver'
+    '#description': '<p>You must indicate that you have read the waiver and agree to the waiver.</p><h3 class="text-align-center" style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);box-sizing:border-box;color:rgb(13, 49, 88);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;font-size:24px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;letter-spacing:normal;line-height:36px;margin-block:12px;margin-inline:0px;orphans:2;overflow-wrap:anywhere;text-align:center;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;"><strong>RELEASE AND WAIVER OF LIABILITY, ASSUMPTION OF RISK, AND INDEMNITY AGREEMENT ("Agreement") for</strong><br><strong>North Shore Cyclists, Inc.</strong></h3><p style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:left;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">IN CONSIDERATION of being permitted to participate in any way in North Shore Cyclists, Inc. ("Club") sponsored Bicycling Activities ("Activity") I, for myself, my personal representatives, assigns, heirs, and next of kin:</p><ol style="--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);display:block;font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:left;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;"><li style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-list-item-id="eabc10ba81d56c64ffd10c11429b5ad79"><strong style="--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;box-sizing:border-box;font-weight:bolder;">ACKNOWLEDGE</strong>, agree, and represent that I understand the nature of Bicycling Activities and that I am qualified, in good health, and in proper physical condition to participate in such Activity. I further acknowledge that the Activity will be conducted over public roads and facilities open to the public during the Activity and upon which the hazards of traveling are to be expected. I further agree and warrant that if at any time I believe conditions to be unsafe, I will immediately discontinue further participation in the Activity.</li><li style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-list-item-id="ed7de2aa945773e149520233be76e2709"><strong style="--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;box-sizing:border-box;font-weight:bolder;">FULLY UNDERSTAND</strong> that:&nbsp;<ol style="--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);display:block;"><li style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-list-item-id="e07372ebd20109b78a0ab7c3addbfdd98">BICYCLING ACTIVITIES INVOLVE RISKS AND DANGERS OF SERIOUS BODILY INJURY, INCLUDING PERMANENT DISABILITY, PARALYSIS, AND DEATH ("RISKS");</li><li style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-list-item-id="ee82ee5b434ee984cf172b9ae47134b00">these Risks and dangers may be caused by my own actions or inactions, the actions or inactions of others participating in the Activity, the conditions in which the Activity takes place, or THE NEGLIGENCE OF THE "RELEASEES" NAMED BELOW;&nbsp;</li><li style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-list-item-id="e519658f2daa170614d823f5f18c05ae7">there may be OTHER RISKS AND SOCIAL AND ECONOMIC LOSSES either not known to me or not readily foreseeable at this time; and I FULLY ACCEPT AND ASSUME ALL SUCH RISKS AND ALL RESPONSIBILITY FOR LOSSES, COSTS, AND DAMAGES I incur as a result of my participation in the Activity.</li></ol></li><li style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;background-color:initial;border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;" data-list-item-id="e8b55f791f07000580eedf26da0d9cfa5"><strong style="--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;box-sizing:border-box;font-weight:bolder;">HEREBY RELEASE, DISCHARGE, AND COVENANT NOT TO SUE</strong> the Club, the LAB, its respective administrators, directors, agents, officers, members, volunteers, and employees, other participants, any sponsors, advertisers, and, if applicable, owners and lessors of premises on which the Activity takes place, (each considered one of the "RELEASEES" herein) FROM ALL LIABILITY, CLAIMS, DEMANDS, LOSSES, OR DAMAGES ON MY ACCOUNT CAUSED OR ALLEGED TO BE CAUSED IN WHOLE OR IN PART BY THE NEGLIGENCE OF THE "RELEASEES" OR OTHERWISE, INCLUDING NEGLIGENT RESCUE OPERATIONS; AND I FURTHER AGREE that if, despite this RELEASE AND WAIVER OF LIABILITY, ASSUMPTION OF RISK, AND INDEMNITY AGREEMENT I, or anyone on my behalf, makes a claim against any of the Releasees, I WILL INDEMNIFY, SAVE, AND HOLD HARMLESS EACH OF THE RELEASEES from any litigation expenses, attorney fees, loss, liability, damage, or cost which any may incur as the result of such claim.</li></ol><p style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:left;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;"><br>I AM 18 YEARS OF AGE OR OLDER, HAVE READ AND UNDERSTAND THE TERMS OF THIS AGREEMENT, UNDERSTAND THAT I AM GIVING UP SUBSTANTIAL RIGHTS BY SIGNING THIS AGREEMENT, HAVE SIGNED IT VOLUNTARILY AND WITHOUT ANY INDUCEMENT OR ASSURANCE OF ANY NATURE AND INTEND IT TO BE A COMPLETE AND UNCONDITIONAL RELEASE OF ALL LIABILITY TO THE GREATEST EXTENT ALLOWED BY LAW. I AGREE THAT IF ANY PORTION OF THIS AGREEMENT IS HELD TO BE INVALID, THE BALANCE, NOTWITHSTANDING, SHALL CONTINUE IN FULL FORCE AND EFFECT.</p><p style="--solo-font:&apos;Open Sans&apos;,&apos;Helvetica Neue&apos;, Helvetica, Arial, sans-serif;--solo-text-align-end:right;--solo-text-align-start:left;-webkit-font-smoothing:antialiased;-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);border-color:rgb(203, 206, 215);box-sizing:border-box;color:rgb(38, 45, 56);font-family:&quot;Open Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:left;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">&nbsp;</p>'
+    '#title_tag': h3
+    i_have_read_the_waiver:
+      '#type': checkbox
+      '#title': 'I have read the waiver'
+      '#title_display': inline
+      '#required': true
+  registration_section:
+    '#type': fieldset
+    '#title': '<h3>Registration</h3>'
+    '#title_tag': h3
+    registration_container:
+      '#type': container
+      century_registration:
+        '#type': checkbox
+        '#title': 'Century registration'
+        '#description_display': after
+        '#default_value': true
+        '#return_value': '1'
+      civicrm_1_participant_1_participant_fee_amount:
+        '#type': civicrm_number
+        '#title': Fee
+        '#title_display': invisible
+        '#field_prefix': $
+        '#autocomplete': ''
+        '#readonly': true
+        '#states':
+          invisible:
+            ':input[name="century_registration"]':
+              unchecked: true
+        '#default_value': '50'
+        '#options': yes_no
+        '#extra':
+          aslist: 1
+          multiple: 0
+        '#form_key': civicrm_1_participant_1_participant_fee_amount
+        '#parent': contact_pagebreak
   contribution_pagebreak:
     '#type': webform_wizard_page
     '#form_key': contribution_pagebreak
@@ -228,6 +204,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''
@@ -314,8 +291,8 @@ settings:
   entity_limit_total_interval: null
   entity_limit_user: null
   entity_limit_user_interval: null
-  purge: none
-  purge_days: null
+  purge: all
+  purge_days: 1
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false

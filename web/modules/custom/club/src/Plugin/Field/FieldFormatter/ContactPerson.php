@@ -2,17 +2,15 @@
 
 namespace Drupal\club\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Access\AccessResultInterface;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\Plugin\Field\FieldFormatter\EntityReferenceFormatterBase;
-use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
-use Drupal\user\UserDataInterface;
 use Drupal\Core\Url;
-use Drupal\Core\Link;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation for link to the user webform contact form.
@@ -24,40 +22,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
   field_types: ["entity_reference"]
 )]
 
-class ContactPerson extends EntityReferenceFormatterBase implements ContainerFactoryPluginInterface {
-
-  /**
-   * The user data service.
-   *
-   * @var \Drupal\user\UserDataInterface
-   */
-  protected $userData;
-
-  /**
-   * {@inheritdoc}
-   */
-  public function __construct($plugin_id, $plugin_definition, FieldDefinitionInterface $field_definition,
-    array $settings, $label, $view_mode, array $third_party_settings, 
-    UserDataInterface $user_data) {
-    parent::__construct($plugin_id, $plugin_definition, $field_definition, $settings, $label,$view_mode, $third_party_settings);
-    $this->userData = $user_data;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
-    return new static(
-      $plugin_id,
-      $plugin_definition,
-      $configuration['field_definition'],
-      $configuration['settings'],
-      $configuration['label'],
-      $configuration['view_mode'],
-      $configuration['third_party_settings'],
-      $container->get('user.data'),
-    );
-  }
+class ContactPerson extends EntityReferenceFormatterBase {
 
   /**
    * {@inheritdoc}
@@ -66,49 +31,44 @@ class ContactPerson extends EntityReferenceFormatterBase implements ContainerFac
     $elements = [];
 
     foreach ($this->getEntitiesToView($items, $langcode) as $delta => $entity) {
- 
-      $contact_id = $entity->id();
+      $label = $entity->label();
 
-        $elements[$delta] = [
-          '#plain_text' => $entity->label(),
-          '#cache' => [
-            'tags' => $entity->getCacheTags(),
-          ] 
-        ];
-        // 1. Build the URL object with query parameters
-        $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_person'], [
-          'query' => [
-            'uid' => $contact_id,
-            'username' => $entity->label()
-          ],
-          'attributes' => [
-            'class' => ['webform-dialog', 'webform-dialog-normal'], 
-          ],
-        ]);
-        $elements[$delta] = [
-          '#type' => 'link',
-          '#title' => $entity->label(),
-          '#url' => $url,
-          '#cache' => [
-            'tags' => $entity->getCacheTags(),
-          ]
-        ];  
-    }  
+      $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_person'], [
+        'query' => [
+          'uid' => $entity->id(),
+          'username' => $label,
+        ],
+        'attributes' => [
+          'class' => ['webform-dialog', 'webform-dialog-normal'], 
+        ],
+      ]);
+      $elements[$delta] = [
+        '#type' => 'link',
+        '#title' => $label,
+        '#url' => $url,
+      ];
+      $cacheability = CacheableMetadata::createFromObject($entity);
+      $cacheability->addCacheTags(['webform:contact_person']);
+      $cacheability->applyTo($elements[$delta]);
+    }
 
+    if (!empty($elements)) {
+      $elements['#attached']['library'][] = 'webform/webform.dialog';
+    }
     return $elements;
   }
 
   /**
    * {@inheritdoc}
    */
-  public static function isApplicable(FieldDefinitionInterface $field_definition) {
-    return $field_definition->getFieldStorageDefinition()->getSetting('target_type') == 'user';
+  public static function isApplicable(FieldDefinitionInterface $field_definition): bool {
+    return $field_definition->getFieldStorageDefinition()->getSetting('target_type') === 'user';
   }
 
   /**
    * {@inheritdoc}
    */
-  protected function checkAccess(EntityInterface $entity) {
+  protected function checkAccess(EntityInterface $entity): AccessResultInterface {
     return $entity->access('view label', NULL, TRUE);
   }
 }

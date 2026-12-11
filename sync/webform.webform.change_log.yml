@@ -1,12 +1,12 @@
 uuid: 7338d874-3a40-4627-93a5-166a6f9c134e
 langcode: en
-status: open
+status: closed
 dependencies: {  }
 weight: 0
 open: null
 close: null
 uid: 1
-template: false
+template: true
 archive: false
 id: change_log
 title: 'Change Log'
@@ -116,6 +116,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''

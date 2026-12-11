@@ -1,15 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\club\Plugin\WebformHandler;
 
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\node\NodeInterface;
 use Drupal\webform\Plugin\WebformHandlerBase;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * @WebformHandler(
- *   id = "SubmissionLimit",
+ *   id = "submission_limit",
  *   label = @Translation("Submission limit"),
  *   category = @Translation("Club"),
  *   description = @Translation("Set limit in node field. Webform status is changed to 'closed' on node."),
@@ -36,38 +39,43 @@ class SubmissionLimit extends WebformHandlerBase {
   /**
    * {@inheritdoc}
    */
-  public function postSave(WebformSubmissionInterface $webform_submission, $update = true) {
- 
-    $source_entity = $webform_submission->getSourceEntity();
-
-    if ($source_entity->hasField('field_webform_limit')) {
-      $limit = $source_entity->get('field_webform_limit')->value;
-    }
-
-    if (empty($limit)) {
+  public function postSave(WebformSubmissionInterface $webform_submission, $update = TRUE): void {
+    // Skip if this is an edit to an existing submission or a saved draft.
+    if ($update || $webform_submission->isDraft()) {
       return;
     }
 
-    // Get webform ID and node ID.
-    $webform_id = $webform_submission->getWebform()->id(); 
-    $nid = $source_entity->get('nid')->value;
-      
-    // Count submissions to this webform node.
-    $entity_storage = $this->entityTypeManager->getStorage('webform_submission');
+    $source_entity = $webform_submission->getSourceEntity();
 
-    $query = $entity_storage->getQuery();
-    $query->condition('webform_id', $webform_id);
-    $query->condition('entity_id', $nid);
-    $query->accessCheck(FALSE);
-    $query->count();
-    $count = $query->execute();
-    
-    if ($count >= $limit) {
-      $node = $this->entityTypeManager->getStorage('node')->load($nid); 
-    
-      // Close the form.
-      $node->field_webform->status = 'closed';
-      $node->save();
+    // Ensure the submission came from a node with the required fields.
+    if (!$source_entity instanceof NodeInterface
+      || !$source_entity->hasField('field_webform_limit')
+      || !$source_entity->hasField('field_webform')
+    ) {
+      return;
+    }
+
+    $limit = (int) $source_entity->get('field_webform_limit')->value;
+    if ($limit <= 0) {
+      return;
+    }
+   
+    // Count completed submissions for this webform and node.
+     $count = $this->entityTypeManager
+      ->getStorage('webform_submission')
+      ->getQuery()
+      ->condition('webform_id', $webform_submission->getWebform()->id())
+      ->condition('entity_type', 'node')
+      ->condition('entity_id', $source_entity->id())
+      ->condition('in_draft', 0)
+      ->accessCheck(FALSE)
+      ->count()
+      ->execute();
+
+    // Close the form on the node if the limit is reached and it isn't already closed.
+    if ($count >= $limit && $source_entity->get('field_webform')->status !== 'closed') {
+      $source_entity->get('field_webform')->status = 'closed';
+      $source_entity->save();
     }
   }
 }

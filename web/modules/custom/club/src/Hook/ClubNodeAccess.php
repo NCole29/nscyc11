@@ -10,40 +10,42 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 
+/**
+ * Hook implementations for node access control.
+ */
 class ClubNodeAccess {
 
   /**
-   * Implements hook_ENTITY_TYPE_access().
-   * 
+   * Implements hook_ENTITY_TYPE_access() for node entities.
    */
   #[Hook('node_access')]
-  function nodeAccess(NodeInterface $node, $operation, AccountInterface $account): AccessResultInterface {
+  public function nodeAccess(NodeInterface $node, string $operation, AccountInterface $account): AccessResultInterface {
+    // Only evaluate update and delete operations.
+    if (!in_array($operation, ['update', 'delete'], TRUE)) {
+      return AccessResult::neutral();
+    }
 
-    // Allow edit/delete access for ride leaders.
+    // Only apply to content types that have the ride leader field.
     if (!$node->hasField('field_ride_leader')) {
       return AccessResult::neutral();
     }
 
-    $type = $node->bundle();
-    $ids = array_column($node->get('field_ride_leader')->getValue(), 'target_id');
+    // Cast target IDs to integers so strict comparison with $account->id() works.
+    $raw_ids = array_column($node->get('field_ride_leader')->getValue(), 'target_id');
+    $leader_ids = array_map('intval', $raw_ids);
 
-    $isCoAuthor = AccessResult::allowedIf(in_array($account->id(), $ids, TRUE))
+    $is_ride_leader = AccessResult::allowedIf(in_array((int) $account->id(), $leader_ids, TRUE))
       ->cachePerUser()
       ->addCacheableDependency($node);
 
-    switch ($operation) {
-      case 'update':
-        return AccessResult::allowedIfHasPermission($account, 'edit own ' . $type . ' content')
-          ->andIf($isCoAuthor);
+    $bundle = $node->bundle();
 
-      case 'delete':
-        return AccessResult::allowedIfHasPermission($account, 'delete own ' . $type . ' content')
-          ->andIf($isCoAuthor);
-
-      default:
-        $access = AccessResult::neutral();
-    }
-    return $access;
+    return match ($operation) {
+      'update' => AccessResult::allowedIfHasPermission($account, "edit own {$bundle} content")
+        ->andIf($is_ride_leader),
+      'delete' => AccessResult::allowedIfHasPermission($account, "delete own {$bundle} content")
+        ->andIf($is_ride_leader),
+    };
   }
 
 }

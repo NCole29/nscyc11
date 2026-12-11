@@ -4,18 +4,33 @@ declare(strict_types=1);
 
 namespace Drupal\club\Hook;
 
-use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Extension\ExtensionPathResolver;
+use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Routing\AdminContext;
 
+/**
+ * Hook implementations for templates, theme registry, and page attachments.
+ */
 class ClubTemplates {
 
-  /** 
-   * Implements hook_theme to register templates.
+  /**
+   * Constructs a new ClubTemplates object.
+   */
+  public function __construct(
+    protected AdminContext $adminContext,
+    protected ExtensionPathResolver $extensionPathResolver,
+  ) {}
+
+  /**
+   * Implements hook_theme().
+   *
+   * Note: Only keep this if the 'club' module owns these templates.
+   * If altering the contributed FontAwesome module's templates, move 'uri'
+   * into registryAlter() instead.
    */
   #[Hook('theme')]
-  public function addTemplates() {
+  public function addTemplates(): array {
     return [
-      // Adding 'uri' to variables so its available in paragraph templates.
       'fontawesomeicons' => [
         'variables' => [
           'icons' => NULL,
@@ -35,16 +50,17 @@ class ClubTemplates {
           'uri' => NULL,
         ],
       ],
-    ];      
-  } 
-
+    ];
+  }
   /**
-   * Implements hook_page_attachments() to add custom CSS to admin pages.
+   * Implements hook_page_attachments().
    */
   #[Hook('page_attachments')]
-  function adminStyles(array &$attachments) {
-    // Check if the current route is an admin route
-    if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+  public function adminStyles(array &$attachments): void {
+    // Vary cache by whether the current route is an admin route.
+    //$attachments['#cache']['contexts'][] = 'route.is_admin';//This throws error
+
+    if ($this->adminContext->isAdminRoute()) {
       $attachments['#attached']['library'][] = 'club/admin-overrides';
     }
   }
@@ -53,19 +69,10 @@ class ClubTemplates {
    * Implements hook_theme_registry_alter().
    */
   #[Hook('theme_registry_alter')]
-  function registryAlter(&$theme_registry) {
-    // Check if the focal_point theme hook exists in the registry
+  public function registryAlter(array &$theme_registry): void {
     if (isset($theme_registry['focal_point_preview_page'])) {
-      /** @var \Drupal\Core\Extension\ExtensionPathResolver $path_resolver */
-      $path_resolver = \Drupal::service('extension.path.resolver');
-      
-      // Get the path to your custom club module
-      $custom_module_path = $path_resolver->getPath('module', 'club');
-      
-      // Override the path to the template folder
+      $custom_module_path = $this->extensionPathResolver->getPath('module', 'club');
       $theme_registry['focal_point_preview_page']['path'] = $custom_module_path . '/templates';
-      
-      // Override the template filename (do not include '.html.twig' extension here)
       $theme_registry['focal_point_preview_page']['template'] = 'focal-point-preview-custom';
     }
   }

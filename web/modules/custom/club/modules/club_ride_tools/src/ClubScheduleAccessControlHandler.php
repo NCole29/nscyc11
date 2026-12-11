@@ -14,28 +14,31 @@ class ClubScheduleAccessControlHandler extends EntityAccessControlHandler {
 
   /**
    * {@inheritdoc}
-   *
-   * Link the activities to the permissions. checkAccess() is called with the
-   * $operation as defined in the routing.yml file.
    */
-
   protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account) {
-    // Check the admin_permission as defined in your @ContentEntityType
-    // annotation.
-
     $admin_permission = $this->entityType->getAdminPermission();
-    if ($account->hasPermission($admin_permission)) {
-      return AccessResult::allowed();
+    if (is_string($admin_permission) && $admin_permission !== '' && $account->hasPermission($admin_permission)) {
+      return AccessResult::allowed()->cachePerPermissions();
+    } 
+
+    return match ($operation) {
+      'view' => AccessResult::allowedIfHasPermission($account, 'view club_schedule entity'),
+      'update' => AccessResult::allowedIfHasPermission($account, 'edit club_schedule entity'),
+      'delete' => AccessResult::allowedIfHasPermission($account, 'delete club_schedule entity'),
+      default => AccessResult::neutral(),
+    };
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function checkCreateAccess(AccountInterface $account, array $context, $entity_bundle = NULL) {
+    $admin_permission = $this->entityType->getAdminPermission();
+    if (is_string($admin_permission) && $admin_permission !== '' && $account->hasPermission($admin_permission)) {
+      return AccessResult::allowed()->cachePerPermissions();
     }
 
-    switch ($operation) {
-      case 'view':
-        return AccessResult::allowedIfHasPermission($account, 'view club_schedule entity');
-
-      case 'update':
-        return AccessResult::allowedIfHasPermission($account, 'edit club_schedule entity');
-    }
-    return AccessResult::neutral();
+    return AccessResult::allowedIfHasPermission($account, 'add club_schedule entity');
   }
 
 }

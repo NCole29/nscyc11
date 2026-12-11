@@ -1,0 +1,5 @@
+{
+    "name": "civicrm/archivemailing",
+    "type": "civicrm-extension",
+    "description": "When mailings are archived, compile stats and tidy up the database details"
+}

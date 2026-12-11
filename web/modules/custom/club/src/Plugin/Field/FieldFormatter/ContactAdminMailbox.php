@@ -2,6 +2,7 @@
 
 namespace Drupal\club\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
@@ -25,42 +26,49 @@ class ContactAdminMailbox extends EntityReferenceFormatterBase {
    * {@inheritdoc}
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
-    $parent_entity = $items->getEntity();
     $elements = [];
 
-    foreach ($this->getEntitiesToView($items, $langcode) as $entity) {
-      $value = $entity->id();
-      $label = $entity->label();
+    foreach ($this->getEntitiesToView($items, $langcode) as $delta => $entity) {
+      $value = (int) $entity->id();
 
-      if ($label <> 'Personal contact form') {
+      // 56 = Personal contact form.
+      if ($value !== 56) {
         $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_us'], [
           'query' => [
             'id' => 0,
-            'mail_to' => $value
+            'mail_to' => $value,
           ],
           'attributes' => [
-            'class' => ['webform-dialog', 'webform-dialog-normal'], 
+            'class' => ['webform-dialog', 'webform-dialog-normal'],
           ],
         ]);
-        $elements[] = [
+        $elements[$delta] = [
           '#type' => 'link',
-          '#title' => $label,
+          '#title' => $entity->label(),
           '#url' => $url,
-          '#cache' => [
-            'tags' => $entity->getCacheTags(),
-          ]
+          '#attached' => [
+            'library' => [
+              'webform/webform.dialog',
+            ],
+          ],
         ];  
+
+        // Apply entity cacheability and target webform cache tag to this item.
+        $cacheability = CacheableMetadata::createFromObject($entity);
+        $cacheability->addCacheTags(['webform:contact_us']);
+        $cacheability->applyTo($elements[$delta]);
       }
     }
+
     return $elements;
   }
 
   /**
    * {@inheritdoc}
    */
-  public static function isApplicable(FieldDefinitionInterface $field_definition) {
+  public static function isApplicable(FieldDefinitionInterface $field_definition): bool {
     // This formatter is only available for taxonomy terms.
-    return $field_definition->getFieldStorageDefinition()->getSetting('target_type') == 'taxonomy_term';
+    return $field_definition->getFieldStorageDefinition()->getSetting('target_type') === 'taxonomy_term';
   }
 
 }

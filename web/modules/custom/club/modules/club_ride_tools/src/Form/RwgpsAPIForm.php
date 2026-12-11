@@ -1,16 +1,16 @@
 <?php
 
-/**
- * @file
- * Contains Drupal\club_ride_tools\Form\RwgpsAPIForm.
- */
 namespace Drupal\club_ride_tools\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 
+/**
+ * Configures Ride with GPS (RWGPS) API settings for club_ride_tools.
+ */
 class RwgpsAPIForm extends ConfigFormBase {
- /**
+
+  /**
    * {@inheritdoc}
    */
   protected function getEditableConfigNames() {
@@ -23,10 +23,10 @@ class RwgpsAPIForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function getFormId() {
-    return 'rwgps_api_form';
+    return 'club_ride_tools_rwgps_api_form';
   }
 
-   /**
+  /**
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
@@ -42,14 +42,15 @@ class RwgpsAPIForm extends ConfigFormBase {
     return parent::buildForm($form, $form_state);
   }
 
-   /**
+  /**
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     parent::submitForm($form, $form_state);
 
     $this->config('club.adminsettings')
-      ->set('rwgps_api', $form_state->getValue('rwgps_api'))
+      ->set('rwgps_api', trim((string) $form_state->getValue('rwgps_api')))
       ->save();
   }
+
 }

@@ -1,0 +1,34 @@
+# Pipeline for this extension.
+#
+#   lint.yml      coding standards (civilint) and PHP version compatibility
+#   composer.yml  publishes a tag to the Composer Packages registry
+#   phpunit.yml   builds CiviCRM Standalone and runs tests/phpunit
+#   security.yml  dependency audits, secret scanning (gitleaks) and semgrep
+#   legacy.yml    deprecated core API, outdated civix scaffolding, Smarty 5 breakage
+#
+# All live in infra/extension-ci and are extension-agnostic. See
+# https://lab.civicrm.org/infra/gitlab/-/issues/50
+include:
+  - project: 'infra/extension-ci'
+    ref: main
+    file:
+      - '/lint.yml'
+      - '/composer.yml'
+      - '/phpunit.yml'
+      - '/security.yml'
+      - '/legacy.yml'
+
+# Housekeeping supports the extended security release (ESR) as well, which is
+# older than the templates' minimum. Read by phpunit:min and legacy-scan.
+.versions:
+  variables:
+    CIVICRM_MIN_VERSION: "~6.16.0"
+
+# Oldest supported stack. Must pass.
+phpunit:min:
+  extends: .phpunit-min
+
+# Early warning of core drift. Never blocks a merge request.
+phpunit:max:
+  extends: .phpunit-max
+  allow_failure: true

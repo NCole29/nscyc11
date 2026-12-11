@@ -44,6 +44,9 @@
   margin-bottom: 0.25rem;
   line-height: 1.5rem !important;
 }
+.info-details ul {
+  margin-bottom: 1rem;
+}
 .info-details blockquote {
   padding-left: 0;
 }

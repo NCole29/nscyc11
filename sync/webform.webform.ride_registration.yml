@@ -1,7 +1,9 @@
 uuid: 02d77994-1875-45f6-9624-e858c7cbeddb
 langcode: en
-status: open
-dependencies: {  }
+status: closed
+dependencies:
+  module:
+    - club
 weight: 0
 open: null
 close: null
@@ -10,7 +12,7 @@ template: false
 archive: false
 id: ride_registration
 title: 'Ride registration'
-description: ''
+description: '<p>Form is not fully tested. Designed for recurring rides which need submission of Ride name and Ride date.</p>'
 categories:
   - Ride
 elements: |-

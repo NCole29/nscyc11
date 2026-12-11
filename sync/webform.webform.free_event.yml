@@ -1,4 +1,4 @@
-uuid: 158e6801-89b5-4ab4-8e70-7f9b897b15e3
+uuid: 1baf7216-8577-4992-8845-b3e703e27bf3
 langcode: en
 status: open
 dependencies:
@@ -8,8 +8,6 @@ dependencies:
 third_party_settings:
   honeypot:
     honeypot: true
-_core:
-  default_config_hash: g6eyPGdXD8RHJDpkHc4R-eTk0KRMrarP66BU9jyJ2Cc
 weight: 0
 open: null
 close: null
@@ -18,7 +16,7 @@ template: false
 archive: false
 id: free_event
 title: 'Free event, login required'
-description: '<p>Form collects name and email.<br>Select this form when creating or editing an Event page, when the event is free but registration is required.</p>'
+description: '<p>Form collects name and email.<br>Select this form when creating or editing an Event page, when the event is free, registration is required and limited to members.</p>'
 categories:
   - 'Free event'
 elements: |-
@@ -34,11 +32,8 @@ elements: |-
       '#description_display': invisible
       '#widget': hidden
       '#none_prompt': 'You are not logged in. Please complete the form'
-      '#show_hidden_contact': 1
       '#results_display':
         display_name: display_name
-        email: email
-      '#required': true
       '#hide_fields':
         name: name
         email: email
@@ -51,32 +46,22 @@ elements: |-
       '#form_key': civicrm_1_contact_1_contact_existing
       '#parent': civicrm_1_contact_1_fieldset_fieldset
       '#extra': {  }
+      '#required': true
     civicrm_1_contact_1_contact_first_name:
       '#type': textfield
       '#title': 'First Name'
-      '#field_suffix': ' '
+      '#title_display': inline
       '#size': 20
       '#prepopulate': true
-      '#format': raw
       '#contact_type': individual
       '#form_key': civicrm_1_contact_1_contact_first_name
       '#extra':
         width: 20
-        '#gap': '20px 5px'
       '#parent': civicrm_1_contact_1_fieldset_fieldset
-    flexbox:
-      '#type': webform_flexbox
-      '#align_items': center
-      '#access': false
-      key:
-        '#type': text_format
-        '#title': ' title'
-        '#allowed_formats':
-          basic_html: basic_html
-          plain_text: plain_text
     civicrm_1_contact_1_contact_last_name:
       '#type': textfield
       '#title': 'Last Name'
+      '#title_display': inline
       '#size': 20
       '#prepopulate': true
       '#contact_type': individual
@@ -84,46 +69,25 @@ elements: |-
       '#extra':
         width: 20
       '#parent': civicrm_1_contact_1_fieldset_fieldset
-    civicrm_1_contact_1_contact_user_id:
-      '#type': hidden
-      '#title': 'User Id'
-      '#form_key': civicrm_1_contact_1_contact_user_id
-      '#parent': civicrm_1_contact_1_fieldset_fieldset
-      '#extra': {  }
-    civicrm_1_contact_1_contact_contact_id:
-      '#type': hidden
-      '#form_key': civicrm_1_contact_1_contact_contact_id
-      '#parent': civicrm_1_contact_1_fieldset_fieldset
-      '#extra': {  }
-      '#title': 'Contact ID'
     civicrm_1_contact_1_email_email:
       '#type': email
+      '#title': Email
+      '#size': 25
+      '#prepopulate': true
+      '#states':
+        invisible:
+          ':input[name="civicrm_1_contact_1_contact_user_id"]':
+            filled: true
       '#form_key': civicrm_1_contact_1_email_email
       '#extra':
         width: 20
       '#parent': civicrm_1_contact_1_fieldset_fieldset
-      '#title': Email
-                                                 
-                              
-               
-                   
-                 
-                                     
-                                   
-                     
-                                   
-                     
-                     
-                                                               
-                 
-                                      
-                                    
-                    
-                                    
-                    
-                                                      
-                        
-                                   
+    civicrm_1_contact_1_contact_user_id:
+      '#type': hidden
+      '#form_key': civicrm_1_contact_1_contact_user_id
+      '#parent': civicrm_1_contact_1_fieldset_fieldset
+      '#extra': {  }
+      '#title': 'User ID'
   civicrm_1_activity_1_fieldset_fieldset:
     '#type': fieldset
     '#title': Event
@@ -151,7 +115,7 @@ elements: |-
 css: ''
 javascript: ''
 settings:
-  ajax: true
+  ajax: false
   ajax_scroll_top: form
   ajax_progress_type: ''
   ajax_effect: ''
@@ -165,7 +129,7 @@ settings:
   form_open_message: ''
   form_close_message: ''
   form_exception_message: ''
-  form_previous_submissions: false
+  form_previous_submissions: true
   form_confidential: false
   form_confidential_message: ''
   form_disable_remote_addr: false
@@ -173,7 +137,7 @@ settings:
   form_prepopulate: false
   form_prepopulate_source_entity: false
   form_prepopulate_source_entity_required: false
-  form_prepopulate_source_entity_type: civicrm_contact
+  form_prepopulate_source_entity_type: ''
   form_unsaved: false
   form_disable_back: false
   form_submit_back: false
@@ -181,7 +145,7 @@ settings:
   form_novalidate: false
   form_disable_inline_errors: false
   form_required: false
-  form_autofocus: false
+  form_autofocus: true
   form_details_toggle: false
   form_reset: false
   form_access_denied: default
@@ -203,22 +167,17 @@ settings:
   submission_locked_message: ''
   submission_log: false
   submission_excluded_elements: {  }
-  submission_exclude_empty: true
-  submission_exclude_empty_checkbox: true
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
   submission_views:
-    free_event:
-      title: 'Free event reigstrations'
+    embed_review:
+      title: Registrations
       view: 'webform_submissions_custom:embed_review'
       webform_routes: {  }
       node_routes:
         - entity.node.webform.results_submissions
-        - entity.node.webform.user.submissions
   submission_views_replace: {  }
-  submission_user_columns:
-    - serial
-    - element__civicrm_1_contact_1_contact_existing
-    - element__civicrm_1_contact_1_contact_first_name
-    - element__civicrm_1_contact_1_contact_last_name
+  submission_user_columns: {  }
   submission_user_duplicate: false
   submission_access_denied: default
   submission_access_denied_title: ''
@@ -229,7 +188,7 @@ settings:
   autofill: false
   autofill_message: ''
   autofill_excluded_elements: {  }
-  wizard_progress_bar: false
+  wizard_progress_bar: true
   wizard_progress_pages: false
   wizard_progress_percentage: false
   wizard_progress_link: false
@@ -267,7 +226,7 @@ settings:
   confirmation_type: page
   confirmation_url: ''
   confirmation_title: '[current-page:title] registration'
-  confirmation_message: '<h3><strong>Your registration is completed</strong></h3><p>Registrant:&nbsp;<strong>[webform_submission:values:civicrm_1_contact_1_contact_first_name]&nbsp;[webform_submission:values:civicrm_1_contact_1_contact_last_name]</strong><br>Event:&nbsp;<strong>[webform_submission:node]</strong><br>Event date: <strong>[webform_submission:node:field_date]</strong><br>Location:&nbsp;<strong>[webform_submission:node:field_location:entity]</strong><br>Registration date:&nbsp;[webform_submission:completed:custom:D, M j, Y g:ia]<br>&nbsp;</p>'
+  confirmation_message: '<h3>Registration is complete.</h3><p>Registant:&nbsp;<strong>[webform_submission:values:civicrm_1_contact_1_contact_first_name]&nbsp;[webform_submission:values:civicrm_1_contact_1_contact_last_name]</strong><br>Event:&nbsp;<strong>[webform_submission:node]</strong><br>Registration date:&nbsp;[webform_submission:completed:custom:D, M j, Y g:ia]<br>&nbsp;</p>'
   confirmation_attributes: {  }
   confirmation_back: false
   confirmation_back_label: ''
@@ -292,19 +251,19 @@ settings:
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false
-  token_view: true
-  token_update: true
+  token_view: false
+  token_update: false
   token_delete: false
   serial_disabled: false
 access:
   create:
     roles:
-      - member
+      - anonymous
+      - authenticated
     users: {  }
     permissions: {  }
   view_any:
-    roles:
-      - authenticated
+    roles: {  }
     users: {  }
     permissions: {  }
   update_any:
@@ -320,26 +279,19 @@ access:
     users: {  }
     permissions: {  }
   view_own:
-    roles:
-      - anonymous
-      - authenticated
+    roles: {  }
     users: {  }
     permissions: {  }
   update_own:
-    roles:
-      - anonymous
-      - authenticated
+    roles: {  }
     users: {  }
     permissions: {  }
   delete_own:
-    roles:
-      - anonymous
-      - authenticated
+    roles: {  }
     users: {  }
     permissions: {  }
   administer:
-    roles:
-      - administrator
+    roles: {  }
     users: {  }
     permissions: {  }
   test:
@@ -347,8 +299,7 @@ access:
     users: {  }
     permissions: {  }
   configuration:
-    roles:
-      - administrator
+    roles: {  }
     users: {  }
     permissions: {  }
 handlers:
@@ -364,7 +315,7 @@ handlers:
       nid: 1
       number_of_contacts: '1'
       1_contact_type: individual
-      1_webform_label: 'Contact 1'
+      1_webform_label: 'Contact information'
       civicrm_1_contact_1_contact_contact_sub_type: {  }
       civicrm_1_contact_1_contact_existing: create_civicrm_webform_element
       civicrm_1_contact_1_contact_first_name: create_civicrm_webform_element
@@ -379,7 +330,7 @@ handlers:
       civicrm_1_contact_1_contact_preferred_language: 0
       civicrm_1_contact_1_contact_communication_style_id: 0
       civicrm_1_contact_1_contact_image_url: 0
-      civicrm_1_contact_1_contact_contact_id: create_civicrm_webform_element
+      civicrm_1_contact_1_contact_contact_id: 0
       civicrm_1_contact_1_contact_user_id: create_civicrm_webform_element
       civicrm_1_contact_1_contact_external_identifier: 0
       civicrm_1_contact_1_contact_source: 0
@@ -398,17 +349,18 @@ handlers:
       civicrm_1_contact_1_email_is_primary: '1'
       contact_1_number_of_website: '0'
       contact_1_number_of_im: '0'
+      contact_1_number_of_cg19: '0'
       contact_1_number_of_cg6: '0'
       prefix_known: ''
       prefix_unknown: ''
-      toggle_message: 0
-      message: ''
+      toggle_message: 1
+      message: "You are viewing this form as [display name]. Please {click here if that's not you}."
       activity_number_of_activity: '1'
       activity_1_settings_existing_activity_status:
         '': ''
       activity_1_settings_details:
-        view_link: view_link
         entire_result: 0
+        view_link: 0
         edit_link: 0
         view_link_secure: 0
         update_existing: 0
@@ -430,7 +382,7 @@ handlers:
       civicrm_1_activity_1_activityupload_file_1: 0
       civicrm_1_activity_1_activityupload_file_2: 0
       civicrm_1_activity_1_activityupload_file_3: 0
-      participant_reg_type: separate
+      participant_reg_type: '0'
       reg_options:
         event_type:
           any: any
@@ -438,7 +390,7 @@ handlers:
         show_future_events: '1'
         show_public_events: all
         title_display: title
-        show_full_events: 0
+        show_full_events: 1
         event_sort_field: start_date
         show_remaining: '0'
         validate: 1
@@ -446,15 +398,8 @@ handlers:
         disable_unregister: 0
         allow_url_load: 0
         disable_primary_participant: 0
-      participant_1_number_of_participant: '1'
-      civicrm_1_participant_1_participant_event_id:
-        create_civicrm_webform_element: create_civicrm_webform_element
-      civicrm_1_participant_1_participant_role_id:
-        1: '1'
-      civicrm_1_participant_1_participant_status_id: '0'
-      civicrm_1_participant_1_participant_note: 0
-      civicrm_1_participant_1_participant_fee_amount: 0
-      civicrm_1_participant_1_cg5_custom_7: 0
+      membership_options:
+        show_status_message: 1
       membership_1_number_of_membership: '0'
       civicrm_1_contribution_1_contribution_enable_contribution: '0'
       checksum_text: ''
@@ -471,7 +416,7 @@ handlers:
               1:
                 contact_type: individual
                 contact_sub_type: {  }
-                webform_label: 'Contact 1'
+                webform_label: 'Contact information'
             matching_rule: Unsupervised
             number_of_cg1: '0'
             number_of_other: '0'
@@ -480,6 +425,7 @@ handlers:
             number_of_email: '1'
             number_of_website: '0'
             number_of_im: '0'
+            number_of_cg19: '0'
             number_of_cg6: '0'
             email:
               1:
@@ -489,24 +435,16 @@ handlers:
           number_of_activity: '1'
           1:
             existing_activity_status: {  }
-            details:
-              view_link: view_link
+            details: {  }
             activity:
               1:
                 activity_type_id: '5'
                 target_contact_id:
                   1: '1'
-        participant:
-          1:
-            number_of_participant: '1'
-            participant:
-              1:
-                role_id:
-                  1: '1'
         membership:
           1:
             number_of_membership: '0'
-        participant_reg_type: separate
+        participant_reg_type: '0'
         reg_options:
           event_type:
             any: any
@@ -514,7 +452,7 @@ handlers:
           show_future_events: '1'
           show_public_events: all
           title_display: title
-          show_full_events: 0
+          show_full_events: 1
           event_sort_field: start_date
           show_remaining: '0'
           validate: 1

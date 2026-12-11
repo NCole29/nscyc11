@@ -65,7 +65,7 @@ third_party_settings:
                 settings:
                   link: false
                 third_party_settings: {  }
-            weight: 5
+            weight: 6
             additional: {  }
           2aa2ffda-04f5-4bac-8a2a-0ad131b8b8fc:
             uuid: 2aa2ffda-04f5-4bac-8a2a-0ad131b8b8fc
@@ -83,7 +83,7 @@ third_party_settings:
                 label: above
                 settings: {  }
                 third_party_settings: {  }
-            weight: 10
+            weight: 11
             additional: {  }
           930d064d-721f-4dc0-8a0f-4d941ec0798b:
             uuid: 930d064d-721f-4dc0-8a0f-4d941ec0798b
@@ -136,7 +136,7 @@ third_party_settings:
                 settings:
                   allowed_html_tags: '<b><i><strong><span><br><a>'
                 third_party_settings: {  }
-            weight: 6
+            weight: 7
             additional: {  }
           6133e5e1-6dfa-4308-bcd6-93a8aa976392:
             uuid: 6133e5e1-6dfa-4308-bcd6-93a8aa976392
@@ -151,7 +151,7 @@ third_party_settings:
               formatter:
                 settings: {  }
                 third_party_settings: {  }
-            weight: 11
+            weight: 16
             additional: {  }
           9bb2b3ef-4a0b-46a9-8d3f-8254165e972e:
             uuid: 9bb2b3ef-4a0b-46a9-8d3f-8254165e972e
@@ -206,7 +206,7 @@ third_party_settings:
                   time_wrapper: false
                   localize: false
                 third_party_settings: {  }
-            weight: 3
+            weight: 4
             additional: {  }
           9339ed92-2b31-4097-870f-43b50e73effc:
             uuid: 9339ed92-2b31-4097-870f-43b50e73effc
@@ -222,7 +222,7 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 4
+            weight: 5
             additional: {  }
           9d6209e0-63e9-42b9-b09f-5c2a45cf0690:
             uuid: 9d6209e0-63e9-42b9-b09f-5c2a45cf0690
@@ -241,7 +241,7 @@ third_party_settings:
                 settings:
                   view_mode: default
                 third_party_settings: {  }
-            weight: 7
+            weight: 8
             additional: {  }
           f38cc5eb-1499-4c87-89a2-ab7c46b4bb09:
             uuid: f38cc5eb-1499-4c87-89a2-ab7c46b4bb09
@@ -259,7 +259,7 @@ third_party_settings:
                 label: above
                 settings: {  }
                 third_party_settings: {  }
-            weight: 8
+            weight: 9
             additional: {  }
           3a981a25-2b38-43ac-aa5c-3c4532e0babb:
             uuid: 3a981a25-2b38-43ac-aa5c-3c4532e0babb
@@ -278,11 +278,45 @@ third_party_settings:
                 settings:
                   view_mode: default
                 third_party_settings: {  }
-            weight: 9
+            weight: 10
+            additional: {  }
+          023a86c8-6145-4f39-bd20-20ca6c99734d:
+            uuid: 023a86c8-6145-4f39-bd20-20ca6c99734d
+            region: second
+            configuration:
+              id: 'views_block:club_route_blocks-route_list'
+              label: ''
+              label_display: visible
+              provider: views
+              context_mapping: {  }
+              views_label: ''
+              items_per_page: null
+            weight: 19
+            additional: {  }
+          5e588059-5c85-44b2-92e2-75cc3849b0b1:
+            uuid: 5e588059-5c85-44b2-92e2-75cc3849b0b1
+            region: first
+            configuration:
+              id: 'field_block:node:ride:field_cancel'
+              label: Cancelled
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: hidden
+                settings:
+                  format: custom
+                  format_custom_false: ''
+                  format_custom_true: '<h2>**  Canceled  **</h2>'
+                third_party_settings: {  }
+            weight: 3
             additional: {  }
           c7e0feb9-df06-42ce-8067-5ca140ed0f0e:
             uuid: c7e0feb9-df06-42ce-8067-5ca140ed0f0e
-            region: second
+            region: first
             configuration:
               id: 'field_block:node:ride:field_webform'
               label: 'Registration form'
@@ -301,11 +335,11 @@ third_party_settings:
                     class:
                       - button
                 third_party_settings: {  }
-            weight: 15
+            weight: 12
             additional: {  }
           82d48d19-1923-4dbb-b33f-5cbba7ebacb1:
             uuid: 82d48d19-1923-4dbb-b33f-5cbba7ebacb1
-            region: second
+            region: first
             configuration:
               id: 'field_block:node:ride:field_webform_closing'
               label: 'Registration closing date'
@@ -321,11 +355,11 @@ third_party_settings:
                   timezone_override: ''
                   format_type: medium
                 third_party_settings: {  }
-            weight: 17
+            weight: 15
             additional: {  }
           49628821-05ba-4e0c-8940-2a9ab60d0fe6:
             uuid: 49628821-05ba-4e0c-8940-2a9ab60d0fe6
-            region: second
+            region: first
             configuration:
               id: 'field_block:node:ride:field_webform_limit'
               label: 'Registration limit'
@@ -341,20 +375,7 @@ third_party_settings:
                   thousand_separator: ''
                   prefix_suffix: false
                 third_party_settings: {  }
-            weight: 18
-            additional: {  }
-          023a86c8-6145-4f39-bd20-20ca6c99734d:
-            uuid: 023a86c8-6145-4f39-bd20-20ca6c99734d
-            region: second
-            configuration:
-              id: 'views_block:club_route_blocks-route_list'
-              label: ''
-              label_display: visible
-              provider: views
-              context_mapping: {  }
-              views_label: ''
-              items_per_page: null
-            weight: 19
+            weight: 14
             additional: {  }
         third_party_settings: {  }
       -

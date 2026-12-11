@@ -12,7 +12,7 @@ template: false
 archive: false
 id: membership
 title: Membership
-description: "Link to Membership form is on the navigation menu: &quot;Join/Renew Online.&quot;<br />\r\nGo to <a href=\"/civicrm/admin/member/membershipType\" target=\"_blank\">CiviCRM &gt; Administer &gt; Membership types</a> to change membership fee."
+description: '<p>Link is on the navigation menu: "Join Online."<br>Go to <a href="/civicrm/admin/member/membershipType" target="_blank">CiviCRM &gt; Administer &gt; Membership types</a> to change membership fee.</p><p><strong style="-webkit-text-stroke-width:0px;background-color:rgba(5, 80, 230, 0.05);color:rgb(34, 35, 48);font-family:Ginter, Inter, &quot;Helvetica Neue&quot;, BlinkMacSystemFont, -apple-system, &quot;Segoe UI&quot;, Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:bolder;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Data are sent to CiviCRM; webform submission data are automatically purged.</strong></p>'
 categories:
   - User
 elements: |-
@@ -240,6 +240,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''
@@ -326,8 +327,8 @@ settings:
   entity_limit_total_interval: null
   entity_limit_user: null
   entity_limit_user_interval: null
-  purge: none
-  purge_days: null
+  purge: all
+  purge_days: 1
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false

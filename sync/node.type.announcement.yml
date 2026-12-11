@@ -27,7 +27,7 @@ _core:
 name: Announcement
 type: announcement
 description: '<em>Announcements</em> are displayed on the home page for a <strong>scheduled period of time</strong>. '
-help: '<em>Announcements</em> are published for a <strong>scheduled period of time</strong>.  To publish immediately, do not fill the "Publish on" date/time. '
+help: "<em>Announcements</em> are published for a <strong>scheduled period of time</strong>.  To publish immediately, do not fill the \"Publish on\" date/time. \r\nAnnouncements are displayed on the home page. An image and Summary are required.  \r\nHome page \"teasers\" are sorted by type (Events then Announcements) and descending \"Authored on\" date. Check \"Sticky at top of lists\" to put the Announcement at the top. Edit \"Authored on date\" for one or more content items (left sidebar on this form) to reorder content."
 new_revision: true
 preview_mode: 1
 display_submitted: false

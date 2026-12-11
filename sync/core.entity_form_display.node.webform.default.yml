@@ -55,13 +55,9 @@ third_party_settings:
     group_page_content:
       children:
         - title
-        - field_image
         - field_type_of_page
         - field_text
         - field_components
-        - field_page_access
-        - moderation_state
-        - group_how_to_add_images
         - group_design_a_page
       label: 'Page content'
       region: content
@@ -79,7 +75,9 @@ third_party_settings:
       children:
         - promote
         - sticky
+        - field_image
         - field_summary
+        - group_how_to_add_images
       label: 'Summary for home page'
       region: content
       parent_name: group_tabs
@@ -130,8 +128,8 @@ third_party_settings:
         - field_resize_text_image
       label: 'HOW TO ADD IMAGES'
       region: hidden
-      parent_name: group_page_content
-      weight: 3
+      parent_name: group_place_summary_on_home_page
+      weight: 14
       format_type: details
       format_settings:
         classes: info-details
@@ -165,7 +163,7 @@ third_party_settings:
       label: 'HOW TO PREPARE BANNER IMAGES FOR UPLOAD'
       region: content
       parent_name: group_banner
-      weight: 6
+      weight: 11
       format_type: details
       format_settings:
         classes: info-details
@@ -181,7 +179,7 @@ third_party_settings:
       label: 'HOW TO DESIGN A PAGE'
       region: hidden
       parent_name: group_page_content
-      weight: 7
+      weight: 5
       format_type: details
       format_settings:
         classes: info-details
@@ -191,6 +189,40 @@ third_party_settings:
         open: false
         description: ''
         required_fields: true
+    group_content_moderation:
+      children:
+        - moderation_state
+      label: 'Content moderation'
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: true
+        description: ''
+        required_fields: true
+        weight: -5
+    group_visibility_access:
+      children:
+        - field_page_access
+      label: 'Visibility / Access'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details_sidebar
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+        weight: -4
 id: node.webform.default
 targetEntityType: node
 bundle: webform
@@ -198,14 +230,14 @@ mode: default
 content:
   banner_image:
     type: media_library_widget
-    weight: 7
+    weight: 12
     region: content
     settings:
       media_types: {  }
     third_party_settings: {  }
   field_components:
     type: layout_paragraphs
-    weight: 8
+    weight: 7
     region: content
     settings:
       view_mode: default
@@ -272,13 +304,31 @@ content:
     third_party_settings: {  }
   field_image:
     type: media_library_widget
-    weight: 4
+    weight: 16
     region: content
     settings:
       media_types:
         - standard_16_9
         - ride_picture
-    third_party_settings: {  }
+    third_party_settings:
+      conditional_fields:
+        f5f81845-d235-491e-9f23-987dfd58ca3a:
+          entity_type: node
+          bundle: webform
+          dependee: promote
+          settings:
+            state: visible
+            reset: false
+            condition: checked
+            grouping: AND
+            values_set: 1
+            value: ''
+            values: {  }
+            value_form:
+              value: false
+            effect: show
+            effect_options: {  }
+            selector: ''
   field_page_access:
     type: options_select
     weight: 9
@@ -293,13 +343,13 @@ content:
     third_party_settings: {  }
   field_resize_text_image:
     type: markup
-    weight: 3
+    weight: 15
     region: content
     settings: {  }
     third_party_settings: {  }
   field_summary:
     type: text_textarea
-    weight: 14
+    weight: 17
     region: content
     settings:
       rows: 5
@@ -332,7 +382,7 @@ content:
             selector: ''
   field_text:
     type: text_textarea
-    weight: 6
+    weight: 4
     region: content
     settings:
       rows: 5
@@ -359,7 +409,7 @@ content:
             selector: ''
   field_type_of_page:
     type: options_buttons
-    weight: 5
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -371,22 +421,24 @@ content:
     third_party_settings: {  }
   field_webform:
     type: webform_entity_reference_select
-    weight: 8
+    weight: 11
     region: content
     settings:
       default_data: true
-      webforms: {  }
+      webforms:
+        - purchase_tshirt
+        - century_volunteer_signup
     third_party_settings: {  }
   field_webform_limit:
     type: number
-    weight: 9
+    weight: 12
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_webform_results:
     type: entity_reference_autocomplete
-    weight: 11
+    weight: 14
     region: content
     settings:
       match_operator: CONTAINS
@@ -446,6 +498,27 @@ content:
               propagate: '0'
               apply_to_parent: '0'
               recurse: '0'
+        d79aabbb-057c-4e1a-9dc5-bdc3cab68c15:
+          entity_type: node
+          bundle: webform
+          dependee: promote
+          settings:
+            state: visible
+            reset: false
+            condition: checked
+            grouping: AND
+            values_set: 1
+            value: ''
+            values: {  }
+            value_form:
+              value: false
+            effect: show
+            effect_options: {  }
+            selector: ''
+            inheritance:
+              propagate: '0'
+              apply_to_parent: '0'
+              recurse: '0'
   moderation_state:
     type: moderation_state_default
     weight: 10
@@ -454,7 +527,7 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 3
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -467,18 +540,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 4
+    weight: 6
     region: content
     settings: {  }
     third_party_settings: {  }
   scheduler_settings:
-    weight: 2
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 1
+    weight: 3
     region: content
     settings:
       display_label: true
@@ -518,7 +591,7 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 5
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }

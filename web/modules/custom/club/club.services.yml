@@ -4,19 +4,29 @@ services:
     tags:
       - { name: event_subscriber }
 
-  club.update_recur_dates:
-    class: Drupal\club\Controller\UpdateRecurDates
-    arguments: ['@entity_type.manager']
+  club.member_directory_access_checker:
+    class: Drupal\club\Access\MemberDirectoryAccessChecker
+    arguments: ['@database']
+
+  club.updateRecurDates:
+    class: Drupal\club\Service\UpdateRecurDates
+    arguments: ['@entity_type.manager', '@datetime.time', '@config.factory']
+  Drupal\club\Service\UpdateRecurDates: '@club.updateRecurDates'
 
   club.renameImages:
-    class: Drupal\club\Controller\RenameImages
+    class: Drupal\club\Service\RenameImages
     arguments: ['@entity_type.manager']
-
-  Drupal\club\Controller\RenameImages: '@club.renameImages'
+  Drupal\club\Service\RenameImages: '@club.renameImages'
 
   club.mysql_view_repository:
     class: Drupal\club\Repository\MySqlViewRepository
     arguments: ['@database']
+
+  club.webformSubmissionAccess:
+    class: Drupal\club\Access\WebformSubmissionAccess
+    arguments: ['@entity_type.manager']
+    tags:
+      - { name: access_check, applies_to: _webform_submissions_access }
 
   # Hooks
   Drupal\club\Hook\ClubForms:
@@ -30,4 +40,3 @@ services:
   Drupal\club\Hook\ClubNodes:
     class: Drupal\club\Hook\ClubNodes
     autowire: true
-

@@ -81,7 +81,9 @@ a:hover {
   width: 20rem;
 }
 
-/* MENU (CSS applied in src/Hook/ClubMenus.php) */
+/*----------------------------------------------
+ MENU (CSS applied in src/Hook/ClubMenus.php) 
+ -----------------------------------------------*/
 .home-button {
   padding: 0.95rem 0.5rem 0 0!important;
 }
@@ -145,7 +147,7 @@ a:hover {
   color: #ffffff !important;
   background-color: #0f3967 !important;
   padding: 0.25rem 1rem;
-  margin: -.5rem -.5rem .5rem -.5rem; /* change margin to fit in border */
+  margin: -.5rem -.5rem .5rem -.5rem; 
 }
 
 /* Ride Start map header (CSS class is added in the View) */
@@ -394,8 +396,20 @@ p.button a:hover {
 
 /* mobile display - reduce padding */
 @media (max-width:35.99875rem) {
+  h1 {
+    font-size: 1.375rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  h3 {
+    font-size: 1.125rem !important;
+  }
   .solo-outer .region-inner {
     padding: 0.25rem;
     min-width: 0;
   }
 }
+

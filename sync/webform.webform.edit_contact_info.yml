@@ -14,7 +14,7 @@ template: false
 archive: false
 id: edit_contact_info
 title: 'Edit contact info'
-description: '<p>User form to edit CiviCRM name, address, phone.</p>'
+description: '<p>User account page: form to edit CiviCRM name, address, phone.</p><p><strong style="-webkit-text-stroke-width:0px;background-color:rgba(5, 80, 230, 0.05);color:rgb(34, 35, 48);font-family:Ginter, Inter, &quot;Helvetica Neue&quot;, BlinkMacSystemFont, -apple-system, &quot;Segoe UI&quot;, Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:bolder;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Data are sent to CiviCRM; webform submission data are automatically purged.</strong></p>'
 categories:
   - User
 elements: |-
@@ -310,8 +310,8 @@ settings:
   entity_limit_total_interval: null
   entity_limit_user: null
   entity_limit_user_interval: null
-  purge: none
-  purge_days: null
+  purge: all
+  purge_days: 1
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false

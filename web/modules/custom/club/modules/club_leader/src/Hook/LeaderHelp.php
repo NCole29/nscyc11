@@ -1,70 +1,96 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\club_leader\Hook;
 
 use Drupal\Core\Hook\Attribute\Hook;
-use Drupal\Core\Url;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Routing\RouteProviderInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
+use Drupal\Core\Utility\Error;
 
 /**
  * Hook implementations for club_leader.
  */
 class LeaderHelp {
 
-  /**
-   * Implements hook_help().
-   */
+  use StringTranslationTrait;
+
+  public function __construct(
+    protected RouteProviderInterface $routeProvider,
+  ) {}
+
   #[Hook('help')]
-  public function leaderHelp($route_name, RouteMatchInterface $route_match) {
-    switch ($route_name) {
-      case 'help.page.club_leader':
-        $output = '';
-        $output .= '<h2>' . t('About') . '</h2>';
-        $output .= '<p>' . t("The <strong>Club Leader module</strong> is used to  track the history of an club's leadership and automatically assign Drupal roles (website permissions) to current leaders for the duration of their terms.") . '</p>';
-
-        $output .= '<h2>' . t('Uses') . '</h2>';
-        $output .= '<dl>';
-
-        $output .= '<dt>' . t('<strong>Club positions taxonomy</strong>') . '</dt>';
-
-        $output .= '<dd>' . t("Use the <a href=':positions'>Club positions</a> taxonomy</strong> to <strong>define, categorize, and organize</strong> club positions. ", 
-         [':positions' => Url::fromRoute('entity.taxonomy_vocabulary.overview_form', ['taxonomy_vocabulary' => 'positions',])->toString()]);
-        $output .= t("Leaders are displayed on web pages according to the order of positions within the taxonomy. Drag and drop positions to change their display order. ");
-        $output .= t("<p>Check the <strong>Disabled</strong> box to prevent a position from being assigned in the future. <strong>DO NOT delete</strong> positions that have been used previously; deleting them will permanently remove those positions from the <strong>Past leaders</strong> display.");
-        $output .= '</dd>';
-
-       $output .= '<dt>' . t('<strong>Add Club leaders</strong>') . '</dt>';
-
-        $output .= '<dd>' . t('Add club leaders by navigating to <a href=":leaders">People > Club leaders</a>, and clicking the "Add leader" button. ', [
-          ':leaders' => Url::fromRoute('view.club_leaders.edit')->toString()
-        ]);
-        $output .= '<dd>' . t('Fields:') . '<ul>';
-        $output .= '<li>' . t('<strong>Name (Autocomplete field)</strong>. Use this field to add leaders. The autocomplete field searches for an existing Drupal user account. ');
-        $output .= t('This field is restricted to <em>Members</em> with a filter on the <a href=":eligible">Club leaders eligible</a> View. This is the only name field available when adding new leaders, thus ensuring that a Drupal account exists.',
-          [':eligible' => Url::fromURI('internal:/admin/structure/views/view/club_leaders_eligible')->toString(),   ]) . '</li>';
-
-        $output .= '<li>' . t('<strong>Edited name (Text field)</strong>. Edit a leader record to access this optional text field and standardize the display name (e.g., correcting capitalization or using a formal name instead of a nickname). If both fields are filled, the Edited Name is used for public display. ');
-        $output .= t('This field should be used when manually loading past leaders who may no longer be members (e.g., during a data import via the Feeds module).'). '</li>';
-
-        $output .= '<li>' . t("<strong>Start and end dates</strong> define the specific duration of a leader's term. These dates identify current vs. past leaders for display; they also control the enabling and disabling of user permissions via the assignment of Drupal roles.");
-        $output .= t(' <strong>Do not extend the end date</strong>  when a leader is re-elected. It is crucial to create a new record for each separate term so that the list of past leaders by time period is complete.');
-        $output .= '</ul></dd>';
-
-        $output .= '<dt>' . t('<strong>View Club leaders</a></strong>') . '</dt>';
-        $output .= '<dd>' . t('The <a href=":viewcl">Club Leaders View</a> provides public pages. Add a link to the main menu if it does not already exist, with link "/club-leaders". This page provides tabs for current and past leaders.',
-         [':viewcl' => Url::fromRoute('view.club_leaders.current_leaders')->toString()]) .  '</dd>';
-        $output .= '</dl>';
-
-        $output .= '<h3>' . t('This module includes') . '</h3>';
-        $output .= '<ul>';
-        $output .= '<li>The <strong>ClubLeader</strong> custom entity.</li>';
-        $output .= '<li>A form hook to customize the <em>Club positions</em> taxonomy overview page and to hide the edited name field when adding a new leader.</li>';
-        $output .= '<li>Custom code to assign a Drupal Role to a club leader when the leader record is saved, and remove assigned Drupal roles from users when their leader term concludes. 
-        The "removal" code identifies leaders whose term has ended every time a leader record is saved since saving a new leader generally corresponds with the end of existing terms.</li>';
-        $output .= '</ul';
-
-        return $output;
+  public function leaderHelp(string $route_name, RouteMatchInterface $route_match) {
+    if ($route_name !== 'help.page.club_leader') {
+      return NULL;
     }
+
+    $positions_url = $this->safeRouteUrl('entity.taxonomy_vocabulary.overview_form', ['taxonomy_vocabulary' => 'positions']);
+    $leaders_edit_url = $this->safeRouteUrl('view.club_leaders.edit');
+    $eligible_url = $this->safeRouteUrl('entity.view.edit_form', ['view' => 'club_leaders_eligible']);
+    $current_leaders_url = $this->safeRouteUrl('view.club_leaders.current_leaders');
+
+    $output = '';
+    $output .= '<h2>' . $this->t('About') . '</h2>';
+    $output .= '<p>' . $this->t("The <strong>Club Leader module</strong> tracks a club's leadership history and assigns Drupal roles to current leaders for the duration of their terms.") . '</p>';
+
+    $output .= '<h2>' . $this->t('Uses') . '</h2>';
+    $output .= '<dl>';
+
+    $output .= '<dt>' . $this->t('Club positions taxonomy') . '</dt>';
+    $output .= '<dd>';
+    $output .= '<p>' . $this->t('Use the <a href=":positions">Club positions</a> taxonomy to define, categorize, and organize club positions. Leaders appear on web pages in the order of positions in the taxonomy; drag and drop terms to change display order.', [
+      ':positions' => $positions_url,
+    ]) . '</p>';
+    $output .= '<p>' . $this->t('Check the <strong>Disabled</strong> box to prevent a position from being assigned in the future. Do not delete positions that have been used previously, as deleting them removes those positions from past leader displays.') . '</p>';
+    $output .= '</dd>';
+
+    $output .= '<dt>' . $this->t('Add Club leaders') . '</dt>';
+    $output .= '<dd>';
+    $output .= '<p>' . $this->t('Add club leaders by going to <a href=":leaders">People &gt; Club leaders</a> and selecting <strong>Add leader</strong>.', [
+      ':leaders' => $leaders_edit_url,
+    ]) . '</p>';
+    $output .= '<p>' . $this->t('Fields:') . '</p>';
+    $output .= '<ul>';
+    $output .= '<li>' . $this->t('<strong>Name (Autocomplete field):</strong> Searches existing Drupal user accounts. Selection is restricted via the <a href=":eligible">Club leaders eligible</a> view so only eligible accounts are chosen when adding a leader.', [
+      ':eligible' => $eligible_url,
+    ]) . '</li>';
+    $output .= '<li>' . $this->t('<strong>Edited name (Text field):</strong> Available when editing a leader record to standardize the displayed name (such as formal names or capitalization). When populated, this value takes precedence for display and supports historical or imported records (such as via Feeds).') . '</li>';
+    $output .= '<li>' . $this->t("<strong>Start and end dates:</strong> Define each leadership term's window, distinguishing current from past leaders and controlling role assignment. Create a new record for each term when a leader is re-elected rather than extending the end date.") . '</li>';
+    $output .= '</ul>';
+    $output .= '</dd>';
+
+    $output .= '<dt>' . $this->t('View Club leaders') . '</dt>';
+    $output .= '<dd>' . $this->t('The <a href=":viewcl">Club Leaders</a> view provides public leader listings (such as <code>/club-leaders</code> with current and past tabs); add a menu link if needed.', [
+      ':viewcl' => $current_leaders_url,
+    ]) . '</dd>';
+
+    $output .= '</dl>';
+
+    $output .= '<h3>' . $this->t('This module includes') . '</h3>';
+    $output .= '<ul>';
+    $output .= '<li>' . $this->t('The <strong>ClubLeader</strong> custom entity.') . '</li>';
+    $output .= '<li>' . $this->t('Form alterations to customize the <em>Club positions</em> taxonomy overview and hide the edited name field when creating a new record.') . '</li>';
+    $output .= '<li>' . $this->t('Save and delete handlers that assign or remove Drupal roles based on position configuration and term dates.') . '</li>';
+    $output .= '</ul>';
+
+    return $output;
   }
 
+  /**
+   * Safely generates a URL string for a route if it exists.
+   */
+  protected function safeRouteUrl(string $route_name, array $route_parameters = [], array $options = []): string {
+    try {
+      // Verify the route exists before generating the URL.
+      $this->routeProvider->getRouteByName($route_name);
+      return Url::fromRoute($route_name, $route_parameters, $options)->toString();
+    }
+    catch (RouteNotFoundException) {
+      return '#';
+    }
+  }
 }

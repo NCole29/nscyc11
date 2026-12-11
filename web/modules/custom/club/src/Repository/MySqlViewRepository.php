@@ -1,40 +1,37 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\club\Repository;
 
 use Drupal\Core\Database\Connection;
+use Drupal\Core\Database\Statement\FetchAs;
 
 /**
  * Repository service to fetch data from a MySQL database view.
  */
-class MySqlViewRepository {
-
-  /**
-   * The database connection.
-   */
-  protected Connection $database;
+final class MySqlViewRepository {
 
   /**
    * Constructs a new MySqlViewRepository object.
-   *
-   * @param \Drupal\Core\Database\Connection $database
-   *   The database connection.
    */
-  public function __construct(Connection $database) {
-    $this->database = $database;
-  }
+  public function __construct(
+    protected Connection $database,
+  ) {}
 
   /**
    * Fetch data from the MySQL view.
    *
-   * @return array
-   *   An array of records from the database view.
+   * @return array<int, array<string, mixed>>
+   *   An array of associative records from the database view.
    */
   public function getViewData(): array {
-    // Treat the MySQL view exactly like a normal read-only table
+    // Treat the MySQL view exactly like a normal read-only table.
     $query = $this->database->select('unique_rides', 'v')
-      ->fields('v', ['nid', 'title', 'created']);
+      ->fields('v', ['nid', 'title', 'created'])
+      ->orderBy('v.title', 'ASC');
     
-    return $query->execute()->fetchAll();
+   // return $query->execute()->fetchAll();
+   return $query->execute()->fetchAll(FetchAs::Associative);
   }
 }

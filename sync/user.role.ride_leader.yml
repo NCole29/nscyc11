@@ -29,7 +29,6 @@ permissions:
   - 'add club_route entity'
   - 'cancel smart date recur instances'
   - 'change own username'
-  - 'clone recurring_ride content'
   - 'clone ride content'
   - 'create location content'
   - 'create media'

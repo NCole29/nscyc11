@@ -12,7 +12,7 @@ template: false
 archive: false
 id: nonmember_riders
 title: 'Nonmembers from waiver forms'
-description: 'Add contacts from non-member waiver forms completed at ride starts.'
+description: '<p>Add contacts from non-member waiver forms completed at ride starts.</p>'
 categories: {  }
 elements: |-
   flexbox_06:
@@ -273,7 +273,7 @@ settings:
   page: true
   page_submit_path: /enter-waivers
   page_confirm_path: ''
-  page_theme_name: claro
+  page_theme_name: gin
   form_title: webform
   form_submit_once: false
   form_open_message: ''
@@ -303,6 +303,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''

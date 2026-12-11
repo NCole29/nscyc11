@@ -17,6 +17,7 @@ dependencies:
     - user.role.site_admin
   content:
     - 'taxonomy_term:locations:504f9504-de89-4cfc-a64a-1303dfc89f7f'
+    - 'taxonomy_term:locations:f13207e6-67ed-437a-9f57-1e062534831f'
     - 'taxonomy_term:locations:f4c82c8e-f89c-43a3-b26d-4037385b9d28'
   module:
     - address
@@ -455,69 +456,6 @@ display:
     position: 2
     display_options:
       fields:
-        field_coordinates:
-          id: field_coordinates
-          table: node__field_coordinates
-          field: field_coordinates
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: field
-          label: 'Link to map'
-          exclude: true
-          alter:
-            alter_text: false
-            text: 'Google map'
-            make_link: false
-            path: 'http://www.google.com/maps/place/{{ field_coordinates }}'
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: _blank
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: false
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: value
-          type: geofield_latlon
-          settings:
-            output_format: decimal
-          group_column: value
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
         title:
           id: title
           table: node_field_data
@@ -533,8 +471,8 @@ display:
           alter:
             alter_text: false
             text: ''
-            make_link: true
-            path: 'http://www.google.com/maps/place/{{ field_coordinates }}'
+            make_link: false
+            path: ''
             absolute: false
             external: false
             replace_spaces: false
@@ -572,7 +510,7 @@ display:
           click_sort_column: value
           type: string
           settings:
-            link_to_entity: false
+            link_to_entity: true
             link_rel: canonical
           group_column: value
           group_columns: {  }
@@ -712,14 +650,14 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_address_address_line1:
-          id: field_address_address_line1
+        field_address:
+          id: field_address
           table: node__field_address
-          field: field_address_address_line1
+          field: field_address
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: standard
+          plugin_id: field
           label: Address
           exclude: false
           alter:
@@ -761,21 +699,34 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-        field_address_locality:
-          id: field_address_locality
-          table: node__field_address
-          field: field_address_locality
+          click_sort_column: locality
+          type: address_default
+          settings: {  }
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_coordinates:
+          id: field_coordinates
+          table: node__field_coordinates
+          field: field_coordinates
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: subdivision
-          label: City/Town
+          plugin_id: field
+          label: 'Link to map'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
+            alter_text: true
+            text: 'Google map'
+            make_link: true
+            path: 'http://www.google.com/maps/place/{{ field_coordinates }}'
             absolute: false
             external: false
             replace_spaces: false
@@ -786,7 +737,7 @@ display:
             link_class: ''
             prefix: ''
             suffix: ''
-            target: ''
+            target: _blank
             nl2br: false
             max_length: 0
             word_boundary: true
@@ -805,62 +756,25 @@ display:
           element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
-          element_default_classes: true
+          element_default_classes: false
           empty: ''
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          display_name: true
-        field_address_administrative_area:
-          id: field_address_administrative_area
-          table: node__field_address
-          field: field_address_administrative_area
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: subdivision
-          label: State
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          display_name: true
+          click_sort_column: value
+          type: geofield_latlon
+          settings:
+            output_format: decimal
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         field_restrooms:
           id: field_restrooms
           table: node__field_restrooms
@@ -934,8 +848,8 @@ display:
           label: 'Other location info'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: '<small>{{ field_location_info }}</small>'
             make_link: false
             path: ''
             absolute: false
@@ -1296,25 +1210,17 @@ display:
           row_class: ''
           default_row_class: true
           columns:
-            field_coordinates: field_coordinates
             title: title
             field_location_type: field_location_type
             field_inactive: field_inactive
-            field_address_address_line1: field_address_address_line1
-            field_address_locality: field_address_locality
-            field_address_administrative_area: field_address_administrative_area
+            field_address: field_address
+            field_coordinates: field_coordinates
             field_restrooms: field_restrooms
+            field_location_info: field_location_info
             status: status
             operations: operations
           default: '-1'
           info:
-            field_coordinates:
-              sortable: true
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
             title:
               sortable: true
               default_sort_order: asc
@@ -1334,21 +1240,14 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            field_address_address_line1:
+            field_address:
               sortable: true
               default_sort_order: asc
               align: ''
               separator: ''
               empty_column: false
               responsive: ''
-            field_address_locality:
-              sortable: true
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-            field_address_administrative_area:
+            field_coordinates:
               sortable: true
               default_sort_order: asc
               align: ''
@@ -1356,6 +1255,13 @@ display:
               empty_column: false
               responsive: ''
             field_restrooms:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_location_info:
               sortable: true
               default_sort_order: asc
               align: ''
@@ -1442,6 +1348,7 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags:
+        - 'config:field.storage.node.field_address'
         - 'config:field.storage.node.field_coordinates'
         - 'config:field.storage.node.field_inactive'
         - 'config:field.storage.node.field_location_info'
@@ -1661,6 +1568,7 @@ display:
           plugin_id: taxonomy_index_tid
           operator: or
           value:
+            41: 41
             15: 15
           group: 1
           exposed: false

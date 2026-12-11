@@ -43,7 +43,7 @@ third_party_settings:
         id: ''
         label_as_html: false
         formatter: closed
-        description: "Choose between a single banner image or three gallery images at the top of the page, above the Page Title.  To change the display order of gallery images: Click 'Show media item weights' and then rearrange them."
+        description: "<big>Choose between a single banner image or three gallery images at the top of the page, above the Page Title.  To change the display order of gallery images: Click 'Show media item weights' and then rearrange them.</big>"
         required_fields: false
     group_tabs:
       children:
@@ -96,7 +96,7 @@ third_party_settings:
         id: ''
         label_as_html: false
         formatter: closed
-        description: "Contact forms allow visitors to email club members without exposing personal email addresses. Choose a form for club officials, or select 'Personal contact form' to list specific club members in the field provided."
+        description: "<big>Contact forms allow visitors to email club members without exposing personal email addresses. Choose a form for club officials, or select 'Personal contact form' to list specific club members in the field provided.</big>"
         required_fields: true
     group_resize_images:
       children:

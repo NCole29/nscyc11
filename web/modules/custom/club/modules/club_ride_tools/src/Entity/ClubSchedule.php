@@ -2,30 +2,30 @@
 
 namespace Drupal\club_ride_tools\Entity;
 
+use Drupal\club_ride_tools\ClubInterface;
 use Drupal\Core\Entity\ContentEntityBase;
 use Drupal\Core\Entity\EntityChangedTrait;
 use Drupal\Core\Entity\EntityPublishedTrait;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
-use Drupal\user\EntityOwnerTrait;
-use Drupal\user\UserInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
-use Drupal\club_ride_tools\ClubInterface;
+use Drupal\user\EntityOwnerTrait;
+
 
 /**
  * Defines the 'club_schedule' entity type.
- * club_schedule date is not included here because the views_year_filter does
- *  not recognize the Drupal date in a custom entity so its created with field config.
+ * The schedule date is managed via configurable field storage rather than a
+ * base field so Views date/year filtering works as expected.
  *
  * @ContentEntityType(
  *   id = "club_schedule",
- *   label = @Translation("Club Schedule dates"),
+ *   label = "Club Schedule dates",
  *   base_table = "club_schedule",
  *   entity_keys = {
  *     "id" = "schedule_id",
  *     "uuid" = "uuid",
- *     "owner" = "author",
- *     "published" = "published",
+ *     "owner" = "uid",
+ *     "published" = "status",
  *   },
  *   handlers = {
  *     "view_builder" = "Drupal\Core\Entity\EntityViewBuilder",
@@ -44,67 +44,19 @@ use Drupal\club_ride_tools\ClubInterface;
  *   },
  *   field_ui_base_route = "club_ride_tools.schedule_settings",
  * )
- *
- */
+  */
 class ClubSchedule extends ContentEntityBase implements ClubInterface {
 
-  use EntityChangedTrait, EntityOwnerTrait, EntityPublishedTrait;
-  /**
-   * {@inheritdoc}
-   *
-   * When a new entity instance is added, set the uid entity reference to
-   * the current user as the creator of the instance.
-   */
-  public static function preCreate(EntityStorageInterface $storage_controller, array &$values) {
-    parent::preCreate($storage_controller, $values);
-    $values += [
-      'uid' => \Drupal::currentUser()->id(),
-    ];
-  }
+  use EntityChangedTrait;
+  use EntityOwnerTrait;
+  use EntityPublishedTrait;
 
   /**
    * {@inheritdoc}
-   */
-  public function getOwner() {
-    return $this->get('uid')->entity;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function getOwnerId() {
-    return $this->get('uid')->target_id;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function setOwnerId($uid) {
-    $this->set('uid', $uid);
-    return $this;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function setOwner(UserInterface $account) {
-    $this->set('uid', $account->id());
-    return $this;
-  }
-
-  /**
-   * {@inheritdoc}
-   *
-   * Define the field properties here.
-   *
-   * Field name, type and size determine the table structure.
-   *
-   * In addition, we can define how the field and its content can be manipulated
-   * in the GUI. The behaviour of the widgets used can be determined here.
    */
   public static function baseFieldDefinitions(EntityTypeInterface $entity_type) {
+    $fields = parent::baseFieldDefinitions($entity_type);
 
-    // id  is the unique record ID, assigned as primary index.
     $fields['schedule_id'] = BaseFieldDefinition::create('integer')
       ->setLabel(t('ID'))
       ->setDescription(t('The ID of the schedule date entity.'))
@@ -113,7 +65,7 @@ class ClubSchedule extends ContentEntityBase implements ClubInterface {
     // Standard field, unique.
     $fields['uuid'] = BaseFieldDefinition::create('uuid')
       ->setLabel(t('UUID'))
-      ->setDescription(t('The UUID of the route entity.'))
+      ->setDescription(t('The UUID of the schedule entity.'))
       ->setReadOnly(TRUE);
 
     $fields['weekday'] = BaseFieldDefinition::create('string')
@@ -131,15 +83,14 @@ class ClubSchedule extends ContentEntityBase implements ClubInterface {
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
-    // Entity reference field, holds the reference to the user object
     $fields['ride_leader'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Ride leader'))
       ->setDescription(t('Enter name and select from list of ride leaders.'))
       ->setSetting('target_type', 'user')
       ->setSetting('handler', 'default')
-      ->setSetting('handler_settings', array(
+      ->setSetting('handler_settings', [
         'include_anonymous' => FALSE,
-      ))
+      ])
       ->setDisplayOptions('form', [
         'type' => 'entity_reference_autocomplete',
         'settings' => [
@@ -152,27 +103,15 @@ class ClubSchedule extends ContentEntityBase implements ClubInterface {
       ])
       ->setDisplayOptions('view', [
         'label' => 'inline',
+        'type' => 'entity_reference_label',
         'weight' => -4,
       ])
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
-    // Owner field of the contact.
-    $fields['uid'] = BaseFieldDefinition::create('entity_reference')
-      ->setLabel(t('Author'))
-      ->setSetting('target_type', 'user')
-      ->setSetting('handler', 'default')
-      ->setDisplayOptions('view', array(
-        'label' => 'inline',
-        'type' => 'entity_reference_label',
-        'weight' => -3,
-      ))
-      ->setDisplayConfigurable('form', FALSE)
-      ->setDisplayConfigurable('view', TRUE);
-
     $fields['langcode'] = BaseFieldDefinition::create('language')
       ->setLabel(t('Language code'))
-      ->setDescription(t('The language code of ContentEntityExample entity.'));
+      ->setDescription(t('The language code.'));
     $fields['created'] = BaseFieldDefinition::create('created')
       ->setLabel(t('Created'))
       ->setDescription(t('The time that the entity was created.'));
@@ -180,8 +119,10 @@ class ClubSchedule extends ContentEntityBase implements ClubInterface {
       ->setLabel(t('Changed'))
       ->setDescription(t('The time that the entity was last edited.'));
 
-     $fields += static::publishedBaseFieldDefinitions($entity_type);
+    $fields += static::ownerBaseFieldDefinitions($entity_type);
+    $fields += static::publishedBaseFieldDefinitions($entity_type);
 
     return $fields;
   }
+
 }

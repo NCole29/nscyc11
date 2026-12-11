@@ -2,48 +2,57 @@
 
 namespace Drupal\club_ride_tools\Form;
 
-use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Datetime\DateFormatterInterface;
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\Core\Entity\EntityStorageInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
+/**
+ * Form for generating club_schedule entities in 3-year blocks.
+ */
 class AddScheduleDates extends FormBase {
 
   /**
-   * The schedule load type: initial(0) or not(1).
+   * The club_schedule entity storage.
    *
-   * @var integer
+   * @var \Drupal\Core\Entity\EntityStorageInterface
    */
-  protected $loadType;
-
-  /**
-   * club_schedule entity storage.
-   *
-   * @var integer
-   */
-  protected $schedule_storage;
+  protected EntityStorageInterface $scheduleStorage;
 
   /**
    * The date formatter service.
    *
    * @var \Drupal\Core\Datetime\DateFormatterInterface
    */
-  protected $dateFormatter;
+  protected DateFormatterInterface $dateFormatter;
 
   /**
    * The entity type manager.
    *
    * @var \Drupal\Core\Entity\EntityTypeManagerInterface
    */
-  protected $entityTypeManager;
+  protected EntityTypeManagerInterface $entityTypeManager;
 
+  /**
+   * Constructs an AddScheduleDates form.
+   *
+   * @param \Drupal\Core\Datetime\DateFormatterInterface $date_formatter
+   *   The date formatter service.
+   * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager
+   *   The entity type manager.
+   */
   public function __construct(DateFormatterInterface $date_formatter, EntityTypeManagerInterface $entity_type_manager) {
     $this->dateFormatter = $date_formatter;
     $this->entityTypeManager = $entity_type_manager;
+    $this->scheduleStorage = $entity_type_manager->getStorage('club_schedule');
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('date.formatter'),
@@ -58,47 +67,51 @@ class AddScheduleDates extends FormBase {
     return 'add_schedule_dates';
   }
 
-  public function getDates() {
-    $this->schedule_storage = $this->entityTypeManager->getStorage('club_schedule'); 
-    $query = $this->schedule_storage->getAggregateQuery();
-    $query
+  /**
+   * Retrieves the minimum and maximum dates in the club_schedule table.
+   *
+   * @return array
+   *   Aggregate query results containing MIN and MAX values.
+   */
+  public function getDates(): array {
+    $query = $this->scheduleStorage->getAggregateQuery();
+    return $query
       ->accessCheck(FALSE)
       ->aggregate('field_schedule_date', 'MIN', NULL)
-      ->aggregate('field_schedule_date', 'MAX', NULL);
-    $minmax = $query->execute();
-    
-    return $minmax;
+      ->aggregate('field_schedule_date', 'MAX', NULL)
+      ->execute();
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state) {
-    // Get range of dates in the club_schedule table.
     $minmax = $this->getDates();
+    $has_dates = !empty($minmax[0]['field_schedule_date_min']) && !empty($minmax[0]['field_schedule_date_max']);
+    $form_state->set('is_initial_load', !$has_dates);
 
-    if (!is_null($minmax[0]["field_schedule_date_min"])) {
+    if ($has_dates) {
+      $min_datetime = new DrupalDateTime($minmax[0]['field_schedule_date_min'], 'UTC');
+      $max_datetime = new DrupalDateTime($minmax[0]['field_schedule_date_max'], 'UTC');
 
-      $this->loadType = 1; // Not an initial load.
-
-      $min = $minmax[0]["field_schedule_date_min"];
-      $max = $minmax[0]["field_schedule_date_max"];
-
-      // Create DrupalDateTime objects.
-      $min_datetime = new DrupalDateTime($min); 
-      $max_datetime = new DrupalDateTime($max); 
-
-      // Format the date
-      $min_date = $this->dateFormatter->format($min_datetime->getTimestamp(), 'custom', 'm-d-Y'); 
-      $max_date = $this->dateFormatter->format($max_datetime->getTimestamp(), 'custom', 'm-d-Y'); 
+      $min_date = $this->dateFormatter->format($min_datetime->getTimestamp(), 'custom', 'm-d-Y');
+      $max_date = $this->dateFormatter->format($max_datetime->getTimestamp(), 'custom', 'm-d-Y');
 
       $form['instructions'] = [
         '#type' => 'markup',
-        '#markup' => "<p>The database contains Schedule dates from <strong>$min_date</strong> to <strong>$max_date</strong>.<br>Click the button below to add 
-        an additional 3 years of dates to the database.</p>" 
+        '#markup' => '<p>' . $this->t(
+          'The database contains Schedule dates from <strong>@min</strong> to <strong>@max</strong>.<br>Click the button below to add an additional 3 years of dates to the database.',
+          [
+            '@min' => $min_date,
+            '@max' => $max_date,
+          ]
+        ) . '</p>',
       ];
-    } else {
-      $this->loadType = 0; // Initial load.
+    }
+    else {
       $form['instructions'] = [
         '#type' => 'markup',
-        '#markup' => "<p>Click the button below to add 3 years of dates to the database.</p>" 
+        '#markup' => '<p>' . $this->t('Click the button below to add 3 years of dates to the database.') . '</p>',
       ];
     }
 
@@ -108,52 +121,65 @@ class AddScheduleDates extends FormBase {
       '#value' => $this->t('Add dates'),
       '#button_type' => 'primary',
     ];
+
     return $form;
   }
 
   /**
-   * Add records to the club_schedule table for each day, for 5 years.
-   * $load = 0 (initial load), 1 (subsequent loads) 
+   * Adds daily records to the club_schedule table for 3 years.
+   *
+   * @param int $load
+   *   0 for initial load starting this year, 1 for subsequent loads after max year.
    */
-  public function loadSchedule($load) {
-    $now = time();
+  public function loadSchedule(int $load): void {
+    $now = \Drupal::time()->getRequestTime();
+    $tz = new \DateTimeZone('UTC');
 
-    if ($load == 0) {
-      // Initial load during install starts with current year.
-      $startYr = date("Y");
-    } else {
-      // Start with year after max year in data table.
-      $query = $this->schedule_storage->getAggregateQuery();
-      $maxdate = $query
+    if ($load === 0) {
+      $start_year = (int) (new \DateTimeImmutable('now', $tz))->format('Y');
+    }
+    else {
+      $max_result = $this->scheduleStorage->getAggregateQuery()
         ->accessCheck(FALSE)
         ->aggregate('field_schedule_date', 'MAX', NULL)
         ->execute();
-      $startYr = substr($maxdate[0]['field_schedule_date_max'],0,4) + 1;
+
+      if (!empty($max_result[0]['field_schedule_date_max'])) {
+        $max_year = (int) substr((string) $max_result[0]['field_schedule_date_max'], 0, 4);
+        $start_year = $max_year + 1;
+      }
+      else {
+        $start_year = (int) (new \DateTimeImmutable('now', $tz))->format('Y');
+      }
     }
-    for ($year = $startYr; $year < ($startYr + 3); $year++) {         
-      $jan1 = strtotime("First day Of January $year");
 
-      for($x = 0; $x < 365; $x++){
-        $timestamp = strtotime("+$x day", $jan1);
-        $weekday = date('l', $timestamp);
+    $end_year = $start_year + 3;
+    for ($year = $start_year; $year < $end_year; $year++) {
+      $current = new \DateTimeImmutable(sprintf('%04d-01-01 00:00:00', $year), $tz);
+      $next_year = new \DateTimeImmutable(sprintf('%04d-01-01 00:00:00', $year + 1), $tz);
 
-        $date = DrupalDateTime::createFromTimestamp($timestamp, 'UTC')->format('Y-m-d'); 		
-
-        $newDate = $this->schedule_storage->create([
-          'weekday' => $weekday,
-          'field_schedule_date' => $date,
+      while ($current < $next_year) {
+        $entity = $this->scheduleStorage->create([
+          'weekday' => $current->format('l'),
+          'field_schedule_date' => $current->format('Y-m-d'),
           'created' => $now,
           'changed' => $now,
-          'langcode' => "en",
+          'langcode' => 'en',
         ]);
-        $newDate->save();
+        $entity->save();
+
+        $current = $current->modify('+1 day');
       }
     }
   }
 
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    $this->loadSchedule($this->loadType); 
+    $is_initial_load = (bool) $form_state->get('is_initial_load');
+    $this->loadSchedule($is_initial_load ? 0 : 1);
     $this->messenger()->addStatus($this->t('Three years of dates have been added.'));
   }
-  
+
 }

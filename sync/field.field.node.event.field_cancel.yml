@@ -1,0 +1,23 @@
+uuid: e5310e23-faa2-4c06-b994-450e1ef69cf6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cancel
+    - node.type.event
+id: node.event.field_cancel
+field_name: field_cancel
+entity_type: node
+bundle: event
+label: Canceled
+description: "Canceled events remain on the calendar and are marked canceled.\r\n"
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

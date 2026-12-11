@@ -2,3 +2,7 @@ services:
   Drupal\club_leader\Hook\LeaderForms:
     class: Drupal\club_leader\Hook\LeaderForms
     autowire: true
+
+  Drupal\club_leader\Hook\LeaderHelp:
+    class: Drupal\club_leader\Hook\LeaderHelp
+    autowire: true

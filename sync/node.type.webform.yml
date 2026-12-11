@@ -31,7 +31,7 @@ _core:
 name: 'Webform page'
 type: webform
 description: "<em>Webform pages</em> allow you to use the same webform multiple times and keep results separate - e.g., a volunteer signup form used each year.<br>\r\n-- Results for <strong>EACH</strong> year are on the Results tab of the webform page.<br>\r\n-- Results for <strong>ALL</strong> years together are on the Results tab of the webform."
-help: "<h5>Instructions</h5>\r\n<li>Use page <em>Components</em> to display information above the selected webform.</li>\r\n<li>Don't forget to set a Menu link, or link to this page from another page or block.</li>\r\n<li>Scheduling publication is optional.</li>\r\n"
+help: "<big>Use a Webform page to collect general information, such as Century volunteer sign-ups or clothing orders (i.e., forms other than event or ride registrations). You can choose to display the page on the home page; otherwise, add it to a menu or link to it from another page so users can find it. Check the right sidebar for visibility and scheduling options.</big>\r\n"
 new_revision: true
 preview_mode: 1
 display_submitted: false

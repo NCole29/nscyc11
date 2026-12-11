@@ -1,4 +1,4 @@
-uuid: 6bfff797-35aa-48c0-a440-13ab9fd5d005
+uuid: 8e8f9cbd-b310-432f-a71a-ad7eeb896fba
 langcode: en
 status: open
 dependencies:
@@ -13,12 +13,12 @@ _core:
 weight: 0
 open: null
 close: null
-uid: 874
+uid: 1
 template: false
 archive: false
 id: century_volunteer_signup
-title: 'Century Volunteer Signup 2024'
-description: '<p>Clone of century volunteer template</p>'
+title: 'Century Volunteer Signup'
+description: '<p>Access is restricted to members. The form shows the number of available slots, which decrements automatically as people sign up. Data are saved in Drupal.</p><ul><li data-list-item-id="e20129413c63e71674b4177c43ed7eb08">Click <strong>Build </strong>and edit positions to revise the positions or their descriptions.</li><li data-list-item-id="e19b007c8ddb8790bf4c90ccde7c69dc9">Click <strong>Settings &gt; Emails/Handlers,</strong> and edit <strong>century signup limit </strong>to edit the number of available slots<strong>.&nbsp;</strong></li></ul>'
 categories:
   - 'Volunteer signup'
 elements: |-
@@ -29,54 +29,16 @@ elements: |-
     contactinfo_header:
       '#type': webform_markup
       '#markup': '<h3>Contact Information</h3>'
-    civicrm_1_contact_1_contact_existing:
-      '#type': civicrm_contact
-      '#title': 'Existing Contact'
-      '#widget': hidden
-      '#none_prompt': '+ Create new +'
-      '#results_display':
-        display_name: display_name
-      '#allow_url_autofill': false
-      '#allow_create': 1
-      '#contact_type': individual
-      '#form_key': civicrm_1_contact_1_contact_existing
-      '#parent': civicrm_1_contact_1_fieldset_fieldset
-      '#extra': {  }
     flexbox:
       '#type': webform_flexbox
-      civicrm_1_contact_1_contact_first_name:
+      name:
         '#type': textfield
-        '#counter_type': character
-        '#counter_maximum': 64
-        '#counter_maximum_message': ' '
-        '#contact_type': individual
-        '#form_key': civicrm_1_contact_1_contact_first_name
-        '#extra':
-          width: 20
-        '#parent': civicrm_1_contact_1_fieldset_fieldset
-        '#title': 'First Name'
-        '#required': true
-      civicrm_1_contact_1_contact_last_name:
-        '#type': textfield
-        '#counter_type': character
-        '#counter_maximum': 64
-        '#counter_maximum_message': ' '
-        '#contact_type': individual
-        '#form_key': civicrm_1_contact_1_contact_last_name
-        '#extra':
-          width: 20
-        '#parent': civicrm_1_contact_1_fieldset_fieldset
-        '#title': 'Last Name'
-        '#required': true
-    civicrm_1_contact_1_contact_user_id:
-      '#type': hidden
-      '#form_key': civicrm_1_contact_1_contact_user_id
-      '#parent': civicrm_1_contact_1_fieldset_fieldset
-      '#extra': {  }
-      '#title': 'User ID'
-    civicrm_1_contact_1_email_email:
-      '#type': email
-      '#title': Email
+        '#title': Name
+        '#default_value': '[current-user:display-name]'
+      email_address:
+        '#type': email
+        '#title': 'Email address'
+        '#default_value': '[current-user:mail]'
   flexbox_01:
     '#type': webform_flexbox
   positions_header:
@@ -97,7 +59,7 @@ elements: |-
       'Rest Stop 3: Newbury Elementary - 8am-1:15pm': 'Rest Stop 3: Newbury Elementary - 8am-1:15pm -- Join Lenny DeBenedictus and Candy Mulligan to engage with and serve primarily the century riders.'
       'Rest Stop 4: Bradley Palmer - 9am-12pm': 'Rest Stop 4: Bradley Palmer - 9am-12pm -- Join Mark Shamon to engage with and serve the metric, 80 mile and century riders.'
       'Rest Stop 4: Bradley Palmer - 12pm-3:15pm': 'Rest Stop 4: Bradley Palmer - 12pm-3:15pm -- Join Hillary Benson and Joe Hedrick to engage with and serve the metric, 80 mile and century riders.'
-      'Roving sag: 7am-4pm ': 'Roving sag: 7am-4pm  -- Along with Jim Goldberg to be available on the road to assist riders'' non-emergency needs; mainly retrieving riders who can''t continue.'
+      'Roving sag: 7am-4pm ': "Roving sag: 7am-4pm  -- Along with Jim Goldberg to be available on the road to assist riders' non-emergency needs; mainly retrieving riders who can't continue."
       'Triton Lunch Crew: 10am-2pm': 'Triton Lunch Crew: 10am-2pm -- Assist Tony Salerno with food prep and engaging with and serving riders.'
       'Triton Lunch Crew: 2pm-5pm': 'Triton Lunch Crew: 2pm-5pm -- Assist Tony Salerno with food prep and engaging with and serving riders.'
       'Final Rider Sweep ': 'Final Rider Sweep  -- Drive the routes that have not been swept at 5 pm to be sure all riders have completed the ride. '
@@ -128,7 +90,7 @@ settings:
   page: true
   page_submit_path: ''
   page_confirm_path: ''
-  page_theme_name: nsctheme
+  page_theme_name: gin
   form_title: source_entity_webform
   form_submit_once: false
   form_open_message: '<h5><strong>The sign-up form will open on&nbsp;[webform:open:custom:D, M j, Y] at [webform:open:custom:g:ia].</strong></h5>'
@@ -257,8 +219,8 @@ settings:
 access:
   create:
     roles:
-      - anonymous
-      - authenticated
+      - administrator
+      - member
     users: {  }
     permissions: {  }
   view_any:

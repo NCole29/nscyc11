@@ -19,7 +19,7 @@ required: false
 translatable: false
 default_value:
   -
-    langcode: ''
+    langcode: null
     country_code: US
     administrative_area: MA
     locality: ''
@@ -28,6 +28,7 @@ default_value:
     sorting_code: null
     address_line1: ''
     address_line2: null
+    address_line3: ''
     organization: null
     given_name: null
     additional_name: null
@@ -48,6 +49,8 @@ settings:
     organization:
       override: hidden
     addressLine2:
+      override: hidden
+    addressLine3:
       override: hidden
     sortingCode:
       override: hidden

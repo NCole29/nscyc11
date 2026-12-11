@@ -2,15 +2,13 @@
 
 namespace Drupal\club_ride_tools\Entity;
 
+use Drupal\club_ride_tools\ClubInterface;
 use Drupal\Core\Entity\ContentEntityBase;
 use Drupal\Core\Entity\EntityChangedTrait;
 use Drupal\Core\Entity\EntityPublishedTrait;
-use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
-use Drupal\user\EntityOwnerTrait;
 use Drupal\Core\Field\BaseFieldDefinition;
-use Drupal\user\UserInterface;
-use Drupal\club_ride_tools\ClubInterface;
+use Drupal\user\EntityOwnerTrait;
 
 /**
  * Defines the 'club_route' entity type.
@@ -22,9 +20,9 @@ use Drupal\club_ride_tools\ClubInterface;
  *   entity_keys = {
  *     "id" = "rwgps_id",
  *     "uuid" = "uuid",
- *     "label" = "rwgps_id",
- *     "owner" = "author",
- *     "published" = "published",
+ *     "label" = "name",
+ *     "owner" = "uid",
+ *     "published" = "status",
  *   },
  *   handlers = {
  *     "view_builder" = "Drupal\Core\Entity\EntityViewBuilder",
@@ -46,53 +44,12 @@ use Drupal\club_ride_tools\ClubInterface;
  *   },
  *   field_ui_base_route = "club_ride_tools.route_settings",
  * )
- *
  */
 class ClubRoute extends ContentEntityBase implements ClubInterface {
 
-  use EntityChangedTrait, EntityOwnerTrait, EntityPublishedTrait;
-  /**
-   * {@inheritdoc}
-   *
-   * When a new entity instance is added, set the user_id entity reference to
-   * the current user as the creator of the instance.
-   */
-  public static function preCreate(EntityStorageInterface $storage_controller, array &$values) {
-    parent::preCreate($storage_controller, $values);
-    $values += [
-      'user_id' => \Drupal::currentUser()->id(),
-    ];
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function getOwner() {
-    return $this->get('user_id')->entity;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function getOwnerId() {
-    return $this->get('user_id')->target_id;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function setOwnerId($uid) {
-    $this->set('user_id', $uid);
-    return $this;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function setOwner(UserInterface $account) {
-    $this->set('user_id', $account->id());
-    return $this;
-  }
+  use EntityChangedTrait;
+  use EntityOwnerTrait;
+  use EntityPublishedTrait;
 
   /**
    * {@inheritdoc}
@@ -105,21 +62,15 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
    * {@inheritdoc}
    */
   public function setName($name) {
-    $this->set('name', $name);
+    $this->set('name',$name);
     return $this;
   }
-  
+
   /**
    * {@inheritdoc}
-   *
-   * Define the field properties here.
-   *
-   * Field name, type and size determine the table structure.
-   *
-   * In addition, we can define how the field and its content can be manipulated
-   * in the GUI. The behaviour of the widgets used can be determined here.
    */
   public static function baseFieldDefinitions(EntityTypeInterface $entity_type) {
+    $fields = parent::baseFieldDefinitions($entity_type);
 
     // Route_number is the unique RWGPS ID, assigned as primary index.
     $fields['rwgps_id'] = BaseFieldDefinition::create('string')
@@ -157,41 +108,42 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
     $fields['distance'] = BaseFieldDefinition::create('integer')
       ->setLabel(t('Distance'))
       ->setDescription(t('The distance of the route.'))
-      ->setDisplayOptions('view', array(
+      ->setDisplayOptions('view', [
           'label' => 'inline',
           'type' => 'integer',
           'weight' => 2,
-        ))
-      ->setDisplayOptions('form', array(
+        ])
+      ->setDisplayOptions('form', [
           'type' => 'number',
           'weight' => 2,
-        ))
+        ])
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
     $fields['elevation_gain'] = BaseFieldDefinition::create('integer')
       ->setLabel(t('Elevation'))
       ->setDescription(t('The elevation gain.'))
-      ->setDisplayOptions('view', array(
+      ->setDisplayOptions('view', [
           'label' => 'inline',
           'type' => 'integer',
           'weight' => 3,
-        ))
-      ->setDisplayOptions('form', array(
+        ])
+      ->setDisplayOptions('form', [
           'type' => 'number',
           'weight' => 3,
-        ))
+        ])
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
     $fields['unpaved'] = BaseFieldDefinition::create('integer')
       ->setLabel(t('Unpaved pct'))
       ->setDescription(t('RWGPS unpaved percent'))
-      ->setSettings([ 
-      'max_length' => 10, 
-      'suffix' => '%', 
+      ->setSettings([
+        'min' => 0,
+        'max' => 100,
+        'suffix' => '%',
       ]) 
-      ->setDefaultValue('0')
+      ->setDefaultValue(0)
       ->setDisplayOptions('view', [
         'label' => 'inline',
         'type' => 'integer',
@@ -205,7 +157,7 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
       ->setDescription(t('RWGPS terrain'))
       ->setDisplayOptions('view', [
         'label' => 'inline',
-        'type' => 'integer',
+        'type' => 'string',
         'weight' => 0,
       ])
       ->setDisplayConfigurable('view', TRUE)
@@ -216,7 +168,7 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
       ->setDescription(t('RWGPS surface'))
       ->setDisplayOptions('view', [
         'label' => 'inline',
-        'type' => 'integer',
+        'type' => 'string',
         'weight' => 0,
       ])
       ->setDisplayConfigurable('view', TRUE)
@@ -226,9 +178,9 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
       ->setLabel(t('Locality'))
       ->setDescription(t('City or town.'))
       ->setSettings([
-         'default_value' => '',
          'max_length' => 50,
         ])
+      ->setDefaultValue('')
       ->setDisplayOptions('view', [
         'label' => 'hidden',
         'type' => 'string',
@@ -241,14 +193,13 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE);
 
-    // RWGPS administrative area is U.S. State and Canadian province
     $fields['state'] = BaseFieldDefinition::create('string')
       ->setLabel(t('State'))
       ->setDescription(t('State or province.'))
       ->setSettings([
-         'default_value' => '',
          'max_length' => 50,
         ])
+      ->setDefaultValue('')
       ->setDisplayOptions('view', [
         'label' => 'hidden',
         'type' => 'string',
@@ -266,14 +217,16 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
       ->setDescription(t('Automatically filled from lat/lng fields.'))
       ->setDisplayConfigurable('form', TRUE)
       ->setDisplayConfigurable('view', TRUE)
-      ->setDisplayOptions('view', array(
+      ->setDisplayOptions('view', [
+        'label' => 'hidden',
+        'type' => 'geofield_default',
         'weight' => 8,
-      ))
-      ->setDisplayOptions('form', array(
+      ])
+      ->setDisplayOptions('form', [
+        'type' => 'geofield_latlon',
         'weight' => 8,
-      ));
+      ]);
 
-    // Entity reference field, holds the reference to the user object
     $fields['ride_start'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Ride start'))
       ->setDescription(t('References the Location content type.'))
@@ -311,31 +264,33 @@ class ClubRoute extends ContentEntityBase implements ClubInterface {
       ->setDisplayConfigurable('view', TRUE)
       ->setDisplayConfigurable('form', TRUE);
 
-    // Owner field of the contact.
-    $fields['user_id'] = BaseFieldDefinition::create('entity_reference')
-      ->setLabel(t('Author'))
-      ->setSetting('target_type', 'user')
-      ->setSetting('handler', 'default')
-      ->setDisplayOptions('view', array(
-        'label' => 'inline',
-        'type' => 'entity_reference_label',
-        'weight' => -3,
-      ))
-      ->setDisplayConfigurable('form', FALSE)
-      ->setDisplayConfigurable('view', TRUE);
-
     $fields['langcode'] = BaseFieldDefinition::create('language')
       ->setLabel(t('Language code'))
       ->setDescription(t('The language code of ContentEntityExample entity.'));
+
     $fields['created'] = BaseFieldDefinition::create('created')
       ->setLabel(t('Created'))
       ->setDescription(t('The time that the entity was created.'));
-    $fields['changed'] = BaseFieldDefinition::create('changed')
+
+      $fields['changed'] = BaseFieldDefinition::create('changed')
       ->setLabel(t('Changed'))
       ->setDescription(t('The time that the entity was last edited.'));
 
-     $fields += static::publishedBaseFieldDefinitions($entity_type);
+    $fields += static::ownerBaseFieldDefinitions($entity_type);
+    $fields += static::publishedBaseFieldDefinitions($entity_type);
 
+    if (isset($fields['uid'])) {
+      $fields['uid']
+        ->setLabel(t('Created by'))
+        ->setDisplayOptions('view', [
+          'label' => 'inline',
+          'type' => 'entity_reference_label',
+          'weight' => -3,
+        ])
+        ->setDisplayConfigurable('form', FALSE)
+        ->setDisplayConfigurable('view', TRUE);
+    }
+    
     return $fields;
   }
 }

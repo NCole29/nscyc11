@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * Update 11001 - Add club_registration custom entity.
+ */
+function club_update_11001() {
+
+  $entity_type_manager = \Drupal::entityTypeManager();
+
+  $entity_type = $entity_type_manager->getDefinition('club_registration', FALSE);
+
+  if ($entity_type) {
+    \Drupal::entityDefinitionUpdateManager()->installEntityType($entity_type);
+  }
+  else {
+    throw new \RuntimeException('The club_registration entity type definition could not be found. Check the file path, namespace, and #[ContentEntityType] attribute.');
+  }
+}

@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser2
     - field.field.node.event.banner_image
+    - field.field.node.event.field_cancel
     - field.field.node.event.field_components
     - field.field.node.event.field_contact_person
     - field.field.node.event.field_contact_us
@@ -107,29 +108,6 @@ third_party_settings:
                     attribute: lazy
                 third_party_settings: {  }
             weight: 1
-            additional: {  }
-          b84dbb93-1738-41eb-9014-1424a802b4dc:
-            uuid: b84dbb93-1738-41eb-9014-1424a802b4dc
-            region: second
-            configuration:
-              id: 'field_block:node:event:field_webform'
-              label: 'Registration form'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: webform_entity_reference_link
-                label: visually_hidden
-                settings:
-                  label: Register
-                  dialog: narrow
-                  attributes:
-                    class:
-                      - button
-                third_party_settings: {  }
-            weight: 4
             additional: {  }
           218b9e8d-04d7-4295-92a7-963860dc7990:
             uuid: 218b9e8d-04d7-4295-92a7-963860dc7990
@@ -262,6 +240,7 @@ content:
     region: content
 hidden:
   banner_image: true
+  field_cancel: true
   field_components: true
   field_contact_person: true
   field_contact_us: true

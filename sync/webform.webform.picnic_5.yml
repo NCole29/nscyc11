@@ -3,6 +3,7 @@ langcode: en
 status: open
 dependencies:
   module:
+    - club
     - webform_civicrm
 weight: 0
 open: null
@@ -12,7 +13,7 @@ template: false
 archive: false
 id: picnic_5
 title: 'Picnic, $5'
-description: ''
+description: '<p>See Picnic $10 for instructions.</p><p><strong style="-webkit-text-stroke-width:0px;background-color:rgba(5, 80, 230, 0.05);color:rgb(34, 35, 48);font-family:Ginter, Inter, &quot;Helvetica Neue&quot;, BlinkMacSystemFont, -apple-system, &quot;Segoe UI&quot;, Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:bolder;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Data are sent to CiviCRM; webform submission data are automatically purged.</strong></p>'
 categories:
   - 'Paid event'
 elements: |-
@@ -36,6 +37,18 @@ elements: |-
         '#parent': civicrm_1_contact_1_fieldset_fieldset
         '#extra': {  }
         '#title': 'Existing Contact'
+      civicrm_1_contribution_1_cg15_custom_62:
+        '#type': hidden
+        '#title': NodeID
+        '#default_value': '[webform_submission:source-entity:nid]'
+        '#counter_type': character
+        '#counter_maximum': '255'
+        '#counter_maximum_message': ' '
+        '#data_type': Int
+        '#form_key': civicrm_1_contribution_1_cg15_custom_62
+        '#extra':
+          width: 20
+        '#parent': contribution_pagebreak
       civicrm_1_contact_1_contact_first_name:
         '#type': textfield
         '#counter_type': character
@@ -80,9 +93,6 @@ elements: |-
           decimals: 2
           min: 0
         '#form_key': civicrm_1_contribution_1_contribution_total_amount
-      payment_status:
-        '#type': hidden
-        '#title': 'Payment status'
   contribution_pagebreak:
     '#type': webform_wizard_page
     '#form_key': contribution_pagebreak
@@ -215,8 +225,8 @@ settings:
   entity_limit_total_interval: null
   entity_limit_user: null
   entity_limit_user_interval: null
-  purge: none
-  purge_days: null
+  purge: all
+  purge_days: 1
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false
@@ -318,6 +328,7 @@ handlers:
       civicrm_1_contact_1_email_is_primary: '1'
       contact_1_number_of_website: '0'
       contact_1_number_of_im: '0'
+      contact_1_number_of_cg19: '0'
       contact_1_number_of_cg6: '0'
       prefix_known: ''
       prefix_unknown: ''
@@ -340,6 +351,8 @@ handlers:
         disable_unregister: 0
         allow_url_load: 0
         disable_primary_participant: 0
+      membership_options:
+        show_status_message: 1
       membership_1_number_of_membership: '0'
       civicrm_1_contribution_1_contribution_enable_contribution: '1'
       civicrm_1_contribution_1_contribution_contact_id: '1'
@@ -357,6 +370,10 @@ handlers:
       civicrm_1_contribution_1_contribution_installments: 0
       civicrm_1_contribution_1_contribution_frequency_interval: 0
       billing_1_number_of_billing: '0'
+      contribution_1_settings_dynamic_custom_cg15: 0
+      civicrm_1_contribution_1_cg15_custom_27: 0
+      civicrm_1_contribution_1_cg15_custom_34: 0
+      civicrm_1_contribution_1_cg15_custom_62: create_civicrm_webform_element
       lineitem_1_number_of_lineitem: '0'
       receipt_1_number_of_receipt: '0'
       checksum_text: ''
@@ -382,6 +399,7 @@ handlers:
             number_of_email: '1'
             number_of_website: '0'
             number_of_im: '0'
+            number_of_cg19: '0'
             number_of_cg6: '0'
             email:
               1:
@@ -395,6 +413,7 @@ handlers:
         contribution:
           1:
             currency: USD
+            dynamic_custom_cg15: 0
             contribution:
               1:
                 enable_contribution: '1'

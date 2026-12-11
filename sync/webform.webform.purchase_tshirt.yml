@@ -3,6 +3,7 @@ langcode: en
 status: open
 dependencies:
   module:
+    - club
     - webform_civicrm
 weight: 0
 open: null
@@ -12,7 +13,7 @@ template: false
 archive: false
 id: purchase_tshirt
 title: 'Purchase t-shirt'
-description: '<p>To change the price: click Build, edit the Payment field, click Advanced and change the default value.<br><br>For items other than clothing:</p><ul><li data-list-item-id="e57d891f6b28f5d759a84bb7a0f63bd49">Delete size - On the webform, click the CiviCRM tab, go to Contribution, scroll down to Purchase Payment, disable the size field.</li><li data-list-item-id="ede18e91a27893e69c5e245850ba4cb43">Add new field(s) - New fields added to the webform will appear in Drupal listings but not on the CiviCRM Contribution. See the Purchase Template (click Templates at top of page) for info about adding new fields to CiviCRM.</li></ul>'
+description: '<p>To change the price: click Build, edit the Payment field, click Advanced and change the default value.<br>For items other than clothing, duplicate the form:</p><ul><li data-list-item-id="e57d891f6b28f5d759a84bb7a0f63bd49">Delete size - On the webform, click the CiviCRM tab, go to Contribution, scroll down to Purchase Payment, disable the size field.</li><li data-list-item-id="ede18e91a27893e69c5e245850ba4cb43">Add new field(s) - New fields added to the webform will appear in Drupal listings (must disable purge) but not on the CiviCRM Contribution. See the Purchase Template (click Templates at top of page) for info about adding new fields to CiviCRM.&nbsp;</li></ul><p><strong style="-webkit-text-stroke-width:0px;background-color:rgba(5, 80, 230, 0.05);color:rgb(34, 35, 48);font-family:Ginter, Inter, &quot;Helvetica Neue&quot;, BlinkMacSystemFont, -apple-system, &quot;Segoe UI&quot;, Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:bolder;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Data are sent to CiviCRM; webform submission data are automatically purged.</strong></p>'
 categories:
   - Purchase
 elements: |-
@@ -20,96 +21,83 @@ elements: |-
     '#type': webform_wizard_page
     '#form_key': contact_pagebreak
     '#title': 'Provide Information'
-    civicrm_1_contact_1_fieldset_fieldset:
-      '#type': fieldset
-      '#title': '<h3>Contact Info</h3>'
-      '#title_display': invisible
-      '#form_key': civicrm_1_contact_1_fieldset_fieldset
-      civicrm_1_contact_1_contact_existing:
-        '#type': civicrm_contact
-        '#search_prompt': '- Choose existing -'
-        '#widget': hidden
-        '#form_key': civicrm_1_contact_1_contact_existing
-        '#allow_create': 1
-        '#none_prompt': '+ Create new +'
-        '#default': user
-        '#contact_type': individual
-        '#parent': civicrm_1_contact_1_fieldset_fieldset
-        '#extra': {  }
-        '#title': 'Existing Contact'
-      name_flex:
-        '#type': webform_flexbox
-        civicrm_1_contact_1_contact_first_name:
-          '#type': textfield
-          '#counter_type': character
-          '#counter_maximum': 64
-          '#counter_maximum_message': ' '
-          '#contact_type': individual
-          '#form_key': civicrm_1_contact_1_contact_first_name
-          '#extra':
-            width: 20
-          '#parent': civicrm_1_contact_1_fieldset_fieldset
-          '#title': 'First Name'
-          '#required': true
-        civicrm_1_contact_1_contact_last_name:
-          '#type': textfield
-          '#counter_type': character
-          '#counter_maximum': 64
-          '#counter_maximum_message': ' '
-          '#contact_type': individual
-          '#form_key': civicrm_1_contact_1_contact_last_name
-          '#extra':
-            width: 20
-          '#parent': civicrm_1_contact_1_fieldset_fieldset
-          '#title': 'Last Name'
-          '#required': true
-        civicrm_1_contact_1_email_email:
-          '#type': email
-          '#form_key': civicrm_1_contact_1_email_email
-          '#extra':
-            width: 20
-          '#parent': civicrm_1_contact_1_fieldset_fieldset
-          '#title': Email
-          '#required': true
-    civicrm_1_activity_1_fieldset_fieldset:
-      '#type': fieldset
-      '#title': 'Purchase Info'
-      '#title_display': invisible
-      '#form_key': civicrm_1_activity_1_fieldset_fieldset
-      '#parent': contact_pagebreak
-      civicrm_1_contribution_1_cg15_custom_27:
-        '#type': civicrm_options
-        '#title': Size
-        '#civicrm_live_options': 0
-        '#options':
-          'Extra small': 'Extra small'
-          Small: Small
-          Medium: Medium
-          Large: Large
-          X-large: X-large
-          XXL: XXL
-        '#required': true
-        '#data_type': String
-        '#form_key': civicrm_1_contribution_1_cg15_custom_27
-        '#parent': contribution_pagebreak
-        '#default_option': ''
-        '#default_value': ''
-      civicrm_1_contribution_1_cg15_custom_34:
-        '#type': hidden
-        '#title': Node
-        '#default_value': '[webform_submission:node:title]'
-        '#counter_type': character
-        '#counter_maximum': '255'
-        '#counter_maximum_message': ' '
-        '#data_type': String
-        '#form_key': civicrm_1_contribution_1_cg15_custom_34
-        '#extra':
-          width: 20
-        '#parent': contribution_pagebreak
-      payment_status:
-        '#type': hidden
-        '#title': 'Payment status'
-        '#description': '<p>CiviCRM payment status is added via the <strong>AddPaymentStatus </strong>webform handler.</p>'
+    civicrm_1_contact_1_contact_existing:
+      '#type': civicrm_contact
+      '#search_prompt': '- Choose existing -'
+      '#widget': hidden
+      '#form_key': civicrm_1_contact_1_contact_existing
+      '#allow_create': 1
+      '#none_prompt': '+ Create new +'
+      '#default': user
+      '#contact_type': individual
+      '#parent': civicrm_1_contact_1_fieldset_fieldset
+      '#extra': {  }
+      '#title': 'Existing Contact'
+    civicrm_1_contribution_1_cg15_custom_62:
+      '#type': hidden
+      '#title': NodeID
+      '#default_value': '[webform_submission:source-entity:nid]'
+      '#counter_type': character
+      '#counter_maximum': '255'
+      '#counter_maximum_message': ' '
+      '#data_type': Int
+      '#form_key': civicrm_1_contribution_1_cg15_custom_62
+      '#extra':
+        width: 20
+      '#parent': contribution_pagebreak
+    civicrm_1_contact_1_contact_first_name:
+      '#type': textfield
+      '#counter_type': character
+      '#counter_maximum': 64
+      '#counter_maximum_message': ' '
+      '#contact_type': individual
+      '#form_key': civicrm_1_contact_1_contact_first_name
+      '#extra':
+        width: 20
+      '#parent': civicrm_1_contact_1_fieldset_fieldset
+      '#title': 'First Name'
+      '#required': true
+    civicrm_1_contact_1_contact_last_name:
+      '#type': textfield
+      '#counter_type': character
+      '#counter_maximum': 64
+      '#counter_maximum_message': ' '
+      '#contact_type': individual
+      '#form_key': civicrm_1_contact_1_contact_last_name
+      '#extra':
+        width: 20
+      '#parent': civicrm_1_contact_1_fieldset_fieldset
+      '#title': 'Last Name'
+      '#required': true
+    civicrm_1_contact_1_email_email:
+      '#type': email
+      '#form_key': civicrm_1_contact_1_email_email
+      '#extra':
+        width: 20
+      '#parent': civicrm_1_contact_1_fieldset_fieldset
+      '#title': Email
+      '#required': true
+    civicrm_1_contribution_1_cg15_custom_27:
+      '#type': civicrm_options
+      '#title': Size
+      '#civicrm_live_options': 0
+      '#options':
+        'Extra small': 'Extra small'
+        Small: Small
+        Medium: Medium
+        Large: Large
+        X-large: X-large
+        XXL: XXL
+      '#required': true
+      '#data_type': String
+      '#form_key': civicrm_1_contribution_1_cg15_custom_27
+      '#parent': contribution_pagebreak
+      '#default_option': ''
+      '#default_value': ''
+    payment_status:
+      '#type': hidden
+      '#title': 'Payment status'
+      '#description': '<p>CiviCRM payment status is added via the <strong>AddPaymentStatus </strong>webform handler.</p>'
   contribution_pagebreak:
     '#type': webform_wizard_page
     '#form_key': contribution_pagebreak
@@ -180,6 +168,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''
@@ -369,6 +358,7 @@ handlers:
       civicrm_1_contact_1_email_is_primary: '1'
       contact_1_number_of_website: '0'
       contact_1_number_of_im: '0'
+      contact_1_number_of_cg19: '0'
       contact_1_number_of_cg6: '0'
       prefix_known: ''
       prefix_unknown: ''
@@ -391,6 +381,8 @@ handlers:
         disable_unregister: 0
         allow_url_load: 0
         disable_primary_participant: 0
+      membership_options:
+        show_status_message: 1
       membership_1_number_of_membership: '0'
       civicrm_1_contribution_1_contribution_enable_contribution: '1'
       civicrm_1_contribution_1_contribution_contact_id: '1'
@@ -410,7 +402,8 @@ handlers:
       billing_1_number_of_billing: '0'
       contribution_1_settings_dynamic_custom_cg15: 0
       civicrm_1_contribution_1_cg15_custom_27: create_civicrm_webform_element
-      civicrm_1_contribution_1_cg15_custom_34: create_civicrm_webform_element
+      civicrm_1_contribution_1_cg15_custom_34: 0
+      civicrm_1_contribution_1_cg15_custom_62: create_civicrm_webform_element
       lineitem_1_number_of_lineitem: '0'
       receipt_1_number_of_receipt: '0'
       checksum_text: ''
@@ -436,6 +429,7 @@ handlers:
             number_of_email: '1'
             number_of_website: '0'
             number_of_im: '0'
+            number_of_cg19: '0'
             number_of_cg6: '0'
             email:
               1:

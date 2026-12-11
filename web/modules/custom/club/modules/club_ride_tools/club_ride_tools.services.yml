@@ -1,6 +1,13 @@
 services:
-  club.rwgpsClient:
-    class: Drupal\club_ride_tools\Utility\RWGPSClient
-    arguments: ['@config.factory','@entity_type.manager','@http_client_factory','@messenger']
+  _defaults:
+    autowire: true
+    autoconfigure: true
 
-  Drupal\club_ride_tools\Utility\RWGPSClient: '@club.rwgpsClient'
+  logger.channel.club_ride_tools:
+    parent: logger.channel_base
+    arguments: ['club_ride_tools']
+
+  club.rwgpsClient:
+    class: Drupal\club_ride_tools\Utility\RwgpsClient
+
+  Drupal\club_ride_tools\Utility\RwgpsClient: '@club.rwgpsClient'

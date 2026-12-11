@@ -11,8 +11,16 @@
 
 'administer rwgps_api_form':
   title: Administer RWGPS API key
-'enter waivers':
-  title: Enter nonmembers from waiver forms
+
+'enter waivers any ride':
+  title: Enter nonmembers from waiver forms for any ride
+'enter waivers own ride':
+  title: Enter nonmembers from waiver forms for own ride
+
+'cancel any ride':
+  title: Cancel any ride
+'cancel own ride':
+  title: Cancel own ride
 
 'edit club_schedule entity':
   title: Edit schedule dates

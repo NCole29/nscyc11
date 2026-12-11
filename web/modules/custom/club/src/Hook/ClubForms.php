@@ -5,21 +5,22 @@ namespace Drupal\club\Hook;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
-use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Form\FormInterface; 
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Routing\RouteMatchInterface;
-use Drupal\user\Entity\User;
+use Drupal\Core\Url;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Hook implementations for forms.
  */
 class ClubForms {
+
+  use StringTranslationTrait;
 
  /**
   * Constructor for Hooks.
@@ -39,198 +40,140 @@ class ClubForms {
    */
   #[Hook('form_node_form_alter')]
   public function nodeFormAlter(&$form, $form_state, $form_id) {
-    
-    $node = $form_state->getFormObject()->getEntity();
-    $nodeType = $form_state->getFormObject()->getEntity()->getType();
-    $operation = $form_state->getFormObject()->getOperation();
-    //\Drupal::messenger()->addStatus('Operation: ' . $operation);
+    $form_object = $form_state->getFormObject();
+
+    $node = $form_object->getEntity();
+    if (!$node instanceof NodeInterface) {
+      return;
+    }
+
+    $nodeType = $node->bundle();
+    $operation = $form_object->getOperation();
     
     switch ($nodeType) {
       case 'event':
-        // Change the label on 'Page is visible to' from "- None -" to "- All -"
-        if (isset($form['field_page_access']['widget']['#options']['_none'])) {
-          $form['field_page_access']['widget']['#options']['_none'] = "- All -";
-        }
+        $this->updatePageAccessLabel($form);
 
-        if ($operation == 'edit') {
-          if($this->pastDate($node) == 1) {
-            $form['custom_message'] = [
-              '#type' => 'markup',
-              '#markup' => '<div class="messages messages--error">' . 
-                t('You are editing an event that has already occurred. Please exit the form and CLONE the event.') .
-                '</div>',
-              '#weight' => -10, 
-            ];
-          }
+        if ($operation === 'edit' && $this->pastDate($node)) {
+          $form['custom_message'] = [
+            '#type' => 'markup',
+            '#markup' => '<div class="messages messages--error">' . 
+              $this->t('You are editing an event that has already occurred. 
+              Please exit the form and CLONE the event.') . '</div>',
+            '#weight' => -10, 
+          ];
         }
 
         // Load only free and paid event webforms in array, if enabled and not template.
         if (isset($form['field_webform'])) {
-          $event_categories = ['Free event', 'Paid event'];
-          
-          $storage = $this->entityTypeManager->getStorage('webform');
-          $webforms_data = [];
-
-          $webform_ids = $storage->getQuery()
-            ->accessCheck(FALSE) 
-            ->execute();
-
-          if (!empty($webform_ids)) {
-            /** @var \Drupal\webform\WebformInterface[] $webforms */
-            $webforms = $storage->loadMultiple($webform_ids);
-
-            foreach ($webforms as $id => $webform) {
-              $category = $webform->get('categories')[0] ?? null; 
-
-              if ($webform->get('template') == FALSE && $webform->status() &&
-                  in_array($category, $event_categories) ) {
-
-                $event_webforms[$id] = [
-                  'title' => $webform->label(),
-                  'category' => $category,
-                ];
-              }
-            }
-
-            // Sort by category.
-            $categ = array_column($event_webforms, 'category');
-            array_multisort($categ, SORT_ASC, $event_webforms);
-    
-            // Build the options list.
-            $options = ['' => t('- Select a form -')];
-            foreach ($event_webforms as $id => $data) {
-              $options[$id] = t('@category - @title', [
-                '@category' => $data['category'],
-                '@title' => $data['title'],
-              ]);
-             }
-
-            // Apply the filtered list to the widget options.
-            if (isset($form['field_webform']['widget']['#options'])) {
-              $form['field_webform']['widget']['#options'] = $options;
-            } elseif (isset($form['field_webform']['widget'][0]['target_id']['#options'])) {
-              // Fallback depending on the chosen form widget type (Options buttons vs Select).
-              $form['field_webform']['widget'][0]['target_id']['#options'] = $options;
-            }
-          }  
-        } // End webform processing.
-      break;
+          $this->filterEventWebforms($form);
+        }
+        break;
 
       case 'page':
       case 'webform':
-        // Change the label on 'Page is visible to' from "- None -" to "- All -"
-        if (isset($form['field_page_access']['widget']['#options']['_none'])) {
-          $form['field_page_access']['widget']['#options']['_none'] = "- All -";
-        }
-      break;
+        $this->updatePageAccessLabel($form);
+        break;
 
       case 'ride':
       case 'recurring_ride':
-        // Change button text.
-        $form['field_ride_leader']['widget']['add_more']['#value'] = "Add another leader";
+         if (isset($form['field_ride_leader']['widget']['add_more'])) {
+          $form['field_ride_leader']['widget']['add_more']['#value'] = $this->t('Add another leader');
+        }
     
         // Disable Route field if RWGPS API key is empty.
         $rwgps = $this->config->get('club.adminsettings')->get('rwgps_api');
-        if (!$rwgps) {
+        if (!$rwgps && isset($form['field_rwgps_routes'])) {
           $form['field_rwgps_routes']['#disabled'] = TRUE;
-          $form['field_rwgps_routes']['widget']['#title'] = 
-            "RWGPS Routes - Please enter a <a href='/admin/config/club/rwgps-api'>RWGPS API key</a> to enable this field. The RideTools module is required.";
+          $form['field_rwgps_routes']['widget']['#title'] = $this->t('RWGPS Routes - Please enter a <a href=":url">RWGPS API key</a> to 
+          enable this field. The RideTools module is required.', [':url' => Url::fromRoute('club_ride_tools.rwgps_api')->toString(), 
+          ]);
         }
 
-        if ($nodeType == 'ride') {
-          /* TEMPORARY WHILE UPDATING SITE
-          if ($operation != 'quick_node_clone') {
+        if ($nodeType === 'ride') {
+          if ($operation !== 'quick_node_clone' && isset($form['field_cancel'])) {
             $form['field_cancel']['#disabled'] = TRUE;
           }
-        */
-          if ($operation == 'edit') {
-            if ($this->pastDate($node) == 1) {
+
+          if ($operation === 'edit' && $this->pastDate($node)) {
             $form['custom_message'] = [
               '#type' => 'markup',
-              '#markup' => '<div class="messages messages--error">' . 
-                t('You are editing a ride that has already occurred. Please exit the form and CLONE the ride.') .
-                '</div>',
-              '#weight' => -10, // Adjust weight to position it
+              '#markup' => '<div class="messages messages--error">' . $this->t('You are editing a ride that has already occurred. 
+                 Please exit the form and CLONE the ride.') . '</div>',
+              '#weight' => -10, 
             ];
-          } 
-        }
-        } elseif ($nodeType == 'recurring_ride') {
-            $form['field_datetime']['widget']['add_more']['#value'] = "Add another date";
-
-            if ($operation == 'quick_node_clone') {
-              //if($this->pastDate($node) == 1) {
-                $form['custom_message'] = [
-                  '#type' => 'markup',
-                  '#markup' => '<div class="messages messages--error">' . 
-                    t("DO NOT CLONE to add dates to this ride for the current year, exit this form and EDIT the ride. 
-                      <br>Add dates by extending the 'Ends on' date. See HOW TO ADD AND EDIT RECURRING DATES for dates that do not follow a  
-                      standard recurring rule.<br>CLONING is okay to copy this ride for the next year.") .
-                    '</div>',
-                  '#weight' => -10, 
-                ];
-             // }
-            }
+          }
+          } elseif ($nodeType === 'recurring_ride') {
+              if (isset($form['field_datetime']['widget']['add_more'])) {
+                $form['field_datetime']['widget']['add_more']['#value'] = $this->t('Add another date');
+              }
+             
+              if ($operation === 'quick_node_clone') {
+                  $form['custom_message'] = [
+                    '#type' => 'markup',
+                    '#markup' => '<div class="messages messages--error">' . $this->t("DO NOT CLONE to add dates to this ride for the current 
+                        year, exit this form and EDIT the ride. <br>Add dates by extending the 'Ends on' date. See HOW TO ADD AND EDIT 
+                        RECURRING DATES for dates that do not follow a standard recurring rule.<br>CLONING is okay to copy this ride for 
+                        the next year.") . '</div>',
+                    '#weight' => -10, 
+                  ];
+              }
 
         }
 
         $form['#validate'][] = [static::class, 'rideRewriteErrors'];
-      
-      break;
+        break;
     }
   }
 
   /**
-   * Implements hook_form_alter().
+   * Implements hook_form_FORM_ID_alter() for media_library_add_form_upload.
    */
-  #[Hook('form_alter')]
-  public function formAlter(&$form, $form_state, $form_id) {
-   // \Drupal::messenger()->addStatus('Form ID: ' . $form_id); 
-    
-    switch($form_id) {
-      case 'media_library_add_form_upload':
-          $preview = 'Images may be cropped. After choosing an image, click Preview. Exit preview and move the crosshairs to obtain the desired focal point.';
-          $this->messenger->addStatus($preview);
-      break;
+  #[Hook('form_media_library_add_form_upload_alter')]
+  public function mediaLibraryUploadAlter(array &$form, FormStateInterface $form_state): void {
+    $this->messenger->addStatus($this->t('Images may be cropped. After choosing an image, click Preview. 
+      Exit preview and move the crosshairs to obtain the desired focal point.'));
+  }
 
-      case 'user_form':
-        // If editing Own account, hide name (it's set in CiviCRM), status, and roles.
-        $form_user = $this->routeMatch->getParameter('user')->id();
-        $currentUser = $this->currentUser->id();
+  /**
+   * Implements hook_form_FORM_ID_alter() for user_form.
+   */
+  #[Hook('form_user_form_alter')]
+  public function userFormAlter(array &$form, FormStateInterface $form_state): void {
+    $form_user = $form_state->getFormObject()->getEntity();
 
-        if ($form_user == $currentUser) {
-          $form['account']['name']['#access'] = FALSE;
-          $form['account']['status']['#access'] = FALSE;
-          $form['account']['roles']['#access'] = FALSE;
-        }
-      break;
-
-      case 'user_login_form':
-        // Password description text (see core/modules/user/src/form/UserLoginForm.php)
-        $form['pass']['#description'] = t('Forgot your <a href="/user/password"><strong>password?</strong></a>');
-      break;
-
-      case 'user_pass':
-        // Password reset form
-        $form['custom_field'] = [
-          '#markup' => t('Be sure to check your spam or junk folder. If you do not find an email, contact the
-            <a href="/contact/membership"><strong>Membership Coordinator</strong></a>.<br>
-            Return to <a href="/user/login"><strong>Log in</strong></a> page.')];
-      break;
+    // If editing Own account, hide name (it's set in CiviCRM), status, and roles.
+    if ($form_user instanceof UserInterface && (int) $form_user->id() === (int) $this->currentUser->id()) {
+      $form['account']['name']['#access'] = FALSE;
+      $form['account']['status']['#access'] = FALSE;
+      $form['account']['roles']['#access'] = FALSE;
     }
   }
 
-  public function pastDate($node) {
-    //$now = \Drupal::service('date.formatter')->format(time(), 'custom', 'Y-m-d');
-    $date = $node->get('field_date')->date;
-    $now = new DrupalDateTime('now');
-
-    if(!empty($date)) {
-      $pastDate = (!is_null($date->format('Y-m-d')) and $date->format('Y-m-d') < $now->format('Y-m-d')) ;
-
-      return $pastDate;
-    }
+  /**
+   * Implements hook_form_FORM_ID_alter() for user_login_form.
+   */
+  #[Hook('form_user_login_form_alter')]
+  public function userLoginFormAlter(array &$form, FormStateInterface $form_state): void {
+    $form['pass']['#description'] = $this->t('Forgot your <a href=":url"><strong>password?</strong></a>', [
+      ':url' => Url::fromRoute('user.pass')->toString(),
+    ]);
   }
 
+  /**
+   * Implements hook_form_FORM_ID_alter() for user_pass (password reset form).
+   */
+  #[Hook('form_user_pass_alter')]
+  public function userPassFormAlter(array &$form, FormStateInterface $form_state): void {
+    $form['custom_field'] = [
+      '#markup' => $this->t('Be sure to check your spam or junk folder. If you do not find an email, 
+       contact the <a href="/contact/membership"><strong>Membership Coordinator</strong></a>.<br> 
+       Return to <a href=":login"><strong>Log in</strong></a> page.', [
+        ':login' => Url::fromRoute('user.login')->toString(),
+      ]),
+    ];
+  }  
+   
   #[Hook('form_taxonomy_overview_terms_alter')]
   function positionsFormAlter(array &$form, FormStateInterface &$form_state, $form_id) {
     $path = $this->requestStack->getCurrentRequest()->getPathInfo();
@@ -302,6 +245,80 @@ class ClubForms {
       else {
         $form_state->setErrorByName($field_name, $error_message);
       }
+    }
+  }
+  
+    /**
+     * Checks if a node's field_date is strictly before today.
+     */  
+    public function pastDate($node) {
+      //$now = \Drupal::service('date.formatter')->format(time(), 'custom', 'Y-m-d');
+      $date = $node->get('field_date')->date;
+      $now = new DrupalDateTime('now');
+
+      if(!empty($date)) {
+        $pastDate = (!is_null($date->format('Y-m-d')) and $date->format('Y-m-d') < $now->format('Y-m-d')) ;
+
+        return $pastDate;
+      }
+    }
+
+  /**
+   * Changes '- None -' option label to '- All -' on field_page_access.
+   */
+  protected function updatePageAccessLabel(array &$form): void {
+    if (isset($form['field_page_access']['widget']['#options']['_none'])) {
+      $form['field_page_access']['widget']['#options']['_none'] = $this->t('- All -');
+    }
+  }
+
+   /**
+   * Filters field_webform options to active Free/Paid event webforms.
+   */
+  protected function filterEventWebforms(array &$form): void {
+    $event_categories = ['Free event', 'Paid event'];
+    $storage = $this->entityTypeManager->getStorage('webform');
+    $webform_ids = $storage->getQuery()
+      ->accessCheck(FALSE)
+      ->execute();
+
+    $event_webforms = [];
+    if (!empty($webform_ids)) {
+      /** @var \Drupal\webform\WebformInterface[] $webforms */
+      $webforms = $storage->loadMultiple($webform_ids);
+
+      foreach ($webforms as $id => $webform) {
+        $categories = (array) $webform->get('categories');
+        $category = $categories[0] ?? NULL;
+
+        if (!$webform->isTemplate() && $webform->status() && in_array($category, $event_categories, TRUE)) {
+          $event_webforms[$id] = [
+            'title' => $webform->label(),
+            'category' => $category,
+          ];
+        }
+      }
+	  }
+
+    if (!empty($event_webforms)) {
+      $categ = array_column($event_webforms, 'category');
+      array_multisort($categ, SORT_ASC, $event_webforms);
+    }
+
+    $options = ['' => $this->t('- Select a form -')];
+
+    foreach ($event_webforms as $id => $data) {
+      $options[$id] = $this->t('@category - @title', [
+        '@category' => $data['category'],
+        '@title' => $data['title'],
+      ]);
+    }
+
+    if (isset($form['field_webform']['widget']['#options'])) {
+      $form['field_webform']['widget']['#options'] = $options;
+    }
+    elseif (isset($form['field_webform']['widget'][0]['target_id']['#options'])) {
+      $form['field_webform']['widget'][0]['target_id']['#options'] = $options;
     }
   }
 

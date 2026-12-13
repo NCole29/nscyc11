@@ -76,7 +76,7 @@ settings:
   ajax_effect: ''
   ajax_speed: null
   page: true
-  page_submit_path: /contact-form
+  page_submit_path: /contact-person
   page_confirm_path: ''
   page_theme_name: ''
   form_title: webform
@@ -259,7 +259,7 @@ handlers:
     notes: ''
     status: true
     conditions: {  }
-    weight: 1
+    weight: -49
     settings:
       states:
         - completed
@@ -297,7 +297,7 @@ handlers:
     notes: ''
     status: false
     conditions: {  }
-    weight: 2
+    weight: -48
     settings:
       states:
         - completed
@@ -329,12 +329,12 @@ handlers:
       parameters: {  }
       debug: false
   add_user_email:
-    id: AddUserEmail
+    id: add_user_email
     handler_id: add_user_email
     label: 'Add User Email'
     notes: ''
     status: true
     conditions: {  }
-    weight: 2
+    weight: -50
     settings: {  }
 variants: {  }

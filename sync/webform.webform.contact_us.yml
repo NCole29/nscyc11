@@ -283,7 +283,7 @@ handlers:
     notes: ''
     status: true
     conditions: {  }
-    weight: 1
+    weight: -49
     settings:
       states:
         - completed
@@ -333,7 +333,7 @@ handlers:
     notes: ''
     status: false
     conditions: {  }
-    weight: 2
+    weight: -48
     settings:
       states:
         - completed
@@ -365,12 +365,12 @@ handlers:
       parameters: {  }
       debug: false
   add_mailbox_email:
-    id: AddMailboxEmail
+    id: add_mailbox_email
     handler_id: add_mailbox_email
     label: 'Add Mailbox Email'
     notes: ''
     status: true
     conditions: {  }
-    weight: 2
+    weight: -50
     settings: {  }
 variants: {  }

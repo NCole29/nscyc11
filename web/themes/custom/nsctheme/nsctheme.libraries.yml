@@ -4,7 +4,6 @@ nsctheme-global:
       css/club-accordion.css: { } 
       css/club-calendar.css: { }
       css/club-solo.css: { }
-      css/club-mobile.css: { }
       css/club-tables.css: { }
   js:
     js/solo-subtheme-script.js: {}

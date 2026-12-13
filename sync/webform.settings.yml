@@ -222,7 +222,8 @@ export:
   composite_element_item_format: label
   excluded_exporters: {  }
 handler:
-  excluded_handlers: {  }
+  excluded_handlers:
+    nonmember_submit_handler: nonmember_submit_handler
 variant:
   excluded_variants: {  }
 batch:

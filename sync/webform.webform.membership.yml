@@ -155,21 +155,19 @@ elements: |-
         '#parent': civicrm_1_contact_1_cg1_fieldset
     processed_text:
       '#type': processed_text
-      '#text': '<h3>Member Directory</h3><p>Our member directory is available to current members and requires logging into the website. To protect your privacy, it displays only your name, city or town, and state; email addresses and phone numbers are not included. Members may use the directory to contact other members by clicking their name to open a contact form that routes your message directly to them.</p>'
+      '#text': '<h3>Member Directory</h3><p>Our member directory is available to current members when logged-in to the website. To protect your privacy, the directory displays only name, city or town, and state - never email addresses or phone numbers. You can message fellow members directly through a website contact form that automatically fills and locks your name and email address to prevent spoofing. Please note that opting out of the directory will also remove your access to it.</p>'
       '#format': basic_html
-    civicrm_1_contact_1_cg6_custom_51:
-      '#type': civicrm_options
-      '#title': 'Include in member directory'
-      '#civicrm_live_options': 0
-      '#options':
-        1: 'Yes'
-        0: 'No'
-      '#default_value': '1'
-      '#data_type': Boolean
-      '#has_help': true
-      '#form_key': civicrm_1_contact_1_cg6_custom_51
+    civicrm_1_contact_1_cg6_custom_68:
+      '#type': checkbox
+      '#data_type': Int
+      '#counter_type': character
+      '#counter_maximum': 255
+      '#counter_maximum_message': ' '
+      '#form_key': civicrm_1_contact_1_cg6_custom_68
+      '#extra':
+        width: 20
       '#parent': civicrm_1_contact_1_cg6_fieldset
-      '#default_option': ''
+      '#title': 'Opt-Out of member directory'
     waiver:
       '#type': container
       waiver_text:
@@ -328,7 +326,7 @@ settings:
   entity_limit_user: null
   entity_limit_user_interval: null
   purge: all
-  purge_days: 1
+  purge_days: 30
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false
@@ -458,10 +456,11 @@ handlers:
       civicrm_1_contact_1_email_is_primary: '1'
       contact_1_number_of_website: '0'
       contact_1_number_of_im: '0'
+      contact_1_number_of_cg19: '0'
       contact_1_number_of_cg6: '1'
       contact_1_settings_dynamic_custom_cg6: 0
       civicrm_1_contact_1_cg6_custom_8: 0
-      civicrm_1_contact_1_cg6_custom_51: create_civicrm_webform_element
+      civicrm_1_contact_1_cg6_custom_68: create_civicrm_webform_element
       prefix_known: ''
       prefix_unknown: ''
       toggle_message: 0
@@ -545,6 +544,7 @@ handlers:
             number_of_email: '1'
             number_of_website: '0'
             number_of_im: '0'
+            number_of_cg19: '0'
             number_of_cg6: '1'
             dynamic_custom_cg6: 0
             address:

@@ -3,7 +3,6 @@ langcode: en
 status: open
 dependencies:
   module:
-    - club
     - webform_civicrm
 weight: 0
 open: null
@@ -226,7 +225,7 @@ settings:
   entity_limit_user: null
   entity_limit_user_interval: null
   purge: all
-  purge_days: 1
+  purge_days: 365
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false
@@ -443,13 +442,4 @@ handlers:
           disable_unregister: 0
           allow_url_load: 0
           disable_primary_participant: 0
-  add_civicrm_payment_status:
-    id: add_civicrm_payment_status
-    handler_id: add_civicrm_payment_status
-    label: 'Add CiviCRM Payment Status'
-    notes: ''
-    status: true
-    conditions: {  }
-    weight: -49
-    settings: {  }
 variants: {  }

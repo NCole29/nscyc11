@@ -892,8 +892,8 @@ display:
           plugin_id: civicrm_entity_reverse_location
           required: false
           location_type: '0'
-          is_billing: 0
-          is_primary: 1
+          is_billing: false
+          is_primary: true
         reverse__civicrm_email__contact_id:
           id: reverse__civicrm_email__contact_id
           table: civicrm_contact
@@ -905,8 +905,8 @@ display:
           plugin_id: civicrm_entity_reverse_location
           required: false
           location_type: '0'
-          is_billing: 0
-          is_primary: 1
+          is_billing: false
+          is_primary: true
         reverse__civicrm_phone__contact_id:
           id: reverse__civicrm_phone__contact_id
           table: civicrm_contact
@@ -918,8 +918,8 @@ display:
           plugin_id: civicrm_entity_reverse_location
           required: false
           location_type: '0'
-          is_billing: 0
-          is_primary: 1
+          is_billing: false
+          is_primary: true
         reverse__civicrm_membership__contact_id:
           id: reverse__civicrm_membership__contact_id
           table: civicrm_contact
@@ -1498,7 +1498,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<h3>Displaying @start - @end of @total persons ever registering for an event or membership.</h3>\r\nClick <strong>name</strong> to open the CiviCRM contact dashboard."
+          content: "<p>Displaying @start - @end of @total persons ever registering for an event or membership.</p>\r\n<p>Click <strong>name</strong> to open the CiviCRM contact dashboard.</p>"
       display_extenders: {  }
       path: admin/people/contacts
       menu:
@@ -3058,8 +3058,8 @@ display:
           plugin_id: civicrm_entity_reverse_location
           required: false
           location_type: '0'
-          is_billing: 0
-          is_primary: 1
+          is_billing: false
+          is_primary: true
         reverse__civicrm_participant__contact_id:
           id: reverse__civicrm_participant__contact_id
           table: civicrm_contact
@@ -3092,7 +3092,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: true
-          content: "<h3>Displaying @start - @end of @total of registrations for <strong>UPCOMING</strong> events (i.e., event date on or after TODAY).</h3>\r\nFilter on Status for completed registrations. Click <strong>name</strong> to open the CiviCRM contact dashboard."
+          content: "<p>Displaying @start - @end of @total of registrations for <strong>UPCOMING</strong> events (i.e., event date on or after TODAY).</p>\r\n<p>Filter on Status for completed registrations. Click <strong>name</strong> to open the CiviCRM contact dashboard.</p>"
       footer: {  }
       display_extenders: {  }
       path: admin/people/participants
@@ -3980,8 +3980,8 @@ display:
           plugin_id: civicrm_entity_reverse_location
           required: false
           location_type: '0'
-          is_billing: 0
-          is_primary: 1
+          is_billing: false
+          is_primary: true
         reverse__civicrm_membership__contact_id:
           id: reverse__civicrm_membership__contact_id
           table: civicrm_contact
@@ -4024,7 +4024,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<h3>Displaying @start - @end of @total registrations in past events.</h3>\r\nClick <strong>name</strong> to open the CiviCRM contact dashboard."
+          content: "<p>Displaying @start - @end of @total registrations in past events.</p>\r\n<p>Click <strong>name</strong> to open the CiviCRM contact dashboard.</p>"
       display_extenders: {  }
       path: admin/people/past-participants
       menu:

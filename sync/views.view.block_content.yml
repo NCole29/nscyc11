@@ -530,7 +530,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: "<details class=\"info-details\">\r\n<summary>About Blocks</summary>\r\n<p>Drupal blocks are individual content or layout pieces placed inside defined regions (like a header, sidebar, or footer). You create blocks and then place, reorder, configure, and remove them on the Block layout page (admin/structure/block) or place them in page sections using Layout Builder.\r\n</p>\r\n<strong>Types of Blocks</strong>\r\n<ul>\r\n<li><strong>Basic block</strong> is like a simple one-column page, whereby you fill in the text editor.</li>\r\n<li><strong>Paragraphs block</strong> is like a page with section layouts and design components (callouts, cards, text areas).</li>\r\n</ul>\r\n</details>\r\n<hr>"
+          content: "<details class=\"info-details\">\r\n<summary>About Blocks</summary>\r\n<p>Drupal blocks are individual content or layout pieces placed inside defined regions (like a header, sidebar, or footer). You create blocks and then place, reorder, configure, and remove them on the Block layout page (admin/structure/block) or place them in page sections using Layout Builder.\r\n</p>\r\n<strong>Types of Blocks</strong>\r\n<ul>\r\n<li><strong>Basic block</strong> is like a simple one-column page, whereby you fill in the text editor.</li>\r\n<li><strong>Paragraphs block</strong> is like a page with section layouts and design components (callouts, cards, text areas).</li>\r\n</ul>\r\n</details>\r\n<p></p>"
           tokenize: false
         result:
           id: result

@@ -679,21 +679,21 @@ display:
               empty_column: false
               responsive: ''
             from_name:
-              sortable: true
+              sortable: false
               default_sort_order: asc
               align: ''
               separator: ''
               empty_column: false
               responsive: ''
             end_date:
-              sortable: true
+              sortable: false
               default_sort_order: asc
               align: ''
               separator: ''
               empty_column: false
               responsive: ''
             subject:
-              sortable: true
+              sortable: false
               default_sort_order: asc
               align: ''
               separator: ''

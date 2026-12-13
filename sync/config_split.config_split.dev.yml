@@ -11,6 +11,7 @@ no_patching: false
 storage: folder
 folder: ../sync_dev
 module:
+  civicrm_drush: 0
   club_test: 0
   coffee: 0
   config_single_export: 0

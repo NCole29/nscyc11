@@ -10,6 +10,7 @@ dependencies:
     - workflows.workflow.editorial
   module:
     - civicrm
+    - club_ride_tools
     - comment
     - content_moderation
     - contextual
@@ -84,6 +85,7 @@ permissions:
   - 'edit message templates'
   - 'edit system workflow message templates'
   - 'edit user-driven message templates'
+  - 'enter waivers'
   - 'manage event profiles'
   - 'manage tags'
   - 'merge duplicate contacts'

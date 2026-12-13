@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\club\Hook;
 
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 
 /**
@@ -36,7 +37,7 @@ class ClubPreprocess {
     ) {
       $variables['label_hidden'] = TRUE;
       $variables['items'][0]['content']['#markup'] = '';
-  }
+    }
   }
 
   /**
@@ -49,12 +50,12 @@ class ClubPreprocess {
     }
 
     foreach ($variables['message_list']['error'] as $delta => $message) {
-      $text = (string) $message;
-      // Match the exact string or a distinctive substring.
-      if (str_contains($text, 'One or dates reference a missing recurring rule')) {
-        $variables['message_list']['error'][$delta] = $this->t('One or more recurring rides are missing a recurring date rule.');
+        $text = (string) $message;
+        // Match the exact string or a distinctive substring.
+        if (str_contains($text, 'One or dates reference a missing recurring rule')) {
+          $variables['message_list']['error'][$delta] = $this->t('One or more recurring rides are missing a recurring date rule.');
+        }
       }
-    }
   }
 
 }

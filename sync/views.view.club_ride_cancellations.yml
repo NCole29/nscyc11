@@ -432,6 +432,7 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
+      css_class: ''
       header:
         area:
           id: area

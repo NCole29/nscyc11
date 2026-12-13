@@ -1,9 +1,7 @@
 uuid: 02d77994-1875-45f6-9624-e858c7cbeddb
 langcode: en
 status: closed
-dependencies:
-  module:
-    - club
+dependencies: {  }
 weight: 0
 open: null
 close: null
@@ -242,23 +240,5 @@ access:
     roles: {  }
     users: {  }
     permissions: {  }
-handlers:
-  add_user_id:
-    id: AddUserId
-    handler_id: add_user_id
-    label: 'Add User Id'
-    notes: ''
-    status: true
-    conditions: {  }
-    weight: 0
-    settings: {  }
-  check_submission_limit_per_source_entity:
-    id: SubmissionLimit
-    handler_id: check_submission_limit_per_source_entity
-    label: 'Check submission limit per source entity.'
-    notes: ''
-    status: true
-    conditions: {  }
-    weight: 0
-    settings: {  }
+handlers: {  }
 variants: {  }

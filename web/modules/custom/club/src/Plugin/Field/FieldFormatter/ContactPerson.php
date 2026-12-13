@@ -21,7 +21,6 @@ use Drupal\Core\Url;
   label: new TranslatableMarkup("Link to person contact form"),
   field_types: ["entity_reference"]
 )]
-
 class ContactPerson extends EntityReferenceFormatterBase {
 
   /**
@@ -35,18 +34,19 @@ class ContactPerson extends EntityReferenceFormatterBase {
 
       $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_person'], [
         'query' => [
-          'uid' => $entity->id(),
           'username' => $label,
         ],
         'attributes' => [
-          'class' => ['webform-dialog', 'webform-dialog-normal'], 
+          'class' => ['webform-dialog', 'webform-dialog-normal'],
         ],
       ]);
+
       $elements[$delta] = [
         '#type' => 'link',
         '#title' => $label,
         '#url' => $url,
       ];
+
       $cacheability = CacheableMetadata::createFromObject($entity);
       $cacheability->addCacheTags(['webform:contact_person']);
       $cacheability->applyTo($elements[$delta]);
@@ -55,6 +55,7 @@ class ContactPerson extends EntityReferenceFormatterBase {
     if (!empty($elements)) {
       $elements['#attached']['library'][] = 'webform/webform.dialog';
     }
+
     return $elements;
   }
 
@@ -71,4 +72,5 @@ class ContactPerson extends EntityReferenceFormatterBase {
   protected function checkAccess(EntityInterface $entity): AccessResultInterface {
     return $entity->access('view label', NULL, TRUE);
   }
+
 }

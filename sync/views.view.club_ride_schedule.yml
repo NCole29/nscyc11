@@ -15,6 +15,7 @@ dependencies:
     - user.role.rides_coordinator
     - user.role.site_admin
   module:
+    - club
     - club_ride_tools
     - datetime
     - node
@@ -1191,7 +1192,7 @@ display:
           value:
             min: ''
             max: ''
-            value: '2024'
+            value: ''
             type: date_year
           group: 1
           exposed: true
@@ -1207,15 +1208,48 @@ display:
             required: false
             remember: true
             multiple: false
-            remember_roles:
-              administrator: administrator
-              board: board
-              ride_leader: ride_leader
-              rides_coordinator: rides_coordinator
-              site_admin: site_admin
+            remember_roles: {  }
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+        schedule_date_month:
+          id: schedule_date_month
+          table: club_schedule__field_schedule_date
+          field: schedule_date_month
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: month_filter
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: ''
+            label: Month
+            description: ''
+            use_operator: false
+            operator: schedule_date_month_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: schedule_date_month
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
           is_grouped: false
           group_info:
             label: ''

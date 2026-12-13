@@ -712,9 +712,9 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: target_id
-          type: entity_reference_label
+          type: contact_person
           settings:
-            link: false
+            link: 1
           group_column: target_id
           group_columns: {  }
           group_rows: true
@@ -1173,7 +1173,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: '<strong>Have questions?</strong> Please use the links on the <strong><a href="/contact">Contact Us</a></strong> page to get the quickest response.'
+            value: '<strong>Have questions?</strong> Please use the <strong><a href="/contact-us" class="webform-dialog webform-dialog-normal">Contact Us</a></strong> form to get the quickest response.'
             format: basic_html
           tokenize: false
       display_extenders: {  }
@@ -2048,7 +2048,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: "<details class=\"info-details\">\r\n<summary>How to Add Club Leaders (Site Administrators only)</summary>\r\n\r\nClub Leaders include Board members (Officers and Directors) and Coordinators. They appear  publicly on the Officers and Coordinators page under separate Current and Past leader tabs.\r\n\r\n<p><strong>Step 1: Add Leader Records for a New Term</strong>\r\n\t\r\n<ol>\r\n<li>Click <strong>Add New Leader</strong> and input the leader’s name, position, and term dates. Ensure the person is an active member if their name does not appear. </li>\r\n<li><strong>Save the record.</strong> The system automatically assigns the Drupal role and permissions for that position. (See <a href=\"/admin/structure/taxonomy/manage/positions/overview\">default role per position.</a>) The system automatically removes this role on the term’s end date. </li>\r\n</ol></p>\r\n<p><strong>Step 2: Edit Leader Records (Optional)</strong>\r\n<ol>\r\n<li><strong>Format the display name.</strong> The system automatically fills Name with the Drupal username. Edit the leader record and update the “Uploaded or edited name” field to ensure consistent formatting.</li>\r\n<li><strong>Assign extra roles.</strong> Coordinator roles grant editing permissions. The Board role grants only view access to the Admin menu. Click the leader's name in the Drupal User column to manually add <strong>Content creator</strong> or <strong>Content editor</strong> roles if a Board member needs editing access.</li>\r\n</ol></p>\r\n</details>\r\n<hr>"
+          content: "<details class=\"info-details\">\r\n<summary>How to Add Club Leaders (Site Administrators only)</summary>\r\n\r\nClub Leaders include Board members (Officers and Directors) and Coordinators. They appear  publicly on the Officers and Coordinators page under separate Current and Past leader tabs. \r\n<p>DO NOT edit end dates to extend a term for an additional year. Separate records for each year are needed to display officers and coordinators by year on public pages</p>\r\n\r\n<p><strong>Step 1: Add Leader Records for a New Term</strong>\r\n\t\r\n<ol>\r\n<li>Click <strong>Add New Leader</strong> and input the leader’s name, position, and term dates. Ensure the person is an active member if their name does not appear. </li>\r\n<li><strong>Save the record.</strong> The system automatically assigns the Drupal role and permissions for that position. (See <a href=\"/admin/structure/taxonomy/manage/positions/overview\">default role per position.</a>) The system automatically removes this role on the term’s end date. </li>\r\n</ol></p>\r\n<p><strong>Step 2: Edit Leader Records (Optional)</strong>\r\n<ol>\r\n<li><strong>Format the display name.</strong> The system automatically fills Name with the Drupal username. Edit the leader record and update the “Uploaded or edited name” field to ensure consistent formatting.</li>\r\n<li><strong>Assign extra roles.</strong> Coordinator roles grant editing permissions. The Board role grants only view access to the Admin menu. Click the leader's name in the Drupal User column to manually add <strong>Content creator</strong> or <strong>Content editor</strong> roles if a Board member needs editing access.</li>\r\n</ol></p>\r\n</details>"
           tokenize: false
       display_extenders: {  }
       path: admin/people/club_leaders
@@ -2730,7 +2730,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: ''
+            value: 'Coordinators were not tracked on the website prior to 2023.'
             format: basic_html
           tokenize: false
       display_extenders: {  }

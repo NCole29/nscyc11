@@ -1796,7 +1796,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: "<details class=\"info-details\">\r\n<summary>About Routes</summary>\r\n<p>Routes are maintained at RideWithGPS and automatically synced to the website database as they are added to ride pages. Each route appears here once, but may appear on multiple ride pages.\r\n<ul>\r\n<li>Click the RWGPS ID to view the route on RWGPS.</li>\r\n<li>Click the route name to view route data stored on the website.</li>\r\n<li>Click column headers to sort the table. Best viewed in landscape on phones.</li>\r\n<li>Use filters to find specific routes; Unpaved pct will identify gravel routes.</li>\r\n</ul>  \r\n</p>\r\n</details>\r\n<hr>"
+          content: "<details class=\"info-details\">\r\n<summary>About Routes</summary>\r\n<p>Routes are maintained at RideWithGPS and automatically synced to the website database as they are added to ride pages. Each route appears here once, but may appear on multiple ride pages.\r\n<ul>\r\n<li>Click the RWGPS ID to view the route on RWGPS.</li>\r\n<li>Click the route name to view route data stored on the website.</li>\r\n<li>Click column headers to sort the table. Best viewed in landscape on phones.</li>\r\n<li>Use filters to find specific routes; Unpaved pct will identify gravel routes.</li>\r\n</ul>  \r\n</p>\r\n</details>\r\n<p></p>"
           tokenize: false
         result:
           id: result
@@ -2921,11 +2921,11 @@ display:
           entity_type: club_route
           entity_field: name
           plugin_id: field
-          label: 'Route name'
+          label: 'Route (link opens RWGPS in a new tab)'
           exclude: false
           alter:
             alter_text: true
-            text: '<a href="https://ridewithgps.com/routes/{{ rwgps_id }}">{{ name }}</a>'
+            text: '<a href="https://ridewithgps.com/routes/{{ rwgps_id }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>'
             make_link: false
             path: ''
             absolute: false
@@ -2966,6 +2966,7 @@ display:
           type: string
           settings:
             link_to_entity: false
+            link_rel: canonical
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -4025,7 +4026,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "Routes are maintained at RideWithGPS and synced here as they appear on the calendar.\r\nClick column headers to sort the table. Best viewed in landscape on phones. \r\n\r\nUnpaved pct = -1% indicates missing data in the RWGPS download file. These routes display a value for unpaved in RWGPS."
+            value: "Routes are maintained at RideWithGPS and synced here as they appear on the calendar. \r\nBest viewed in landscape on phones. \r\n\r\nUnpaved pct = -1% indicates missing data in the RWGPS download file. These routes display a value for unpaved in RWGPS."
             format: basic_html
           tokenize: false
         result:
@@ -4152,11 +4153,11 @@ display:
           entity_type: club_route
           entity_field: name
           plugin_id: field
-          label: 'Route name'
+          label: 'Route (link opens RWGPS in a new tab)'
           exclude: false
           alter:
             alter_text: true
-            text: '<a href="https://ridewithgps.com/routes/{{ rwgps_id }}">{{ name }}</a>'
+            text: '<a href="https://ridewithgps.com/routes/{{ rwgps_id }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>'
             make_link: false
             path: ''
             absolute: false
@@ -4197,6 +4198,7 @@ display:
           type: string
           settings:
             link_to_entity: false
+            link_rel: canonical
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -5068,7 +5070,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: "Routes are maintained at RideWithGPS and synced here as they appear on the calendar.\r\nClick column headers to sort the table. Best viewed in landscape on phones. "
+            value: "Routes are maintained at RideWithGPS and synced here as they appear on the calendar.\r\nBest viewed in landscape on phones. \r\n"
             format: basic_html
           tokenize: false
         result:

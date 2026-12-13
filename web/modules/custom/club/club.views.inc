@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Implements hook_views_data().
  */
@@ -114,4 +116,46 @@ function club_views_data() {
   ];
 
   return $data;
+}
+
+/**
+ * Implements hook_views_data_alter().
+ */
+function club_views_data_alter(array &$data): void {
+  // Provide Month filter for club_schedule date.
+  if (isset($data['club_schedule__field_schedule_date']['field_schedule_date_value'])) {
+    $data['club_schedule__field_schedule_date']['schedule_date_month'] = [
+      'title' => t('Schedule date month'),
+      'help' => t('Filter content by the calendar month (01–12) of Schedule Date.'),
+      'group' => t('Club schedule'), 
+      'filter' => [
+        'id' => 'month_filter',
+        'field' => 'field_schedule_date_value',
+        'table' => 'club_schedule__field_schedule_date',
+      ],
+    ];
+  }
+
+  // Provide Month filter for field_date in nodes.
+  if (isset($data['node__field_date']['field_date_value'])) {
+    $data['node__field_date']['month'] = [
+      'title' => t('Date month'),
+      'help' => t('Filter content by the calendar month (01–12) of Date.'),
+      'group' => t('Content'),
+      'filter' => [
+        'id' => 'month_filter',
+        'field' => 'field_date_value',
+        'table' => 'node__field_date',
+      ],
+    ];
+  }
+
+  // Identify leader as entity reference so View can use 'contact_person' formatter.
+  $field_name = 'leader';                 
+  $table = 'club_leader__' . $field_name; 
+  $column = $field_name . '_target_id';
+
+  if (isset($data[$table][$column])) {
+    $data[$table][$column]['filter']['id'] = 'entity_reference';
+  }
 }

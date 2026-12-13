@@ -1,6 +1,6 @@
 uuid: 1baf7216-8577-4992-8845-b3e703e27bf3
 langcode: en
-status: open
+status: closed
 dependencies:
   module:
     - honeypot
@@ -12,7 +12,7 @@ weight: 0
 open: null
 close: null
 uid: 1
-template: false
+template: true
 archive: false
 id: free_event
 title: 'Free event, login required'

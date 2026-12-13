@@ -35,7 +35,6 @@ class ContactAdminMailbox extends EntityReferenceFormatterBase {
       if ($value !== 56) {
         $url = Url::fromRoute('entity.webform.canonical', ['webform' => 'contact_us'], [
           'query' => [
-            'id' => 0,
             'mail_to' => $value,
           ],
           'attributes' => [

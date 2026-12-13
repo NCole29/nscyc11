@@ -1315,7 +1315,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: "<details class=\"info-details\">\r\n<summary>About Locations</summary>\r\n<ul>\r\n<li>New locations are automatically <strong>geocoded</strong> when saved to the database.</li>\r\n<li>Locations may have multiple <strong>Location types</strong> (e.g., Ride start and Eating place).</li>\r\n<li>Code a location as <strong>Inactive ride start</strong> if it cannot be used for future rides, but do not delete or unpublish an inactive ride start because it may be listed on past ride pages.</li>\r\n</ul>\r\n</details>\r\n<hr>"
+          content: "<details class=\"info-details\">\r\n<summary>About Locations</summary>\r\n<ul>\r\n<li>New locations are automatically <strong>geocoded</strong> when saved to the database.</li>\r\n<li>Locations may have multiple <strong>Location types</strong> (e.g., Ride start and Eating place).</li>\r\n<li>Code a location as <strong>Inactive ride start</strong> if it cannot be used for future rides, but do not delete or unpublish an inactive ride start because it may be listed on past ride pages.</li>\r\n</ul>\r\n</details>\r\n<p></p>"
           tokenize: false
         result:
           id: result
@@ -1326,7 +1326,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: '<h3>Displaying @start - @end of @total locations.</h3>'
+          content: 'Displaying @start - @end of @total locations.'
       display_extenders: {  }
       path: admin/content/locations
       menu:
@@ -3102,7 +3102,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: 'Rides start from @total locations. Click a map marker for the place name (linked to route list) and address with link to Google maps.<br>&nbsp;'
+          content: 'Rides have started from @total locations. Click a map marker for the place name, address, link to Google maps, and link to a  list of routes from the location.<br>&nbsp;'
       display_extenders: {  }
       path: ride-starts/map
       menu:

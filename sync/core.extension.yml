@@ -16,7 +16,6 @@ module:
   charts_billboard: 0
   charts_c3: 0
   civicrm: 0
-  civicrm_drush: 0
   civicrm_group_roles: 0
   civicrm_member_roles: 0
   civicrmtheme: 0

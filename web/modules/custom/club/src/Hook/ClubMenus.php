@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace Drupal\club\Hook;
 
-use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\RefinableCacheableDependencyInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Messenger\MessengerInterface;
-use Drupal\Core\Path\CurrentPathStack;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 
 /**
@@ -34,24 +33,6 @@ class ClubMenus {
     protected ModuleHandlerInterface $moduleHandler,
     protected RouteMatchInterface $routeMatch,
   ) {}
-
-  /**
-   * Implements hook_link_alter().
-   */
-  #[Hook('link_alter')]
-  public function linkAlter(array &$variables): void {
-    // Change 'Home' links pointing to <front> to a FontAwesome icon.
-    if (
-      isset($variables['url'], $variables['text']) &&
-      $variables['url']->isRouted() &&
-      $variables['url']->getRouteName() === '<front>' &&
-      (string) $variables['text'] === 'Home'
-    ) {
-      $variables['options']['attributes']['class'][] = 'home-button';
-      $variables['options']['attributes']['aria-label'] = $this->t('Home');
-      $variables['text'] = Markup::create('<i class="fa fa-home fa-lg" aria-hidden="true"></i>');
-    }
-  }
 
   /**
    * Implements hook_local_tasks_alter().
@@ -74,37 +55,35 @@ class ClubMenus {
     // People > Contacts: remove 'New contact' button.
     unset($local_actions['civicrm.civicrm_contact_add']);
   }
-  
+
   /**
    * Implements hook_menu_local_tasks_alter().
    */
   #[Hook('menu_local_tasks_alter')]
   public function menuLocalTasksAlter(array &$data, string $route_name, RefinableCacheableDependencyInterface &$cacheability): void {
     switch ($route_name) {
-      // Hide test and hide or rename "Results" to "Registrations".
+      // Hide test tab and hide or rename "Results" to "Registrations".
       case 'entity.node.canonical':
         if (isset($data['tabs'][0]['entity.node.webform.test_form'])) {
           $data['tabs'][0]['entity.node.webform.test_form']['#access'] = FALSE;
         }
 
-        // Check if the webform results tab exists.
         if (isset($data['tabs'][0]['entity.node.webform.results'])) {
           $node = $this->routeMatch->getParameter('node');
 
           if ($node instanceof NodeInterface) {
-            // Ensure the tab cache varies when the node is updated.
             $cacheability->addCacheableDependency($node);
 
-            // Hide the tab if the webform field is empty, else rename it.
             if (in_array($node->bundle(), ['event', 'ride', 'webform'], TRUE)) {
-              if ($node->hasField('field_webform') && $node->get('field_webform')->isEmpty()) {
+              $hide_results = ($node->hasField('field_webform') && $node->get('field_webform')->isEmpty())
+                || isset($data['tabs'][0]['views_view:view.civicrm_contributions.contributions_per_node']);
+
+              if ($hide_results) {
                 $data['tabs'][0]['entity.node.webform.results']['#access'] = FALSE;
               }
-              elseif (isset($data['tabs'][0]['views_view:view.civicrm_contributions.contributions_per_node'])) {
-                // Hide default tab for submissions if tab exists from View of CiviCRM Contributions.
-                $data['tabs'][0]['entity.node.webform.results']['#access'] = FALSE;
+              else {
+                $data['tabs'][0]['entity.node.webform.results']['#link']['title'] = $this->t('Registrations');
               }
-              $data['tabs'][0]['entity.node.webform.results']['#link']['title'] = $this->t('Registrations');
             }
           }
         }
@@ -117,7 +96,6 @@ class ClubMenus {
         break;
 
       case 'entity.user.canonical':
-        // Remove tabs from the user account page.
         unset(
           $data['tabs'][0]['entity.user.edit_form'],
           $data['tabs'][0]['entity.webform_submission.user'],
@@ -143,7 +121,7 @@ class ClubMenus {
           }
         }
         break;
-       
+
       case 'view.events_free.free_events':
       case 'view.ride_routes.my_rides':
       case 'view.user_account.my_events':
@@ -161,18 +139,13 @@ class ClubMenus {
    */
   #[Hook('preprocess_menu')]
   public function preprocessMenu(array &$variables): void {
-    // Convert menu title to HTML if it contains FontAwesome icon classes.
-    foreach ($variables['items'] as $menu_id => $menu) {
-      if (isset($menu['title']) && is_string($menu['title'])) {
-        $title = $menu['title'];
-        if (str_contains($title, 'fas fa-') || str_contains($title, 'fab fa-') || str_contains($title, 'fa fa-')) {
-          $escaped_classes = Html::escape($title);
-          $variables['items'][$menu_id]['title'] = Markup::create('<i class="' . $escaped_classes . '" aria-hidden="true"></i>');
-        }
-      }
+    if (($variables['menu_name'] ?? '') !== 'main' || empty($variables['items'])) {
+      return;
     }
+
+    $this->alterMenuItems($variables['items']);
   }
-  
+
   /**
    * Checks CiviCRM membership status and warns the user if not current.
    */
@@ -197,5 +170,32 @@ class ClubMenus {
       }
     }
   }
-  
+
+  /**
+   * Recursively replaces 'Home' front-page links with an icon.
+   */
+  private function alterMenuItems(array &$items): void {
+    foreach ($items as &$item) {
+      if (
+        isset($item['url'], $item['title']) &&
+        $item['url'] instanceof Url &&
+        $item['url']->isRouted() &&
+        $item['url']->getRouteName() === '<front>' &&
+        (string) $item['title'] === 'Home'
+      ) {
+        $options = $item['url']->getOptions();
+        $options['attributes']['class'][] = 'home-button';
+        $options['attributes']['aria-label'] = $this->t('Home');
+        $item['url']->setOptions($options);
+
+        $item['title'] = Markup::create('<i class="fa fa-home fa-lg" aria-hidden="true"></i>');
+      }
+
+      if (!empty($item['below']) && is_array($item['below'])) {
+        $this->alterMenuItems($item['below']);
+      }
+    }
+    unset($item);
+  }
+
 }

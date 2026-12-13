@@ -1,6 +1,6 @@
 uuid: 7aa9f1ea-19e2-4fae-b058-40abdff04922
 langcode: en
-status: open
+status: closed
 dependencies:
   module:
     - honeypot
@@ -12,7 +12,7 @@ weight: 0
 open: null
 close: null
 uid: 1
-template: false
+template: true
 archive: false
 id: free_event_nologin
 title: 'Free event, login not required'

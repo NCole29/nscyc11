@@ -51,3 +51,13 @@ entity.user.edit_myform:
     _permission: 'edit my contact'
   options:
     _admin_route: FALSE
+
+# ----------------------------------------------------------------------------
+# Admin menu link to Rides for Ride Leaders without access to Content Overview
+# ----------------------------------------------------------------------------
+club.rides_admin_entry:
+  path: '/admin/club-rides-entry'
+  defaults:
+    _controller: '\Drupal\club\Controller\RidesEntryController::redirectToRides'
+  requirements:
+    _custom_access: '\Drupal\club\Controller\RidesEntryController::access'

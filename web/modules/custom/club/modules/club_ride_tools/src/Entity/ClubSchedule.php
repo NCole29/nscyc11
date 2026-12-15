@@ -25,7 +25,7 @@ use Drupal\user\EntityOwnerTrait;
  *     "id" = "schedule_id",
  *     "uuid" = "uuid",
  *     "owner" = "uid",
- *     "published" = "status",
+ *     "published" = "published",
  *   },
  *   handlers = {
  *     "view_builder" = "Drupal\Core\Entity\EntityViewBuilder",
@@ -120,7 +120,11 @@ class ClubSchedule extends ContentEntityBase implements ClubInterface {
       ->setDescription(t('The time that the entity was last edited.'));
 
     $fields += static::ownerBaseFieldDefinitions($entity_type);
-    $fields += static::publishedBaseFieldDefinitions($entity_type);
+    //$fields += static::publishedBaseFieldDefinitions($entity_type);
+
+    $fields['published'] = BaseFieldDefinition::create('boolean')
+      ->setLabel(t('Published'))
+      ->setDefaultValue(TRUE);
 
     return $fields;
   }

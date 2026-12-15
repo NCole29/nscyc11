@@ -82,13 +82,13 @@ entity.club_schedule.canonical:
   requirements:
     _permission: 'view club_schedule entity'
 
-entity.club_schedule.edit_form:
-  path: '/admin/club_schedule/{club_schedule}/edit'
+club_ride_tools.schedule_date_form:
+  path: '/admin/club_schedule'
   defaults:
-    _entity_form: club_schedule.default
-    _title: 'Edit schedule date'
+    _form: '\Drupal\club_ride_tools\Form\ClubScheduleForm'
+    _title: 'Assign ride leader to the ride schedule'
   requirements:
-    _permission: 'edit club_schedule entity'
+    _permission: 'edit club_schedule'
 
 #--------------------------------------------
 # Items under Configuration > Club config

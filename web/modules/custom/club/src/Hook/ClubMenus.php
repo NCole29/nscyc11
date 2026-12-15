@@ -142,7 +142,7 @@ class ClubMenus {
     if (($variables['menu_name'] ?? '') !== 'main' || empty($variables['items'])) {
       return;
     }
-
+    $variables['#cache']['contexts'][] = 'user.permissions';
     $this->alterMenuItems($variables['items']);
   }
 

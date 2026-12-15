@@ -30,12 +30,12 @@ club_civiconfig.civigroups:
   parent: entity.user.collection
   weight: 100
 
-# ----------------------------- 
-# Admin menu > Content 
-# -----------------------------
-club.ride_content:
-  title: 'Rides'
-  route_name: view.content_rides.rides
-  parent: system.admin_content
-  menu_name: admin
-  weight: 13
+# --------------------------------------
+# Admin menu Rides link for Ride Leaders
+# --------------------------------------
+club.rides_menu_link:
+  title: 'Content'
+  description: 'View and manage club rides'
+  route_name: club.rides_admin_entry
+  menu_name: admin 
+  weight: 20

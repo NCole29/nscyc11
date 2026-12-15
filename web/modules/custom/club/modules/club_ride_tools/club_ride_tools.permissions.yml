@@ -22,9 +22,5 @@
 'cancel own ride':
   title: Cancel own ride
 
-'edit club_schedule entity':
+'edit club_schedule':
   title: Edit schedule dates
-'view club_schedule entity':
-  title: View schedule dates
-'administer club_schedule entity':
-  title: Administer schedule settings

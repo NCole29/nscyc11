@@ -7,37 +7,35 @@ namespace Drupal\club\Service;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
-use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
+use Drupal\node\NodeInterface;
 
 /**
- * Calendar is very slow with Smart Dates and faster with Drupal dates, but
- *  recurring rides needs smart_date_recur.
- * Solution: insert one record per recurring ride date into Recurring Dates content type 
- *   title          = ride name
- *   field_recurid  = entity reference for recurring ride
- *   field_location = starting location ID 
- *   field_date     = Drupal date (instead of Smart date)
- *   field_cancel   = cancellation indicator is updated by UpdateCancellation.php
+ * Creates one 'recurring_dates' node per recurring ride occurrence.
  *
- * Recurring ride registrations are "attached" to ride_date nodes, so we can't delete past dates
+ * Fields on 'recurring_dates':
+ * - title: ride name
+ * - field_recurid: entity reference to recurring ride node
+ * - field_location: starting location ID
+ * - field_date: Drupal datetime stored in UTC
+ * - field_dayofweek: local day of week (0-6)
+ * - field_cancel: cancellation flag (updated by UpdateCancellation.php)
  */
-
 class UpdateRecurDates {
 
-	public function __construct(
-    protected EntityTypeManagerInterface $entityTypeManager
-  ) {
-  }
+  public function __construct(
+    protected EntityTypeManagerInterface $entityTypeManager,
+    protected TimeInterface $time,
+    protected ConfigFactoryInterface $configFactory,
+  ) {}
 
 	/**
-	 * Delete future dates prior to replacing them.
+   * Deletes future 'recurring_dates' nodes for a given recurring ride ID.
 	 */
-	public function deleteDates($nid) {
-
-		// Format current time to match Drupal's UTC storage string format.
-    $now_utc = (new DrupalDateTime('now', DateTimeItemInterface::STORAGE_TIMEZONE))
+	public function deleteDates(int|string $nid): void {
+    $now_utc = DrupalDateTime::createFromTimestamp($this->time->getRequestTime())
+      ->setTimezone(new \DateTimeZone(DateTimeItemInterface::STORAGE_TIMEZONE))
       ->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT);
 
 		$storage = $this->entityTypeManager->getStorage('node');
@@ -54,21 +52,22 @@ class UpdateRecurDates {
 	}
 
 	/**
-	 * Creates one 'recurring_dates' node (with Drupal date) for each recurring_ride smart date.
+	 * Creates one 'recurring_date' node for each recurring ride occurrence.
 	 */
 	public function addDates(NodeInterface $node, bool|int $all): void {
      if (!$node->hasField('field_datetime') || $node->get('field_datetime')->isEmpty()) {
       return;
     }
 
-		$storage = $this->entityTypeManager->getStorage('node');
-		$min_date = $all ? 0 : $this->time->getRequestTime();
+    $storage = $this->entityTypeManager->getStorage('node');
+    $min_date = $all ? 0 : $this->time->getRequestTime();
 
-		// Extract static parent values once outside the loop.
     $title = $node->label();
     $nid = $node->id();
     $langcode = $node->language()->getId();
-    $location_id = $node->get('field_location')->target_id ?? NULL;
+    $location_id = ($node->hasField('field_location') && !$node->get('field_location')->isEmpty())
+      ? $node->get('field_location')->target_id
+      : NULL;
 
     $site_timezone = $this->configFactory->get('system.date')->get('timezone.default') ?: 'America/New_York';
     $local_tz = new \DateTimeZone($site_timezone);
@@ -80,13 +79,12 @@ class UpdateRecurDates {
         continue;
       }
 
-      // Compute local day-of-week first, then convert to UTC for storage.
       $dt = (new \DateTimeImmutable('@' . $timestamp))->setTimezone($local_tz);
       $day_of_week = (int) $dt->format('w');
       $formatted_utc = $dt
         ->setTimezone($storage_tz)
         ->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT);
-			
+
       $storage->create([
         'type' => 'recurring_dates',
         'status' => NodeInterface::PUBLISHED,
@@ -98,6 +96,6 @@ class UpdateRecurDates {
         'field_dayofweek' => $day_of_week,
       ])->save();
 		}
-	}
-}
+  }
 
+}

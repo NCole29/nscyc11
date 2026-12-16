@@ -46,5 +46,5 @@ club_leader.leader_add:
     _entity_form: club_leader.default
     _title: 'Add leader'
   requirements:
-    _permission: 'add leader entity'
+    _permission: 'add club_leader entity'
 

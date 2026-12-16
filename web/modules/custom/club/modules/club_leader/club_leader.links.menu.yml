@@ -7,7 +7,7 @@ club_leader.admin:
 
 # Menu item under People.
 club_leader.leaders:
-  title: 'Club leader list'
+  title: 'Club Leaders'
   description: 'Club leader admin list'
   route_name: view.club_leaders.edit
   parent: entity.user.collection

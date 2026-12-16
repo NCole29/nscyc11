@@ -56,6 +56,8 @@ final class ClubMenus {
     unset($local_actions['civicrm.civicrm_contact_add']);
     // Content > Media: remove 'Add media' button.
     unset($local_actions['media.add']);
+    // Menus: remove 'Add link' button.
+    unset($local_actions['entity.menu.add_link_form']);
   }
 
   /**

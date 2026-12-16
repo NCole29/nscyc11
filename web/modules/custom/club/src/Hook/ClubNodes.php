@@ -43,7 +43,10 @@ class ClubNodes {
    */
   #[Hook('node_presave')]
   public function nodePresave(NodeInterface $node): void {
-    // Conditional_fields module does not "zero out" entity reference fields so it's done here.
+    if (!$node instanceof NodeInterface) {
+      return;
+    }
+
     $node_type = $node->bundle();
   
     switch ($node_type) {
@@ -121,17 +124,32 @@ class ClubNodes {
         break;
 
       case 'recurring_ride':
-        // Typecast field_datetime because 'bigint' is returned as string.
         $date_time = (int) $node->field_datetime->value;
         $node->set('field_dayofweek', date('w', $date_time));
         $this->updateRideFields($node);
 
-        // Update recurring_dates for existing nodes.
-        if ($node->id()) {
-          // Delete future dates.
-          $this->updateRecurDates->deleteDates($node->id());
-          // 0 = don't add all, just future dates.
-          $this->updateRecurDates->addDates($node, 0);
+        // New nodes get initial dates created after save (in hook_entity_insert()) so $node->id() exists.
+        if ($node->isNew() || !$node->hasField('field_datetime')) {
+          break;
+        }
+
+       $original = $node->original ?? NULL;
+        if (!$original instanceof NodeInterface || !$original->hasField('field_datetime')) {
+          $this->updateRecurDates->addDates($node, 1);
+        }
+
+        $datetime_changed = !$node->get('field_datetime')->equals($original->get('field_datetime'));
+
+        if (!$datetime_changed) {
+          // Skip deleteDates() / addDates() when field_datetime is unchanged.
+          break;
+        }
+
+        if ($datetime_changed) {
+          $nid = (int) $node->id();
+          $this->updateRecurDates->deleteDates($nid);
+          // Do not update ALL, only future dates.
+          $this->updateRecurDates->addDates($node, 0); 
         }
         break;
 

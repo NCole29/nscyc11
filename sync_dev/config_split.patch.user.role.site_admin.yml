@@ -1,0 +1,9 @@
+adding:
+  dependencies:
+    module:
+      - club
+      - kint
+  permissions:
+    - 'access kint dumps'
+    - 'view any webform build'
+removing: {  }

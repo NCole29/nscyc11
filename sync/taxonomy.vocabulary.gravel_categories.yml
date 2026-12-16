@@ -1,9 +1,25 @@
 uuid: 2378c3b3-3e74-4e6e-a1ee-51b1bd44e932
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - scheduler
+third_party_settings:
+  scheduler:
+    expand_fieldset: when_required
+    fields_display_mode: vertical_tab
+    publish_enable: false
+    publish_past_date: error
+    publish_past_date_created: false
+    publish_required: false
+    publish_revision: false
+    publish_touch: false
+    show_message_after_update: true
+    unpublish_enable: false
+    unpublish_required: false
+    unpublish_revision: false
 name: 'Gravel categories'
 vid: gravel_categories
-description: null
+description: 'Categories for selection on ride pages with descriptions displayed by the Tooltip Taxonomy module.. '
 weight: 0
 new_revision: false

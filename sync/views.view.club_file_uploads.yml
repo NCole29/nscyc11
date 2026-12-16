@@ -734,7 +734,7 @@ display:
         groups:
           1: AND
       style:
-        type: html_list
+        type: default
         options:
           grouping:
             -
@@ -743,9 +743,6 @@ display:
               rendered_strip: false
           row_class: ''
           default_row_class: true
-          type: ul
-          wrapper_class: item-list
-          class: ''
       row:
         type: fields
         options:

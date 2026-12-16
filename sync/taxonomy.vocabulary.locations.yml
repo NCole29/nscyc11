@@ -1,11 +1,27 @@
 uuid: 021b3153-971e-4af4-be52-b1defe6a2f5b
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - scheduler
+third_party_settings:
+  scheduler:
+    expand_fieldset: when_required
+    fields_display_mode: vertical_tab
+    publish_enable: false
+    publish_past_date: error
+    publish_past_date_created: false
+    publish_required: false
+    publish_revision: false
+    publish_touch: false
+    show_message_after_update: true
+    unpublish_enable: false
+    unpublish_required: false
+    unpublish_revision: false
 _core:
   default_config_hash: eLZU8ljSfyzJXr8cJjr5PePR3o09fmaMvutx5f-dUBg
 name: Locations
 vid: locations
-description: 'Types of locations.'
+description: 'Types of locations. A location may be assigned multiple types (e.g., Ride start and Eating place).'
 weight: 0
 new_revision: false

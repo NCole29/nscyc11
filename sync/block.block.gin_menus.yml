@@ -1,0 +1,28 @@
+uuid: 704bd846-97e4-402d-b8bd-254d911b40c2
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:c5c35f70-fe35-4208-ae3a-4ef8026b3e79'
+  module:
+    - block_content
+    - system
+  theme:
+    - gin
+id: gin_menus
+theme: gin
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:c5c35f70-fe35-4208-ae3a-4ef8026b3e79'
+settings:
+  id: 'block_content:c5c35f70-fe35-4208-ae3a-4ef8026b3e79'
+  label: 'Help - Menu'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/admin/structure/menu\r\n/admin/structure/menu/manage/main"

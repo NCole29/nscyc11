@@ -6,6 +6,7 @@ dependencies:
     - block_content.type.basic
     - field.storage.block_content.field_body
     - filter.format.basic_html
+    - filter.format.unfiltered_html
   module:
     - text
 id: block_content.basic.field_body
@@ -23,4 +24,5 @@ settings:
   required_summary: false
   allowed_formats:
     - basic_html
+    - unfiltered_html
 field_type: text_with_summary

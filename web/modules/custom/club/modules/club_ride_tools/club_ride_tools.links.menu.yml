@@ -10,11 +10,10 @@ club_ride_tools.ride_tools:
   weight: -9
   menu_name: admin
   options:
-    icon:
-      pack_id: 'navigation'
-      icon_id: 'pencil' 
-      settings:
-        class: 'toolbar-button__icon'
+    attributes:
+      class:
+        - toolbar-icon
+        - toolbar-icon-system-admin-config
 
 # Ride tool menu items.
 club_ride_tools.cancel_ride:

@@ -7,12 +7,6 @@ dependencies:
     - block_content.type.paragraphs_block
     - core.entity_view_display.node.event.default
     - core.entity_view_display.node.page.default
-    - media.type.gallery
-    - media.type.image
-    - media.type.image_crop_16_9
-    - media.type.image_crop_20_7
-    - media.type.image_crop_4_3
-    - media.type.public_file
     - node.type.announcement
     - node.type.banner
     - node.type.event
@@ -22,14 +16,12 @@ dependencies:
     - node.type.webform
     - workflows.workflow.editorial
   module:
-    - block
     - block_content
     - civicrm
     - content_moderation
     - contextual
     - file
     - file_delete
-    - help
     - layout_builder
     - media
     - menu_admin_per_menu
@@ -41,7 +33,6 @@ dependencies:
     - system
     - taxonomy
     - view_unpublished
-    - webform
     - webform_node
 id: editor
 label: 'Content editor'
@@ -50,17 +41,13 @@ is_admin: false
 permissions:
   - 'access CiviMail'
   - 'access administration pages'
+  - 'access block library'
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
-  - 'access help pages'
   - 'access media overview'
-  - 'access own webform configuration'
   - 'access shortcuts'
   - 'access taxonomy overview'
-  - 'access webform help'
-  - 'access webform overview'
-  - 'administer blocks'
   - 'administer main menu items'
   - 'clone announcement content'
   - 'clone event content'
@@ -72,14 +59,12 @@ permissions:
   - 'create and edit custom blocks'
   - 'create announcement content'
   - 'create banner content'
+  - 'create basic block content'
   - 'create event content'
   - 'create faqs content'
-  - 'create gallery media'
-  - 'create image_crop_20_7 media'
   - 'create location content'
-  - 'create media'
   - 'create page content'
-  - 'create webform'
+  - 'create paragraphs_block block content'
   - 'create webform content'
   - 'delete all revisions'
   - 'delete announcement revisions'
@@ -100,8 +85,6 @@ permissions:
   - 'delete in CiviMail'
   - 'delete location revisions'
   - 'delete own files'
-  - 'delete own image_crop_20_7 media'
-  - 'delete own webform'
   - 'delete page revisions'
   - 'delete webform revisions'
   - 'edit any announcement content'
@@ -113,14 +96,9 @@ permissions:
   - 'edit any page content'
   - 'edit any paragraphs_block block content'
   - 'edit any webform content'
-  - 'edit own gallery media'
-  - 'edit own image media'
-  - 'edit own image_crop_16_9 media'
-  - 'edit own image_crop_20_7 media'
-  - 'edit own image_crop_4_3 media'
-  - 'edit own public_file media'
-  - 'edit own webform'
   - 'revert all revisions'
+  - 'revert any basic block content revisions'
+  - 'revert any paragraphs_block block content revisions'
   - 'revert banner revisions'
   - 'revert faqs revisions'
   - 'schedule publishing of nodes'

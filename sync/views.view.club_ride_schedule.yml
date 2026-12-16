@@ -10,7 +10,6 @@ dependencies:
     - taxonomy.vocabulary.activities
     - user.role.administrator
     - user.role.board
-    - user.role.events_coordinator
     - user.role.ride_leader
     - user.role.rides_coordinator
     - user.role.site_admin
@@ -338,16 +337,30 @@ display:
         options:
           role:
             administrator: administrator
-            board: board
-            events_coordinator: events_coordinator
             ride_leader: ride_leader
             rides_coordinator: rides_coordinator
             site_admin: site_admin
+            board: board
       cache:
         type: tag
         options: {  }
       empty: {  }
-      sorts: {  }
+      sorts:
+        schedule_id:
+          id: schedule_id
+          table: club_schedule
+          field: schedule_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: club_schedule
+          entity_field: schedule_id
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
       arguments: {  }
       filters:
         field_schedule_date_value:
@@ -596,7 +609,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: '<a href="/admin/club_schedule/{{ schedule_id }}/edit?destination=/ride_schedule">{{ field_schedule_date }}</a>'
+            text: '<a href="/admin/club_schedule?sid={{ schedule_id }}">{{ field_schedule_date }}</a>'
             make_link: false
             path: ''
             absolute: false
@@ -641,6 +654,16 @@ display:
             force_chronological: false
             add_classes: false
             time_wrapper: false
+            localize: false
+            parts:
+              start: start
+              end: end
+              duration: '0'
+            duration:
+              separator: ' | '
+              unit: ''
+              decimals: 2
+              suffix: h
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -694,7 +717,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -706,7 +729,7 @@ display:
           type: entity_reference_label
           settings:
             link: false
-          group_column: entity_id
+          group_column: target_id
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -1392,7 +1415,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: "<details class=\"info-details\">\r\n<summary>About this Table</summary>\r\n<p>Columns after Assigned ride leader are from ride pages. <br>\r\nDraft pages are included in the table.  Recurring rides are not included.</p>\r\n<p><strong>Ride coordinators</strong>\r\n<ul>\r\n<li>Click the <strong>Schedule date</strong> to “assign” a ride leader to a specific date in advance of creating the ride page. This provides ride leaders with a view of available dates.</li>\r\n</ul></p>\r\n<p><strong>Ride coordinators and Ride leaders</strong>\r\n<ul>\r\n<li>Click <strong>Ride name</strong> to view the ride page.</li>\r\n<li>Click <strong>Operations</strong> to edit or clone the ride page. Ride leaders may edit their \"own\" page and save as Draft or Ready for Review.</li>\r\n</ul>\r\n</p>\r\n</details>"
+          content: "<details class=\"info-details\">\r\n<summary>About this Table</summary>\r\n<p>Columns after Assigned ride leader are from ride pages. <br>\r\nDraft pages are included in the table.  Recurring rides are not included.</p>\r\n<p><strong>Ride coordinators and Site Admin</strong>\r\n<ul>\r\n<li>Click <strong>Schedule date</strong> to “assign” a ride leader to a date in advance of creating the ride page. This provides ride leaders with a view of available dates.</li>\r\n<li>Click <strong>Ride name</strong> to view the ride page.</li>\r\n<li>Click <strong>Operations</strong> to edit or clone a ride page.</li>\r\n</ul></p>\r\n<p><strong>Ride leaders</strong>\r\n<ul>\r\n<li>Click <strong>Ride name</strong> to view a ride page.</li>\r\n<li>Click <strong>Operations</strong> to clone any page or edit a page for which you are Ride Leader. </li>\r\n</ul>\r\n</p>\r\n</details>"
           tokenize: false
       display_extenders: {  }
       path: ride_schedule

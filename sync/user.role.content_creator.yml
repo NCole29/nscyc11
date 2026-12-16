@@ -5,12 +5,6 @@ dependencies:
   config:
     - block_content.type.basic
     - block_content.type.paragraphs_block
-    - media.type.gallery
-    - media.type.image
-    - media.type.image_crop_16_9
-    - media.type.image_crop_20_7
-    - media.type.image_crop_4_3
-    - media.type.public_file
     - node.type.announcement
     - node.type.banner
     - node.type.event
@@ -20,16 +14,13 @@ dependencies:
     - node.type.webform
     - workflows.workflow.editorial
   module:
-    - block
     - block_content
     - content_moderation
     - contextual
     - file
     - file_delete
-    - help
     - layout_builder
     - media
-    - menu_admin_per_menu
     - node
     - paragraphs
     - quick_node_clone
@@ -38,7 +29,6 @@ dependencies:
     - system
     - taxonomy
     - view_unpublished
-    - webform
     - webform_node
 id: content_creator
 label: 'Content creator'
@@ -50,15 +40,9 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
-  - 'access help pages'
   - 'access media overview'
-  - 'access own webform configuration'
   - 'access shortcuts'
   - 'access taxonomy overview'
-  - 'access webform help'
-  - 'access webform overview'
-  - 'administer blocks'
-  - 'administer main menu items'
   - 'clone announcement content'
   - 'clone event content'
   - 'clone faqs content'
@@ -71,17 +55,11 @@ permissions:
   - 'create basic block content'
   - 'create event content'
   - 'create faqs content'
-  - 'create gallery media'
-  - 'create image_crop_20_7 media'
   - 'create location content'
-  - 'create media'
   - 'create page content'
   - 'create paragraphs_block block content'
-  - 'create webform'
   - 'create webform content'
   - 'delete all revisions'
-  - 'delete any basic block content'
-  - 'delete any paragraphs_block block content'
   - 'delete files immediately'
   - 'delete files override usage'
   - 'delete media'
@@ -90,10 +68,8 @@ permissions:
   - 'delete own event content'
   - 'delete own faqs content'
   - 'delete own files'
-  - 'delete own image_crop_20_7 media'
   - 'delete own location content'
   - 'delete own page content'
-  - 'delete own webform'
   - 'delete own webform content'
   - 'delete webform submissions own node'
   - 'edit any announcement content'
@@ -105,14 +81,9 @@ permissions:
   - 'edit any paragraphs_block block content'
   - 'edit any webform content'
   - 'edit own faqs content'
-  - 'edit own gallery media'
-  - 'edit own image media'
-  - 'edit own image_crop_16_9 media'
-  - 'edit own image_crop_20_7 media'
-  - 'edit own image_crop_4_3 media'
-  - 'edit own public_file media'
-  - 'edit own webform'
   - 'revert all revisions'
+  - 'revert any basic block content revisions'
+  - 'revert any paragraphs_block block content revisions'
   - 'schedule publishing of nodes'
   - 'update media'
   - 'use editorial transition archive'
@@ -121,8 +92,6 @@ permissions:
   - 'use editorial transition publish'
   - 'view all revisions'
   - 'view announcement revisions'
-  - 'view any basic block content history'
-  - 'view any paragraphs_block block content history'
   - 'view any unpublished banner content'
   - 'view any unpublished content'
   - 'view any unpublished faqs content'

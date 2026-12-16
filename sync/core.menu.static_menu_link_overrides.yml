@@ -50,7 +50,7 @@ definitions:
   system__admin_content:
     menu_name: admin
     parent: system.admin
-    weight: -99
+    weight: -98
     expanded: false
     enabled: true
   club_ride__admin_ride_tools:
@@ -62,43 +62,43 @@ definitions:
   system__admin_structure:
     menu_name: admin
     parent: system.admin
-    weight: -98
+    weight: -95
     expanded: false
     enabled: true
   system__themes_page:
     menu_name: admin
     parent: system.admin
-    weight: -97
+    weight: -94
     expanded: false
     enabled: true
   system__modules_list:
     menu_name: admin
     parent: system.admin
-    weight: -96
+    weight: -93
     expanded: false
     enabled: true
   system__admin_config:
     menu_name: admin
     parent: system.admin
-    weight: -95
+    weight: -92
     expanded: false
     enabled: true
   entity__user__collection:
     menu_name: admin
     parent: system.admin
-    weight: -94
+    weight: -91
     expanded: false
     enabled: true
   system__admin_reports:
     menu_name: admin
     parent: system.admin
-    weight: -93
+    weight: -90
     expanded: false
     enabled: true
   help__main:
     menu_name: admin
     parent: system.admin
-    weight: -92
+    weight: -89
     expanded: false
     enabled: true
   entity__block_content_type__collection:
@@ -1034,12 +1034,78 @@ definitions:
   club_reports__file_uploads:
     menu_name: admin
     parent: system.admin
-    weight: -98
+    weight: -97
     expanded: false
     enabled: true
   club_ride_tools__ride_tools:
     menu_name: admin
     parent: system.admin
-    weight: -98
+    weight: -96
     expanded: false
     enabled: true
+  'admin_toolbar_tools__extra_links:add_media':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:media_page'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__ride_picture':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__image_crop_20_7':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__banner_short':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__image_crop_16_9':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__image_crop_4_3':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__gallery':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__public_file':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__restricted_file':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false
+  'admin_toolbar_tools__extra_links:media__add__standard_16_9':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 0
+    expanded: false
+    enabled: false

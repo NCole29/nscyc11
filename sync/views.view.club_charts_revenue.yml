@@ -5,7 +5,7 @@ dependencies:
   config:
     - system.menu.club-reports
     - user.role.administrator
-    - user.role.events_coordinator
+    - user.role.board
     - user.role.site_admin
   module:
     - charts
@@ -1925,8 +1925,8 @@ display:
         options:
           role:
             administrator: administrator
-            events_coordinator: events_coordinator
             site_admin: site_admin
+            board: board
       sorts: {  }
       arguments:
         id:

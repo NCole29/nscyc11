@@ -6,7 +6,6 @@ dependencies:
     - field.storage.node.field_gravel_category
     - field.storage.node.field_location
     - user.role.administrator
-    - user.role.events_coordinator
     - user.role.rides_coordinator
     - user.role.site_admin
   module:
@@ -1324,7 +1323,6 @@ display:
         options:
           role:
             administrator: administrator
-            events_coordinator: events_coordinator
             rides_coordinator: rides_coordinator
             site_admin: site_admin
       empty:

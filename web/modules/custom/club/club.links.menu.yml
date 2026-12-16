@@ -37,5 +37,11 @@ club.rides_menu_link:
   title: 'Content'
   description: 'View and manage club rides'
   route_name: club.rides_admin_entry
-  menu_name: admin 
-  weight: 20
+  menu_name: admin
+  parent: system.admin
+  weight: -99
+  options:
+    attributes:
+      class:
+        - toolbar-icon
+        - toolbar-icon-system-admin-content

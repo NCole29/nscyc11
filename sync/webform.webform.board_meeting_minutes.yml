@@ -16,7 +16,7 @@ categories:
 elements: |-
   results:
     '#type': webform_markup
-    '#markup': '<p>To view uploaded files, click <a href="/admin/structure/webform/manage/board_meeting_minutes/results/submissions">Results </a>on this page or go to the public <a href="/board-minutes">Board Meeting Minutes</a> page.</p>'
+    '#markup': '<p><span style="-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);color:rgb(34, 35, 48);display:inline !important;float:none;font-family:Ginter, Inter, &quot;Helvetica Neue&quot;, BlinkMacSystemFont, -apple-system, &quot;Segoe UI&quot;, Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">All Board members have permission to upload board meeting minutes, review uploaded files, and delete files (e.g., to replace an incorrect version).</span></p><p>To view uploaded files, click <a href="/admin/structure/webform/manage/board_meeting_minutes/results/submissions">Results </a>on this page or go to the <a href="/board-minutes">Board Meeting Minutes</a> page.</p>'
   flexbox:
     '#type': webform_flexbox
     '#attributes':
@@ -51,6 +51,7 @@ elements: |-
     '#file_extensions': pdf
     '#file_name': '[webform_submission:values:year]-[webform_submission:values:month:raw]-board-minutes'
     '#sanitize': true
+    '#upload_location': 'public://webform/board_minutes'
 css: ''
 javascript: ''
 settings:
@@ -62,7 +63,7 @@ settings:
   page: true
   page_submit_path: ''
   page_confirm_path: ''
-  page_theme_name: claro
+  page_theme_name: gin
   form_title: source_entity_webform
   form_submit_once: false
   form_open_message: ''
@@ -92,6 +93,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''

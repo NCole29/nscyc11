@@ -456,7 +456,9 @@ access:
     users: {  }
     permissions: {  }
   view_any:
-    roles: {  }
+    roles:
+      - site_admin
+      - board
     users: {  }
     permissions: {  }
   update_any:
@@ -488,7 +490,8 @@ access:
     users: {  }
     permissions: {  }
   test:
-    roles: {  }
+    roles:
+      - site_admin
     users: {  }
     permissions: {  }
   configuration:

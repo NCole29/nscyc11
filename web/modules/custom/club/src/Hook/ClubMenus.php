@@ -19,7 +19,7 @@ use Drupal\node\NodeInterface;
 /**
  * Hook implementations for menus and links.
  */
-class ClubMenus {
+final class ClubMenus {
 
   use StringTranslationTrait;
 
@@ -54,13 +54,19 @@ class ClubMenus {
     unset($local_actions['civicrm.civicrm_participant_add']);
     // People > Contacts: remove 'New contact' button.
     unset($local_actions['civicrm.civicrm_contact_add']);
+    // Content > Media: remove 'Add media' button.
+    unset($local_actions['media.add']);
   }
 
   /**
    * Implements hook_menu_local_tasks_alter().
    */
   #[Hook('menu_local_tasks_alter')]
-  public function menuLocalTasksAlter(array &$data, string $route_name, RefinableCacheableDependencyInterface &$cacheability): void {
+  public function menuLocalTasksAlter(
+    array &$data, 
+    string $route_name, 
+    RefinableCacheableDependencyInterface &$cacheability
+  ): void {
     switch ($route_name) {
       // Hide test tab and hide or rename "Results" to "Registrations".
       case 'entity.node.canonical':
@@ -89,12 +95,6 @@ class ClubMenus {
         }
         break;
 
-      case 'view.civicrm_contributions.contributions_per_node':
-        if (isset($data['tabs'][0]['entity.node.webform.results'])) {
-          $data['tabs'][0]['entity.node.webform.results']['#access'] = FALSE;
-        }
-        break;
-
       case 'entity.user.canonical':
         unset(
           $data['tabs'][0]['entity.user.edit_form'],
@@ -119,6 +119,12 @@ class ClubMenus {
           if ($user_id && (string) $user_id === (string) $viewed_user_id) {
             $this->checkMembership($user_id);
           }
+        }
+        break;
+
+      case 'view.civicrm_contributions.contributions_per_node':
+        if (isset($data['tabs'][0]['entity.node.webform.results'])) {
+          $data['tabs'][0]['entity.node.webform.results']['#access'] = FALSE;
         }
         break;
 

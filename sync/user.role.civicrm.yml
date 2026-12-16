@@ -10,14 +10,11 @@ dependencies:
     - workflows.workflow.editorial
   module:
     - civicrm
-    - club_ride_tools
     - comment
     - content_moderation
     - contextual
     - file
     - file_delete
-    - help
-    - media
     - node
     - quick_node_clone
     - scheduler
@@ -42,8 +39,6 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access deleted contacts'
-  - 'access help pages'
-  - 'access media overview'
   - 'access user profiles'
   - 'add contact notes'
   - 'add contacts'
@@ -61,7 +56,6 @@ permissions:
   - 'clone page content'
   - 'clone webform content'
   - 'create announcement content'
-  - 'create media'
   - 'delete contacts'
   - 'delete files immediately'
   - 'delete files override usage'
@@ -85,7 +79,6 @@ permissions:
   - 'edit message templates'
   - 'edit system workflow message templates'
   - 'edit user-driven message templates'
-  - 'enter waivers'
   - 'manage event profiles'
   - 'manage tags'
   - 'merge duplicate contacts'
@@ -102,7 +95,6 @@ permissions:
   - 'view announcement revisions'
   - 'view latest version'
   - 'view own unpublished content'
-  - 'view own unpublished media'
   - 'view page revisions'
   - 'view public CiviMail content'
   - 'view scheduled content'

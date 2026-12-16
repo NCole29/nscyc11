@@ -1,11 +1,27 @@
 uuid: 2a79e200-e8dc-4d26-8717-090cd3e69661
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - scheduler
+third_party_settings:
+  scheduler:
+    expand_fieldset: when_required
+    fields_display_mode: vertical_tab
+    publish_enable: false
+    publish_past_date: error
+    publish_past_date_created: false
+    publish_required: false
+    publish_revision: false
+    publish_touch: false
+    show_message_after_update: true
+    unpublish_enable: false
+    unpublish_required: false
+    unpublish_revision: false
 _core:
   default_config_hash: 9PZlTFQgkTHpCrsyh88al6sPL1CCNSKD2B0pY93JLC4
 name: Activities
 vid: activities
-description: 'Types of activities listed on the calendar.'
+description: 'Activities for selection on a ride page.'
 weight: 0
 new_revision: false

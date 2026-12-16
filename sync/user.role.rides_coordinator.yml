@@ -15,7 +15,6 @@ dependencies:
     - content_moderation
     - contextual
     - file
-    - help
     - layout_builder
     - media
     - node
@@ -41,7 +40,6 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
-  - 'access help pages'
   - 'access media overview'
   - 'access shortcuts'
   - 'add club_route entity'
@@ -51,26 +49,24 @@ permissions:
   - 'clone ride content'
   - 'create and edit custom blocks'
   - 'create location content'
-  - 'create media'
   - 'create recurring_ride content'
   - 'create ride content'
   - 'delete any location content'
+  - 'delete any media'
   - 'delete any recurring_ride content'
   - 'delete any ride content'
   - 'delete club_route entity'
   - 'delete in CiviMail'
   - 'delete location revisions'
-  - 'delete media'
   - 'delete recurring_ride revisions'
   - 'delete ride revisions'
   - 'edit all contacts'
   - 'edit any location content'
   - 'edit any recurring_ride content'
   - 'edit any ride content'
-  - 'edit club_schedule entity'
+  - 'edit club_schedule'
   - 'edit groups'
   - 'edit message templates'
-  - 'enter waivers'
   - 'make smart dates recur'
   - 'post comments'
   - 'reschedule smart date recur instances'
@@ -87,7 +83,6 @@ permissions:
   - 'view all contacts'
   - 'view all revisions'
   - 'view any unpublished content'
-  - 'view club_schedule entity'
   - 'view latest version'
   - 'view media'
   - 'view own unpublished content'

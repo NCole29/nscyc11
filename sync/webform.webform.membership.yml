@@ -342,7 +342,8 @@ access:
     users: {  }
     permissions: {  }
   view_any:
-    roles: {  }
+    roles:
+      - board
     users: {  }
     permissions: {  }
   update_any:

@@ -10,8 +10,6 @@ club_reports.file_uploads:
   weight: -9
   menu_name: admin
   options:
-    query:
-      uid: 1
     attributes:
       class:
         - toolbar-icon

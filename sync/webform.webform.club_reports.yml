@@ -16,7 +16,7 @@ categories:
 elements: |-
   results:
     '#type': webform_markup
-    '#markup': '<p>To view uploaded files, click <a href="/admin/structure/webform/manage/club_reports/results/submissions">Results </a>on this page or go to the public <a href="/club-reports">Club Reports</a> page.</p>'
+    '#markup': '<p>All Board members have permission to upload club reports, review uploaded files, and delete files (e.g., to replace an incorrect version).</p><p>To view uploaded files, click <a href="/admin/structure/webform/manage/club_reports/results/submissions">Results </a>on this page or go to the <a href="/club-reports">Club Reports </a>page.</p>'
   flexbox:
     '#type': webform_flexbox
     '#title': 'File name and date'
@@ -49,6 +49,7 @@ elements: |-
     '#file_extensions': pdf
     '#file_name': '[webform_submission:values:year]-[webform_submission:values:month:raw]-[webform_submission:values:report]-report'
     '#sanitize': true
+    '#upload_location': 'public://webform/club_reports'
 css: ''
 javascript: ''
 settings:
@@ -60,7 +61,7 @@ settings:
   page: true
   page_submit_path: ''
   page_confirm_path: ''
-  page_theme_name: claro
+  page_theme_name: gin
   form_title: both
   form_submit_once: false
   form_open_message: ''
@@ -90,6 +91,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''

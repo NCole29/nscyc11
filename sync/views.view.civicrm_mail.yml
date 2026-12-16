@@ -7,7 +7,6 @@ dependencies:
     - user.role.administrator
     - user.role.board
     - user.role.civicrm
-    - user.role.events_coordinator
     - user.role.rides_coordinator
     - user.role.site_admin
   module:
@@ -452,11 +451,10 @@ display:
         options:
           role:
             administrator: administrator
-            board: board
-            events_coordinator: events_coordinator
             civicrm: civicrm
             rides_coordinator: rides_coordinator
             site_admin: site_admin
+            board: board
       cache:
         type: tag
         options: {  }

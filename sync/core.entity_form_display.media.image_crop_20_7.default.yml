@@ -29,6 +29,11 @@ content:
     third_party_settings:
       imce:
         enabled: false
+  scheduler_settings:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   created: true
   field_image_category: true

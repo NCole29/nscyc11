@@ -1,0 +1,28 @@
+uuid: 824ad184-7c54-4074-83fd-9cf02388877e
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:6e780a48-2407-4a4b-81d8-6c8a7de25859'
+  module:
+    - block_content
+    - system
+  theme:
+    - gin
+id: gin_helptaxonomy
+theme: gin
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:6e780a48-2407-4a4b-81d8-6c8a7de25859'
+settings:
+  id: 'block_content:6e780a48-2407-4a4b-81d8-6c8a7de25859'
+  label: 'Help - Taxonomy'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /admin/structure/taxonomy

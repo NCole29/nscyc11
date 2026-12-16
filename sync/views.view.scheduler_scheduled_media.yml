@@ -1030,7 +1030,8 @@ display:
         type: normal
         title: 'Scheduled Media'
         description: 'Media items that are scheduled for publishing or unpublishing'
-        weight: 13
+        weight: 15
+        enabled: false
         expanded: false
         menu_name: admin
         parent: system.admin_content

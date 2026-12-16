@@ -1,6 +1,6 @@
 uuid: 02d77994-1875-45f6-9624-e858c7cbeddb
 langcode: en
-status: closed
+status: open
 dependencies: {  }
 weight: 0
 open: null
@@ -200,7 +200,8 @@ access:
     users: {  }
     permissions: {  }
   view_any:
-    roles: {  }
+    roles:
+      - board
     users: {  }
     permissions: {  }
   update_any:

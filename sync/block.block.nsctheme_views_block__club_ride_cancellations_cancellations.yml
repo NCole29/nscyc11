@@ -12,7 +12,7 @@ dependencies:
 id: nsctheme_views_block__club_ride_cancellations_cancellations
 theme: nsctheme
 region: highlighted
-weight: 0
+weight: -19
 provider: null
 plugin: 'views_block:club_ride_cancellations-cancellations'
 settings:

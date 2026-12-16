@@ -211,19 +211,21 @@ access:
   create:
     roles:
       - administrator
-      - membership
+      - civicrm
       - ride_leader
       - site_admin
     users: {  }
     permissions: {  }
   view_any:
-    roles: {  }
+    roles:
+      - civicrm
+      - site_admin
+      - board
     users: {  }
     permissions: {  }
   update_any:
     roles:
       - administrator
-      - membership
     users: {  }
     permissions: {  }
   delete_any:

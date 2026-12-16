@@ -7,13 +7,6 @@ dependencies:
     - block_content.type.paragraphs_block
     - core.entity_view_display.node.event.default
     - core.entity_view_display.node.page.default
-    - media.type.gallery
-    - media.type.image
-    - media.type.image_crop_16_9
-    - media.type.image_crop_20_7
-    - media.type.image_crop_4_3
-    - media.type.public_file
-    - media.type.restricted_file
     - node.type.announcement
     - node.type.banner
     - node.type.event
@@ -29,13 +22,12 @@ dependencies:
     - block_content
     - civicrm
     - civicrm_group_roles
+    - club_leader
     - club_ride_tools
     - content_moderation
     - contextual
-    - field_ui
     - file
     - file_delete
-    - help
     - layout_builder
     - media
     - menu_admin_per_menu
@@ -51,6 +43,7 @@ dependencies:
     - taxonomy
     - view_unpublished
     - webform
+    - webform_templates
 id: site_admin
 label: 'Site administrator'
 weight: 0
@@ -65,6 +58,7 @@ permissions:
   - 'access Contact Dashboard'
   - 'access Report Criteria'
   - 'access administration pages'
+  - 'access any webform configuration'
   - 'access block library'
   - 'access civicrm group role setting'
   - 'access content'
@@ -72,13 +66,12 @@ permissions:
   - 'access contextual links'
   - 'access deleted contacts'
   - 'access files overview'
-  - 'access help pages'
   - 'access media overview'
   - 'access shortcuts'
   - 'access taxonomy overview'
   - 'access user profiles'
-  - 'access webform help'
   - 'access webform overview'
+  - 'add club_leader entity'
   - 'add club_route entity'
   - 'add contact notes'
   - 'add contacts'
@@ -87,16 +80,12 @@ permissions:
   - 'administer CiviCRM system'
   - 'administer Reports'
   - 'administer Tagsets'
-  - 'administer block content'
-  - 'administer block_content display'
   - 'administer dedupe rules'
-  - 'administer footer menu items'
   - 'administer main menu items'
   - 'administer nodes'
   - 'administer payment processors'
-  - 'administer rwgps_api_form'
   - 'administer users'
-  - 'administer webform element access'
+  - 'administer webform templates'
   - 'assign content_creator role'
   - 'assign editor role'
   - 'cancel smart date recur instances'
@@ -114,33 +103,29 @@ permissions:
   - 'create and edit custom blocks'
   - 'create announcement content'
   - 'create banner content'
+  - 'create basic block content'
   - 'create event content'
   - 'create faqs content'
-  - 'create gallery media'
-  - 'create image_crop_20_7 media'
   - 'create location content'
-  - 'create media'
   - 'create page content'
+  - 'create paragraphs_block block content'
   - 'create recurring_ride content'
   - 'create ride content'
   - 'create url aliases'
-  - 'create webform'
   - 'create webform content'
   - 'delete all revisions'
   - 'delete any announcement content'
   - 'delete any banner content'
-  - 'delete any basic block content revisions'
   - 'delete any event content'
   - 'delete any faqs content'
   - 'delete any file'
-  - 'delete any image_crop_20_7 media'
   - 'delete any location content'
   - 'delete any media'
   - 'delete any page content'
-  - 'delete any paragraphs_block block content revisions'
   - 'delete any recurring_ride content'
   - 'delete any ride content'
   - 'delete any webform content'
+  - 'delete club_leader entity'
   - 'delete club_route entity'
   - 'delete contacts'
   - 'delete faqs revisions'
@@ -151,7 +136,6 @@ permissions:
   - 'delete in CiviMail'
   - 'delete in CiviMember'
   - 'delete own files'
-  - 'delete own webform'
   - 'edit all contacts'
   - 'edit all events'
   - 'edit any announcement content'
@@ -159,20 +143,14 @@ permissions:
   - 'edit any basic block content'
   - 'edit any event content'
   - 'edit any faqs content'
-  - 'edit any gallery media'
-  - 'edit any image media'
-  - 'edit any image_crop_16_9 media'
-  - 'edit any image_crop_20_7 media'
-  - 'edit any image_crop_4_3 media'
   - 'edit any location content'
   - 'edit any page content'
   - 'edit any paragraphs_block block content'
-  - 'edit any public_file media'
   - 'edit any recurring_ride content'
-  - 'edit any restricted_file media'
   - 'edit any ride content'
   - 'edit any webform content'
-  - 'edit club_schedule entity'
+  - 'edit club_leader entity'
+  - 'edit club_schedule'
   - 'edit contributions'
   - 'edit event participants'
   - 'edit groups'
@@ -180,10 +158,8 @@ permissions:
   - 'edit inbound email basic information and content'
   - 'edit memberships'
   - 'edit message templates'
-  - 'edit own webform'
   - 'edit system workflow message templates'
   - 'edit user-driven message templates'
-  - 'enter waivers'
   - 'make smart dates recur'
   - 'manage event profiles'
   - 'manage tags'
@@ -210,14 +186,13 @@ permissions:
   - 'use rides transition publish_notify'
   - 'view all activities'
   - 'view all contacts'
-  - 'view all media revisions'
   - 'view all notes'
   - 'view all revisions'
   - 'view any unpublished banner content'
   - 'view any unpublished content'
   - 'view any unpublished faqs content'
   - 'view banner revisions'
-  - 'view club_schedule entity'
+  - 'view club_leader entity'
   - 'view faqs revisions'
   - 'view latest version'
   - 'view media'

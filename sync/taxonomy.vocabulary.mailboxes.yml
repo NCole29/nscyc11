@@ -20,6 +20,6 @@ third_party_settings:
     unpublish_revision: false
 name: Mailboxes
 vid: mailboxes
-description: 'List is used by the Contact Us webform and field_contact_us in content types.'
+description: 'Mail "To" names for selection in the Contact Us webform, and associated email addresses. '
 weight: 0
 new_revision: false

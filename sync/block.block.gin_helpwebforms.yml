@@ -1,0 +1,28 @@
+uuid: b6363d35-eb85-49c7-afda-ee1085d1e0f1
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:a4f28d32-ccda-4b26-a7e2-b444bc1bd03e'
+  module:
+    - block_content
+    - system
+  theme:
+    - gin
+id: gin_helpwebforms
+theme: gin
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:a4f28d32-ccda-4b26-a7e2-b444bc1bd03e'
+settings:
+  id: 'block_content:a4f28d32-ccda-4b26-a7e2-b444bc1bd03e'
+  label: 'Help - Webforms'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /admin/structure/webform

@@ -131,12 +131,13 @@ final class ClubMenus {
         break;
 
       case 'view.events_free.free_events':
-      case 'view.ride_routes.my_rides':
+      case 'view.club_route_blocks.my_rides':
       case 'view.user_account.my_events':
       case 'view.user_account.my_payments':
         // Change tab title on the "My Accounts" page (when viewing all other tabs).
         if (isset($data['tabs'][0]['entity.user.canonical'])) {
           $data['tabs'][0]['entity.user.canonical']['#link']['title'] = $this->t('Member Info');
+          unset($data['tabs'][0]['entity.user.edit_form']);
         }
         break;
     }

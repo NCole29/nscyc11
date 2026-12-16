@@ -11,7 +11,6 @@ dependencies:
     - civicrm
     - club_ride_tools
     - file
-    - file_delete
     - filter
     - media
     - system
@@ -23,13 +22,10 @@ label: 'Authenticated user'
 weight: -9
 is_admin: false
 permissions:
-  - 'access AJAX API'
   - 'access CiviMail subscribe/unsubscribe pages'
   - 'access all custom data'
   - 'access content'
   - 'access uploaded files'
-  - 'delete files immediately'
-  - 'delete files override usage'
   - 'delete own files'
   - 'edit my contact'
   - 'make online contributions'
@@ -46,3 +42,4 @@ permissions:
   - 'view event participants'
   - 'view media'
   - 'view own webform submission'
+  - 'view public CiviMail content'

@@ -17,6 +17,7 @@ dependencies:
     - smart_date_recur
     - system
     - toolbar
+    - view_unpublished
     - webform_node
 id: ride_leader
 label: 'Ride leader'
@@ -49,6 +50,8 @@ permissions:
   - 'update media'
   - 'use rides transition create_new_draft'
   - 'use rides transition finalize_draft'
+  - 'view any unpublished recurring_ride content'
+  - 'view any unpublished ride content'
   - 'view latest version'
   - 'view own unpublished content'
   - 'view own unpublished media'

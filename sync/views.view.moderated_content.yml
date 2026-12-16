@@ -3,11 +3,22 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.node.field_date
+    - field.storage.node.field_datetime
+    - field.storage.node.field_ride_leader
+    - node.type.recurring_ride
+    - node.type.ride
+    - user.role.administrator
+    - user.role.ride_leader
+    - user.role.rides_coordinator
+    - user.role.site_admin
     - workflows.workflow.editorial
     - workflows.workflow.rides
   module:
     - content_moderation
+    - datetime
     - node
+    - smart_date
     - user
   enforced:
     module:
@@ -28,7 +39,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Moderated content'
+      title: 'Moderated rides'
       fields:
         title:
           id: title
@@ -427,7 +438,7 @@ display:
         options:
           offset: 0
           pagination_heading_level: h4
-          items_per_page: 50
+          items_per_page: 20
           total_pages: null
           id: 0
           tags:
@@ -473,7 +484,22 @@ display:
           empty: true
           content: 'No moderated content available. Only pending versions of content, such as drafts, are listed here.'
           tokenize: false
-      sorts: {  }
+      sorts:
+        vid:
+          id: vid
+          table: node_field_data
+          field: vid
+          relationship: nid
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: vid
+          plugin_id: standard
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
       arguments: {  }
       filters:
         title:
@@ -657,9 +683,13 @@ display:
           columns:
             title: title
             type: type
+            field_ride_leader: field_ride_leader
             name: name
+            field_datetime: field_datetime
+            field_date: field_datetime
             moderation_state: moderation_state
             changed: changed
+            operations: operations
           default: changed
           info:
             title:
@@ -676,7 +706,24 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
+            field_ride_leader:
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
             name:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_datetime:
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_date:
               sortable: false
               default_sort_order: asc
               align: ''
@@ -693,6 +740,11 @@ display:
             changed:
               sortable: true
               default_sort_order: desc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            operations:
               align: ''
               separator: ''
               empty_column: false
@@ -1383,18 +1435,16 @@ display:
         header: false
       display_description: ''
       header:
-        area:
-          id: area
+        area_text_custom:
+          id: area_text_custom
           table: views
-          field: area
+          field: area_text_custom
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: text
+          plugin_id: text_custom
           empty: false
-          content:
-            value: "<h3>Draft versus New draft</h3>\r\nDraft is completely new content. New draft is a new draft of published content which remains published while new draft is worked on.<br>\r\nClicking the title of a <strong>New draft</strong>, takes you to the View of the new draft without a toolbar of \"View, Edit, Latest version, etc.\"<br>\r\nThe Moderation State can be changed at the bottom of the page. The page title link at the top of the page content takes you to the original version and a toolbar link to edit the latest version. \r\n"
-            format: basic_html
+          content: "<details class=\"info-details\">\r\n<summary>About Drafts</summary>\r\nThere are two types of draft content:\r\n<ul>\r\n<li><strong>New pages:</strong> Brand-new pages that have never been published.</li>\r\n<li><strong>Revisions to existing pages:</strong> Updates saved as a draft on a page that is already live. While your revision is in draft, the original page stays published and visible to visitors. Once the revision is published, it replaces the live version.</li>\r\n</ul>"
           tokenize: false
       display_extenders: {  }
       path: admin/content/moderated
@@ -1415,7 +1465,6 @@ display:
     display_plugin: page
     position: 1
     display_options:
-      title: 'Moderated rides'
       fields:
         title:
           id: title
@@ -1427,7 +1476,7 @@ display:
           entity_type: node
           entity_field: title
           plugin_id: field
-          label: 'Ride name'
+          label: Title
           exclude: false
           alter:
             alter_text: false
@@ -1547,6 +1596,69 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_ride_leader:
+          id: field_ride_leader
+          table: node__field_ride_leader
+          field: field_ride_leader
+          relationship: nid
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: Leader(s)
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: true
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: '<br>'
+          field_api_classes: false
         name:
           id: name
           table: users_field_data
@@ -1602,6 +1714,147 @@ display:
           type: user_name
           settings:
             link_to_entity: true
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_datetime:
+          id: field_datetime
+          table: node__field_datetime
+          field: field_datetime
+          relationship: nid
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: Date
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: smartdate_default
+          settings:
+            timezone_override: ''
+            format: default
+            force_chronological: false
+            add_classes: false
+            time_wrapper: true
+            localize: false
+            parts:
+              start: start
+              end: end
+              duration: '0'
+            duration:
+              separator: ' | '
+              unit: ''
+              decimals: 2
+              suffix: h
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: true
+          multi_type: separator
+          separator: to<br>
+          field_api_classes: false
+        field_date:
+          id: field_date
+          table: node__field_date
+          field: field_date
+          relationship: nid
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: Date
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: datetime_default
+          settings:
+            timezone_override: ''
+            format_type: day_date
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -1803,9 +2056,13 @@ display:
           hide_alter_empty: true
           destination: true
       access:
-        type: perm
+        type: role
         options:
-          perm: 'access content overview'
+          role:
+            administrator: administrator
+            ride_leader: ride_leader
+            rides_coordinator: rides_coordinator
+            site_admin: site_admin
       filters:
         title:
           id: title
@@ -1823,7 +2080,7 @@ display:
           exposed: true
           expose:
             operator_id: title_op
-            label: 'Ride name'
+            label: Title
             description: ''
             use_operator: false
             operator: title_op
@@ -1835,7 +2092,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-            placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -1859,9 +2115,11 @@ display:
           entity_field: type
           plugin_id: bundle
           operator: in
-          value: {  }
+          value:
+            recurring_ride: recurring_ride
+            ride: ride
           group: 1
-          exposed: true
+          exposed: false
           expose:
             operator_id: type_op
             label: 'Content type'
@@ -1871,48 +2129,6 @@ display:
             operator_limit_selection: false
             operator_list: {  }
             identifier: type
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-            reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-        moderation_state:
-          id: moderation_state
-          table: node_field_revision
-          field: moderation_state
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: node
-          plugin_id: moderation_state_filter
-          operator: in
-          value:
-            rides-draft: rides-draft
-            rides-finalize_draft: rides-finalize_draft
-          group: 1
-          exposed: true
-          expose:
-            operator_id: moderation_state_op
-            label: 'Moderation state'
-            description: ''
-            use_operator: false
-            operator: moderation_state_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: moderation_state
             required: false
             remember: false
             multiple: false
@@ -1944,7 +2160,6 @@ display:
           value:
             rides-draft: rides-draft
             rides-finalize_draft: rides-finalize_draft
-            rides-needs_work: rides-needs_work
           group: 1
           exposed: false
           expose:
@@ -2019,27 +2234,25 @@ display:
           1: AND
       defaults:
         access: false
-        title: false
         fields: false
         filters: false
         filter_groups: false
+        header: false
       display_description: ''
+      header:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text_custom
+          empty: false
+          content: "<details class=\"info-details\">\r\n<summary>About Drafts</summary>\r\nThere are two types of draft content:\r\n<ul>\r\n<li><strong>New pages:</strong> Brand-new pages that have never been published.</li>\r\n<li><strong>Revisions to existing pages:</strong> Updates saved as a draft on a page that is already live. While your revision is in draft, the original page stays published and visible to visitors. Once the revision is published, it replaces the live version.</li>\r\n</ul>"
+          tokenize: false
       display_extenders: {  }
       path: admin/content/rides/moderated
-      menu:
-        type: none
-        title: 'Moderated rides'
-        description: ''
-        weight: 0
-        expanded: false
-        menu_name: account
-        parent: ''
-        context: '0'
-        as_local_task: false
-        local_task_link_title: 'Moderated rides'
-        local_task_parent: 'views_view:view.content_rides.rides'
-        local_task_weight: 1
-        local_task_custom_parent_route: ''
     cache_metadata:
       max-age: -1
       contexts:
@@ -2048,6 +2261,9 @@ display:
         - url
         - url.query_args
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
+        - 'config:field.storage.node.field_date'
+        - 'config:field.storage.node.field_datetime'
+        - 'config:field.storage.node.field_ride_leader'
         - 'config:workflow_list'

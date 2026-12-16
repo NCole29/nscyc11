@@ -29,9 +29,9 @@ label: 'Rides coordinator'
 weight: -3
 is_admin: false
 permissions:
-  - 'access CiviCRM'
   - 'access CiviMail'
   - 'access CiviReport'
+  - 'access Contact Dashboard'
   - 'access Report Criteria'
   - 'access administration pages'
   - 'access civicrm group role setting'

@@ -14,7 +14,6 @@ label: 'Anonymous user'
 weight: -10
 is_admin: false
 permissions:
-  - 'access AJAX API'
   - 'access CiviMail subscribe/unsubscribe pages'
   - 'access all custom data'
   - 'access content'
@@ -28,3 +27,4 @@ permissions:
   - 'view event info'
   - 'view event participants'
   - 'view media'
+  - 'view public CiviMail content'

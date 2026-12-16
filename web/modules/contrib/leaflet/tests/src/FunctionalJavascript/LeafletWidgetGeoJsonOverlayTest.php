@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\leaflet\FunctionalJavascript;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
 use Drupal\field\Entity\FieldConfig;
@@ -13,6 +15,8 @@ use Drupal\node\Entity\NodeType;
  *
  * @group leaflet
  */
+#[Group('leaflet')]
+#[RunTestsInSeparateProcesses]
 class LeafletWidgetGeoJsonOverlayTest extends WebDriverTestBase {
 
   use StringTranslationTrait;

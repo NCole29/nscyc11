@@ -53,7 +53,8 @@ function menu_link_attributes_form_menu_link_content_form_alter(array &$form, Fo
 
   $config_path = Url::fromRoute('menu_link_attributes.config')->toString();
   $referrer = \Drupal::request()->headers->get('referer');
-  $referrer_path = $referrer ? parse_url($referrer)['path'] : '';
+  // A referrer without a path, e.g. only the origin, has no path component.
+  $referrer_path = $referrer ? (string) parse_url($referrer, PHP_URL_PATH) : '';
 
   $coming_from_config = $config_path == $referrer_path;
 
@@ -214,7 +215,10 @@ function menu_link_attributes_menu_link_content_form_entity_builder($entity_type
       if ($language->getId() != $menu_link->language()->getId()) {
         // Merge with existing translation options:
         $existing_translation_options = $menu_link->getTranslation($language->getId())->link->first()->options;
-        $menu_link->getTranslation($language->getId())->link->first()->options = NestedArray::mergeDeepArray([$existing_translation_options, $menu_link_options], TRUE);
+        $menu_link->getTranslation($language->getId())->link->first()->options = NestedArray::mergeDeepArray([
+          $existing_translation_options,
+          $menu_link_options,
+        ], TRUE);
       }
     }
   }
@@ -231,7 +235,7 @@ function menu_link_attributes_menu_link_content_form_entity_builder($entity_type
  */
 function menu_link_attributes_is_container_attribute($attribute_name) {
   $attributes = \Drupal::config('menu_link_attributes.config')->get('attributes') ?: [];
-  $info = $attributes[$attribute_name];
+  $info = $attributes[$attribute_name] ?? [];
   $possible_container_attribute = strpos($attribute_name, 'container_') === 0;
   $disabled_container = isset($info['container']) && !$info['container'];
   $possible_container_attribute = $possible_container_attribute && !$disabled_container;
@@ -298,7 +302,8 @@ function menu_link_attributes_is_allowed_attribute_name($attribute_name) {
  * Replaces underscores in an attribute name with hyphens.
  *
  * Used to migrate attribute names that are not allowed because of
- * underscores, see https://git.drupalcode.org/project/menu_link_attributes/-/issues/3590636.
+ * underscores, see
+ * https://git.drupalcode.org/project/menu_link_attributes/-/issues/3590636.
  *
  * @param string $attribute
  *   The attribute name, optionally with the "container_" prefix, which is

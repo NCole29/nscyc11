@@ -21,3 +21,8 @@ In order to provide attributes for the wrapping `<li>` element you can either:
 ## Contributing
 
 Pull requests and stars are always welcome. For bugs and feature requests, [please create an issue](https://www.drupal.org/node/add/project-issue/menu_link_attributes).
+
+## Documentation
+
+Full documentation is under [`docs/`](docs/) and published at
+https://project.pages.drupalcode.org/menu_link_attributes.

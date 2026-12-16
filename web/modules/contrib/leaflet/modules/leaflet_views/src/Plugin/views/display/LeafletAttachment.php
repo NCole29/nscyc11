@@ -2,6 +2,8 @@
 
 namespace Drupal\leaflet_views\Plugin\views\display;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\views\Attribute\ViewsDisplay;
 use Drupal\views\Plugin\views\display\Attachment;
 use Drupal\views\ViewExecutable;
 
@@ -10,16 +12,15 @@ use Drupal\views\ViewExecutable;
  *
  * @ingroup views_display_plugins
  *
- * @ViewsDisplay(
- *   id = "leaflet_attachment",
- *   title = @Translation("Leaflet Attachment"),
- *   help = @Translation("Add additional markers to a leaflet map."),
- *   no_ui = TRUE
- * )
- *
  * @todo We only use very few features from the parent class Attachment, so this
  *       should probably just extend DisplayPluginBase to simplify things.
  */
+#[ViewsDisplay(
+  id: 'leaflet_attachment',
+  title: new TranslatableMarkup('Leaflet Attachment'),
+  help: new TranslatableMarkup('Add additional markers to a leaflet map.'),
+  no_ui: TRUE,
+)]
 class LeafletAttachment extends Attachment {
 
   /**
@@ -45,6 +46,9 @@ class LeafletAttachment extends Attachment {
 
   /**
    * {@inheritdoc}
+   *
+   * @return bool
+   *   TRUE if the display uses a link display.
    */
   public function usesLinkDisplay() {
     return FALSE;
@@ -82,6 +86,9 @@ class LeafletAttachment extends Attachment {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A render array.
    */
   public function render() {
     $rows = (!empty($this->view->result) || $this->view->style_plugin->evenEmpty()) ? $this->view->style_plugin->render() : [];
@@ -101,6 +108,9 @@ class LeafletAttachment extends Attachment {
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The display type.
    */
   public function getType() {
     return 'leaflet';
@@ -108,6 +118,9 @@ class LeafletAttachment extends Attachment {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The options of the plugin, with their defaults.
    */
   protected function defineOptions() {
     $options = parent::defineOptions();

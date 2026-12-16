@@ -207,3 +207,13 @@ function menu_link_attributes_post_update_migrate_underscore_attributes(&$sandbo
     return implode(' ', $messages);
   }
 }
+
+/**
+ * Restore the langcode of the configuration removed by the config form.
+ */
+function menu_link_attributes_post_update_restore_config_langcode(): void {
+  $config = \Drupal::configFactory()->getEditable('menu_link_attributes.config');
+  if (!$config->get('langcode')) {
+    $config->set('langcode', \Drupal::languageManager()->getDefaultLanguage()->getId())->save();
+  }
+}

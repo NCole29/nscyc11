@@ -1,0 +1,39 @@
+site_name: Menu Link Attributes
+site_url: https://project.pages.drupalcode.org/menu_link_attributes
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.blocks.caption
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          # eslint-disable-next-line yml/no-empty-mapping-value
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Usage:
+      - Editing menu links: usage/editing-menu-links.md
+      - Container attributes: usage/container-attributes.md
+      - Field types: usage/field-types.md
+  - Upgrading: upgrading.md

@@ -26,7 +26,8 @@ trait LeafletSettingsElementsTrait {
    */
   protected static function getLeafletMaps() {
     $options = [];
-    foreach (leaflet_map_get_info() as $key => $map) {
+    // This method is static, so the Leaflet service cannot be injected.
+    foreach (\Drupal::service('leaflet.service')->leafletMapGetInfo() as $key => $map) {
       $options[$key] = $map['label'] ?? $key;
     }
     return $options;
@@ -305,6 +306,7 @@ trait LeafletSettingsElementsTrait {
       '#title' => $this->t('Custom Map Center & Zoom'),
     ];
 
+    $force_checkbox_selector = '';
     if (isset($this->fieldDefinition)) {
       $force_checkbox_selector = ':input[name="fields[' . $this->fieldDefinition->getName() . '][settings_edit_form][settings][map_position][force]"]';
       $force_checkbox_selector_widget = ':input[name="fields[' . $this->fieldDefinition->getName() . '][settings_edit_form][settings][map][map_position][force]"]';
@@ -744,6 +746,11 @@ trait LeafletSettingsElementsTrait {
    *   The Form element to alter.
    */
   protected function setReplacementPatternsElement(array &$element) {
+    // Only the Leaflet field formatter and widget have a field definition.
+    if (!isset($this->fieldDefinition)) {
+      return;
+    }
+
     $element['replacement_patterns'] = [
       '#type' => 'details',
       '#title' => 'Replacement patterns',
@@ -889,7 +896,7 @@ trait LeafletSettingsElementsTrait {
     elseif (!empty($view_fields)) {
 
       $tooltip_options = array_merge(['' => ' - None - '], $view_fields);
-      if ($this->entityType) {
+      if (!empty($this->entityType)) {
         $tooltip_options += [
           '#rendered_view_fields' => $this->t('# Rendered View Fields (with field label, format, classes, etc)'),
         ];
@@ -987,7 +994,7 @@ trait LeafletSettingsElementsTrait {
 
       $popup_options = array_merge(['' => ' - None - '], $view_fields);
       // Add an option to render the entire entity using a view mode.
-      if ($this->entityType) {
+      if (!empty($this->entityType)) {
         $popup_options += [
           '#rendered_entity' => $this->t('< @entity entity >', ['@entity' => $entity_type]),
           '#rendered_entity_ajax' => $this->t('< @entity entity via ajax >', ['@entity' => $entity_type]),

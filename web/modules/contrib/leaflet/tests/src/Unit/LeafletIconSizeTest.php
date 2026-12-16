@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\leaflet\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
@@ -21,6 +22,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
  * @coversDefaultClass \Drupal\leaflet\LeafletService
  * @group leaflet
  */
+#[Group('leaflet')]
 class LeafletIconSizeTest extends UnitTestCase {
 
   /**
@@ -56,7 +58,7 @@ class LeafletIconSizeTest extends UnitTestCase {
   }
 
   /**
-   * Builds a LeafletService instance sharing the test's mocked dependencies.
+   * Builds a LeafletService instance sharing the test's stubbed dependencies.
    *
    * A fresh instance stands in for a new request: its in-memory icon size
    * cache starts empty, so only the shared persistent cache backend can
@@ -66,7 +68,7 @@ class LeafletIconSizeTest extends UnitTestCase {
    *   The service.
    */
   protected function newService(): LeafletService {
-    $cache = $this->createMock(CacheBackendInterface::class);
+    $cache = $this->createStub(CacheBackendInterface::class);
     $cache->method('get')
       ->willReturnCallback(function (string $cid) {
         return $this->cacheStore[$cid] ?? FALSE;
@@ -76,20 +78,20 @@ class LeafletIconSizeTest extends UnitTestCase {
         $this->cacheStore[$cid] = (object) ['data' => $data];
       });
 
-    $stream_wrapper_manager = $this->createMock(StreamWrapperManagerInterface::class);
+    $stream_wrapper_manager = $this->createStub(StreamWrapperManagerInterface::class);
     $stream_wrapper_manager->method('isValidScheme')->willReturn(FALSE);
 
-    $file_url_generator = $this->createMock(FileUrlGeneratorInterface::class);
+    $file_url_generator = $this->createStub(FileUrlGeneratorInterface::class);
     $file_url_generator->method('generateAbsoluteString')->willReturnArgument(0);
 
     $request_stack = new RequestStack();
     $request_stack->push(Request::create('http://localhost/'));
 
     return new LeafletService(
-      $this->createMock(AccountInterface::class),
-      $this->createMock(GeoPHPInterface::class),
-      $this->createMock(ModuleHandlerInterface::class),
-      $this->createMock(LinkGeneratorInterface::class),
+      $this->createStub(AccountInterface::class),
+      $this->createStub(GeoPHPInterface::class),
+      $this->createStub(ModuleHandlerInterface::class),
+      $this->createStub(LinkGeneratorInterface::class),
       $stream_wrapper_manager,
       $request_stack,
       $cache,

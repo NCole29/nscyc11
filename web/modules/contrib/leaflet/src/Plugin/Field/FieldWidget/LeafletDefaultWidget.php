@@ -8,11 +8,13 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\Core\Field\Attribute\FieldWidget;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\Core\Utility\Token;
@@ -26,26 +28,34 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of the "leaflet_widget" widget.
- *
- * @FieldWidget(
- *   id = "leaflet_widget_default",
- *   label = @Translation("Leaflet Map (default)"),
- *   description = @Translation("Provides a Leaflet Widget with Geoman Js Library."),
- *   field_types = {
- *     "geofield",
- *   },
- * )
  */
+#[FieldWidget(
+  id: 'leaflet_widget_default',
+  label: new TranslatableMarkup('Leaflet Map (default)'),
+  description: new TranslatableMarkup('Provides a Leaflet Widget with Geoman Js Library.'),
+  field_types: [
+    'geofield',
+  ],
+)]
 class LeafletDefaultWidget extends GeofieldDefaultWidget {
 
   use LeafletSettingsElementsTrait;
+
+  /**
+   * The (per request) static cache of the GeoJSON Overlays contents.
+   *
+   * Replaces drupal_static(), deprecated in drupal:11.5.0.
+   *
+   * @var array
+   */
+  protected static array $geoJsonOverlaysContentsCache = [];
 
   /**
    * The Base Maps definition list.
    *
    * @var array
    */
-  private $baseMaps;
+  protected $baseMaps;
 
   /**
    * The geoPhpWrapper service.
@@ -180,6 +190,9 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   A new instance of the plugin.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -204,6 +217,9 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default settings, keyed by setting name.
    */
   public static function defaultSettings() {
     $base_layers = self::getLeafletMaps();
@@ -281,6 +297,9 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form elements for the settings.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
 
@@ -478,6 +497,9 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The lines of the settings summary.
    */
   public function settingsSummary() {
     $summary = parent::settingsSummary();
@@ -496,6 +518,9 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form element for the field item.
    */
   public function formElement(
     FieldItemListInterface $items,
@@ -529,7 +554,7 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
     // Set the Leaflet Map style options.
     $leaflet_map_options = $this->getLeafletMaps();
     $leaflet_map_style = array_key_exists($map_settings['leaflet_map'], $leaflet_map_options) ? $map_settings['leaflet_map'] : $default_settings['map']["leaflet_map"];
-    $map = leaflet_map_get_info($leaflet_map_style);
+    $map = $this->leafletService->leafletMapGetInfo($leaflet_map_style);
 
     // Add a specific map id.
     $map['id'] = Html::getUniqueId("leaflet_map_widget_{$entity_type}_{$bundle}_{$entity_id}_{$field->getName()}");
@@ -568,11 +593,11 @@ class LeafletDefaultWidget extends GeofieldDefaultWidget {
     }
 
     // Get GeoJSON Overlays contents.
-    // Use the drupal static cache if present and no #ajax triggered form reload
-    // (by and with user input).
+    // Use the (per request) static cache if present and no #ajax triggered
+    // form reload (by and with user input).
     $cachePrefix = $this->getPluginId() . '_geojson_overlay_contents';
     $entity_info = $entity->getEntityTypeId() . '_' . $entity->id();
-    $page_cache = &drupal_static("$cachePrefix:$entity_info");
+    $page_cache = &static::$geoJsonOverlaysContentsCache["$cachePrefix:$entity_info"];
     if (empty($user_input) && is_array($page_cache)) {
       $geojson_overlays_contents = $page_cache;
     }

@@ -4,12 +4,16 @@ namespace Drupal\Tests\menu_link_attributes\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests menu_link_attributes_post_update_restore_container_attributes().
  *
  * @group menu_link_attributes
  */
+#[Group('menu_link_attributes')]
+#[RunTestsInSeparateProcesses]
 class RestoreContainerAttributesUpdateTest extends KernelTestBase {
 
   /**

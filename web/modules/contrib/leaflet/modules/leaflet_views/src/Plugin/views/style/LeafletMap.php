@@ -31,6 +31,7 @@ use Drupal\search_api\Datasource\DatasourceInterface;
 use Drupal\search_api\Entity\Index;
 use Drupal\search_api\Plugin\search_api\data_type\value\TextValue;
 use Drupal\search_api\Plugin\views\ResultRow as SearchApiResultRow;
+use Drupal\views\Attribute\ViewsStyle;
 use Drupal\views\Plugin\views\display\DisplayPluginBase;
 use Drupal\views\Plugin\views\PluginBase;
 use Drupal\views\Plugin\views\style\StylePluginBase;
@@ -45,15 +46,14 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * @ingroup views_style_plugins
  *
  * Attributes set below end up in the $this->definition[] array.
- *
- * @ViewsStyle(
- *   id = "leaflet_map",
- *   title = @Translation("Leaflet Map"),
- *   help = @Translation("Displays a View as a Leaflet map."),
- *   display_types = {"normal"},
- *   theme = "leaflet-map"
- * )
  */
+#[ViewsStyle(
+  id: 'leaflet_map',
+  title: new TranslatableMarkup('Leaflet Map'),
+  help: new TranslatableMarkup('Displays a View as a Leaflet map.'),
+  theme: 'leaflet-map',
+  display_types: ['normal'],
+)]
 class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterface {
 
   use LoggerChannelTrait;
@@ -175,6 +175,13 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
   protected $fieldTypeManager;
 
   /**
+   * Bubbleable metadata collected while rendering map popups and tooltips.
+   *
+   * @var array
+   */
+  protected array $popupBubbleableMetadata = [];
+
+  /**
    * Constructs a LeafletMap style instance.
    *
    * @param array $configuration
@@ -236,6 +243,9 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   A new instance of the plugin.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -257,6 +267,9 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default settings, keyed by setting name.
    */
   public static function defaultSettings() {
     return self::getDefaultSettings();
@@ -321,6 +334,9 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
 
   /**
    * {@inheritdoc}
+   *
+   * @return mixed
+   *   The value of the field for the given row.
    */
   public function getFieldValue($index, $field) {
     $values = NULL;
@@ -466,6 +482,9 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
 
   /**
    * {@inheritdoc}
+   *
+   * @return bool
+   *   TRUE if the style should be rendered even with no results.
    */
   public function evenEmpty() {
     // Render map even if there is no data.
@@ -512,10 +531,6 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
       'wrapper' => 'grouping-0-overlays_options-fieldset',
       'event' => 'change',
     ];
-
-    // Unset/remove the Grouping Field n.2.
-    // as we don't support it in Leaflet View style map, at the moment.
-    unset($form["grouping"][1]);
 
     // Overlay Options settings section.
     $form["grouping"][0]['overlays_options'] = [
@@ -857,6 +872,9 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A render array.
    */
   public function render() {
     $features_group = [];
@@ -864,14 +882,14 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
     $element = [];
 
     // Collect bubbleable metadata when doing early rendering.
-    $build_for_bubbleable_metadata = [];
+    $this->popupBubbleableMetadata = [];
 
     $default_settings = self::defaultSettings();
 
     // Set the Leaflet Map style options.
     $leaflet_map_options = $this->getLeafletMaps();
     $leaflet_map_style = array_key_exists($this->options['leaflet_map'], $leaflet_map_options) ? $this->options['leaflet_map'] : $default_settings["leaflet_map"];
-    $map = leaflet_map_get_info($leaflet_map_style);
+    $map = $this->leafletService->leafletMapGetInfo($leaflet_map_style);
 
     // Set Map additional map Settings.
     $this->setAdditionalMapOptions($map, $this->options);
@@ -918,7 +936,7 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
         ]);
       }
 
-      $element = $this->buildMapRenderArray($map, $view_results_groups, $features_group, $features_groups, $build_for_bubbleable_metadata);
+      $element = $this->buildMapRenderArray($map, $view_results_groups, $features_group, $features_groups, $this->popupBubbleableMetadata);
     }
 
     return $element;
@@ -1243,8 +1261,6 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
       $this->options['view_mode'] :
       $this->options['leaflet_popup']['view_mode'];
 
-    $build_for_bubbleable_metadata = [];
-
     switch ($popup_source) {
       case '#rendered_entity':
         $build = $this->entityManager->getViewBuilder($entity_type)
@@ -1254,7 +1270,7 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
           return $this->renderer->render($build);
         });
         if (!$render_context->isEmpty()) {
-          $render_context->update($build_for_bubbleable_metadata);
+          $render_context->update($this->popupBubbleableMetadata);
         }
         break;
 
@@ -1278,7 +1294,13 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
         // Normal rendering via view/row fields
         // (with labels options, formatters, classes, etc.).
         $render_row = $this->view->rowPlugin->render($result);
-        $popup_content = $this->renderer->renderInIsolation($render_row);
+        $render_context = new RenderContext();
+        $popup_content = $this->renderer->executeInRenderContext($render_context, function () use (&$render_row) {
+          return $this->renderer->render($render_row);
+        });
+        if (!$render_context->isEmpty()) {
+          $render_context->update($this->popupBubbleableMetadata);
+        }
         break;
 
       default:
@@ -1454,8 +1476,14 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
           // (with labels options, formatters, classes, etc.).
           $render_row = $this->view->rowPlugin->render($result);
 
-          // Render popup content, ensuring backward compatibility.
-          $feature['tooltip']['value'] = $this->renderer->renderInIsolation($render_row);
+          // Render tooltip content, collecting its bubbleable metadata.
+          $render_context = new RenderContext();
+          $feature['tooltip']['value'] = $this->renderer->executeInRenderContext($render_context, function () use (&$render_row) {
+            return $this->renderer->render($render_row);
+          });
+          if (!$render_context->isEmpty()) {
+            $render_context->update($this->popupBubbleableMetadata);
+          }
           break;
 
         default:
@@ -1686,6 +1714,9 @@ class LeafletMap extends StylePluginBase implements ContainerFactoryPluginInterf
 
   /**
    * Set default options.
+   *
+   * @return array
+   *   The options of the plugin, with their defaults.
    */
   protected function defineOptions() {
     $options = parent::defineOptions();

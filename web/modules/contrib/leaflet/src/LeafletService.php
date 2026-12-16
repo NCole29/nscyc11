@@ -100,6 +100,13 @@ class LeafletService {
   protected $iconSizes = [];
 
   /**
+   * The (per request) static cache of the Leaflet map definitions.
+   *
+   * @var array|null
+   */
+  protected ?array $mapInfo = NULL;
+
+  /**
    * Seconds to wait for the connection when an icon has to be requested.
    */
   const ICON_CONNECT_TIMEOUT = 1;
@@ -256,11 +263,9 @@ class LeafletService {
    *   The leaflet maps definition array.
    */
   public function leafletMapGetInfo($map = NULL) {
-    static $drupal_static_fast;
-    if (!isset($drupal_static_fast)) {
-      $drupal_static_fast['leaflet_map_info'] = &drupal_static(__FUNCTION__);
-    }
-    $map_info = &$drupal_static_fast['leaflet_map_info'];
+    // Static (per request) cache, as the service is instantiated only once.
+    // This replaces drupal_static(), deprecated in drupal:11.5.0.
+    $map_info = &$this->mapInfo;
 
     if (empty($map_info)) {
       if ($cached = $this->cache->get('leaflet_map_info')) {
@@ -319,13 +324,17 @@ class LeafletService {
   /**
    * Process the Geometry Collection.
    *
+   * The geoPHP classes are global classes that the itamair/geophp Composer
+   * class map does not list, so static analysis such as Upgrade Status cannot
+   * find them. The native type is therefore object.
+   *
    * @param \Geometry $geom
    *   The Geometry.
    *
    * @return array
    *   The return array.
    */
-  private function leafletProcessGeometry(\Geometry $geom) {
+  private function leafletProcessGeometry(object $geom) {
     $datum = ['type' => strtolower($geom->geometryType())];
 
     switch ($datum['type']) {

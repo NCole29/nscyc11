@@ -132,8 +132,10 @@ A **map definition** is a named PHP array that describes the tile layers, defaul
 Retrieve all available map definitions programmatically:
 
 ```php
-$maps = leaflet_map_get_info();         // all maps
-$map  = leaflet_map_get_info('openstreetmap'); // single map
+/** @var \Drupal\leaflet\LeafletService $leaflet */
+$leaflet = \Drupal::service('leaflet.service');
+$maps = $leaflet->leafletMapGetInfo();                // all maps
+$map  = $leaflet->leafletMapGetInfo('openstreetmap'); // single map
 ```
 
 ### Defining a custom map — `hook_leaflet_map_info()`
@@ -247,7 +249,7 @@ The central service is `leaflet.service` (`\Drupal\leaflet\LeafletService`).
 /** @var \Drupal\leaflet\LeafletService $leaflet */
 $leaflet = \Drupal::service('leaflet.service');
 
-$map      = leaflet_map_get_info('openstreetmap');
+$map      = $leaflet->leafletMapGetInfo('openstreetmap');
 $features = $leaflet->leafletProcessGeofield($geofield_value);
 $height   = '500px';
 

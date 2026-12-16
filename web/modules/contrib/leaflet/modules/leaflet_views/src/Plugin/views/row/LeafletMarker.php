@@ -11,7 +11,9 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\leaflet\LeafletService;
+use Drupal\views\Attribute\ViewsRow;
 use Drupal\views\Entity\Render\EntityTranslationRenderTrait;
 use Drupal\views\Plugin\views\display\DisplayPluginBase;
 use Drupal\views\Plugin\views\row\RowPluginBase;
@@ -22,15 +24,14 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin which formats a row as a leaflet marker.
- *
- * @ViewsRow(
- *   id = "leaflet_marker",
- *   title = @Translation("Leaflet Marker"),
- *   help = @Translation("Display the row as a leaflet marker."),
- *   display_types = {"leaflet"},
- *   no_ui = TRUE
- * )
  */
+#[ViewsRow(
+  id: 'leaflet_marker',
+  title: new TranslatableMarkup('Leaflet Marker'),
+  help: new TranslatableMarkup('Display the row as a leaflet marker.'),
+  display_types: ['leaflet'],
+  no_ui: TRUE,
+)]
 class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInterface {
   use EntityTranslationRenderTrait;
 
@@ -182,6 +183,9 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   A new instance of the plugin.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -311,6 +315,9 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
 
   /**
    * {@inheritdoc}
+   *
+   * @return array|false
+   *   The list of leaflet markers for the row, or FALSE if it has no geodata.
    */
   public function render($row) {
     /** @var \Drupal\views\ResultRow $row */
@@ -345,7 +352,7 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
     $popup_body = '';
     if ($this->options['description_field'] === '#rendered_entity' && is_object($row->_entity)) {
       $entity = $row->_entity;
-      $build = $this->getEntityManager()->getViewBuilder($entity->getEntityTypeId())->view($entity, $this->options['view_mode']);
+      $build = $this->getEntityTypeManager()->getViewBuilder($entity->getEntityTypeId())->view($entity, $this->options['view_mode']);
       // Render popup body,.
       $popup_body = $this->renderer->renderInIsolation($build);
     }
@@ -386,20 +393,46 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The entity type identifier.
    */
   public function getEntityTypeId() {
     return $this->entityType->id();
   }
 
   /**
-   * {@inheritdoc}
+   * Returns the entity type manager.
+   *
+   * Required by EntityTranslationRenderTrait::getEntityTranslationRenderer().
+   *
+   * @return \Drupal\Core\Entity\EntityTypeManagerInterface
+   *   The entity type manager.
    */
-  protected function getEntityManager() {
+  protected function getEntityTypeManager() {
     return $this->entityManager;
   }
 
   /**
+   * Returns the entity type manager.
+   *
+   * @return \Drupal\Core\Entity\EntityTypeManagerInterface
+   *   The entity type manager.
+   *
+   * @deprecated in leaflet:10.4.0 and is removed from leaflet:11.0.0. Use
+   *   ::getEntityTypeManager() instead.
+   *
+   * @see https://www.drupal.org/project/leaflet/issues/3599631
+   */
+  protected function getEntityManager() {
+    return $this->getEntityTypeManager();
+  }
+
+  /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Core\Language\LanguageManagerInterface
+   *   The language manager.
    */
   protected function getLanguageManager() {
     return $this->languageManager;
@@ -407,6 +440,9 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\views\ViewExecutable
+   *   The view object.
    */
   protected function getView() {
     return $this->view;
@@ -432,6 +468,9 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A list of error strings, if any.
    */
   public function validate() {
     $errors = parent::validate();
@@ -444,6 +483,9 @@ class LeafletMarker extends RowPluginBase implements ContainerFactoryPluginInter
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The options of the plugin, with their defaults.
    */
   protected function defineOptions() {
     $options = parent::defineOptions();

@@ -94,6 +94,12 @@
       return new Promise((resolve, reject) => {
         // Only proceed with AJAX if source matches item.uri
         if (source === item.uri) {
+          // Skip links that can't be GeoJSON (i.e. a plain website link),
+          // to avoid useless (and CORS failing) cross-origin requests.
+          if (!self.isGeoJsonUrl(source)) {
+            resolve();
+            return;
+          }
           $.getJSON(source)
             .done(function(geoJsonContent) {
               self.geoJson.features.push(geoJsonContent);
@@ -110,6 +116,31 @@
           resolve();
         }
       })
+    },
+
+    /**
+     * Check if a URL could point to GeoJSON content.
+     *
+     * Same-origin URLs (i.e. internal Views GeoJSON endpoints) are always
+     * accepted. External URLs are accepted only when their path ends with
+     * .json / .geojson, or when they request a json (_)format.
+     */
+    isGeoJsonUrl(uri) {
+      let url;
+      try {
+        url = new URL(uri, window.location.href);
+      }
+      catch (e) {
+        return false;
+      }
+      if (url.origin === window.location.origin) {
+        return true;
+      }
+      if (/\.(geo)?json$/i.test(url.pathname)) {
+        return true;
+      }
+      const format = url.searchParams.get('_format') || url.searchParams.get('format') || '';
+      return /json/i.test(format);
     },
 
     isJsonString(str) {

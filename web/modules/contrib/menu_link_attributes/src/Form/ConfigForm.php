@@ -133,6 +133,12 @@ class ConfigForm extends ConfigFormBase {
     }
     catch (InvalidDataTypeException $e) {
       $form_state->setErrorByName('config', $e->getMessage());
+      return;
+    }
+
+    if (!is_array($config) || !array_key_exists('attributes', $config) || !(is_array($config['attributes']) || $config['attributes'] === NULL)) {
+      $form_state->setErrorByName('config', $this->t('The configuration must contain an <code>attributes</code> mapping.'));
+      return;
     }
 
     if (!empty($config['attributes']) && is_array($config['attributes'])) {
@@ -164,9 +170,11 @@ class ConfigForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
+    // Only change the attributes, so other keys such as "langcode" and
+    // "_core" are kept.
     $config = $form_state->get('config');
     $this->config('menu_link_attributes.config')
-      ->setData($config)
+      ->set('attributes', $config['attributes'] ?? [])
       ->save();
     parent::submitForm($form, $form_state);
   }

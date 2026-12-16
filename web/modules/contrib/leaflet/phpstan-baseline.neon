@@ -1,224 +1,151 @@
 parameters:
 	ignoreErrors:
 		-
-			message: """
-				#^Call to deprecated method renderPlain\\(\\) of interface Drupal\\\\Core\\\\Render\\\\RendererInterface\\:
-				in drupal\\:10\\.3\\.0 and is removed from drupal\\:12\\.0\\.0\\. Use
-				  \\\\Drupal\\\\Core\\\\Render\\\\RendererInterface\\:\\:renderInIsolation\\(\\) instead\\.$#
-			"""
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/row/LeafletMarker.php
-
-		-
-			message: "#^Access to an undefined property Drupal\\\\leaflet_views\\\\Plugin\\\\views\\\\style\\\\LeafletMap\\:\\:\\$fieldDefinition\\.$#"
+			rawMessage: Access to property $_item on an unknown class Drupal\search_api\Plugin\views\ResultRow.
+			identifier: class.notFound
 			count: 2
 			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
 
 		-
-			message: "#^Access to property \\$_item on an unknown class Drupal\\\\search_api\\\\Plugin\\\\views\\\\ResultRow\\.$#"
+			rawMessage: 'Call to method getEntityTypeId() on an unknown class Drupal\search_api\Datasource\DatasourceInterface.'
+			identifier: class.notFound
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: 'Call to method getText() on an unknown class Drupal\search_api\Plugin\search_api\data_type\value\TextValue.'
+			identifier: class.notFound
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: 'Call to method providersPluginsTableList() on an unknown class Drupal\geocoder\ProviderPluginManager.'
+			identifier: class.notFound
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: 'Call to static method load() on an unknown class Drupal\search_api\Entity\Index.'
+			identifier: class.notFound
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: 'Cannot unset offset 1 on array{''#type'': ''details'', ''#title'': Drupal\Core\StringTranslation\TranslatableMarkup, 0: mixed}.'
+			identifier: unset.offset
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: Class Drupal\search_api\Datasource\DatasourceInterface not found.
+			identifier: class.notFound
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: Class Drupal\search_api\Plugin\search_api\data_type\value\TextValue not found.
+			identifier: class.notFound
+			count: 1
+			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+
+		-
+			rawMessage: Class Drupal\search_api\Plugin\views\ResultRow not found.
+			identifier: class.notFound
 			count: 2
 			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
 
 		-
-			message: """
-				#^Call to deprecated method renderPlain\\(\\) of interface Drupal\\\\Core\\\\Render\\\\RendererInterface\\:
-				in drupal\\:10\\.3\\.0 and is removed from drupal\\:12\\.0\\.0\\. Use
-				  \\\\Drupal\\\\Core\\\\Render\\\\RendererInterface\\:\\:renderInIsolation\\(\\) instead\\.$#
-			"""
+			rawMessage: Coalesce operator ?? is unnecessary because the left side is always set and the right side is null.
+			identifier: nullCoalesce.unnecessary
 			count: 1
 			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
 
 		-
-			message: "#^Call to method getEntityTypeId\\(\\) on an unknown class Drupal\\\\search_api\\\\Datasource\\\\DatasourceInterface\\.$#"
+			rawMessage: PHPDoc tag @var for variable $geocoder_provider contains unknown class Drupal\geocoder\ProviderPluginManager.
+			identifier: class.notFound
 			count: 1
 			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
 
 		-
-			message: "#^Call to method getText\\(\\) on an unknown class Drupal\\\\search_api\\\\Plugin\\\\search_api\\\\data_type\\\\value\\\\TextValue\\.$#"
+			rawMessage: 'Variable $features_groups in isset() always exists and is not nullable.'
+			identifier: isset.variable
 			count: 1
 			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
 
 		-
-			message: "#^Call to method providersPluginsTableList\\(\\) on an unknown class Drupal\\\\geocoder\\\\ProviderPluginManager\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Call to static method load\\(\\) on an unknown class Drupal\\\\search_api\\\\Entity\\\\Index\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Cannot unset offset 1 on array\\{\\#type\\: 'details', \\#title\\: Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup, 0\\: mixed\\}\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Class Drupal\\\\search_api\\\\Datasource\\\\DatasourceInterface not found\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Class Drupal\\\\search_api\\\\Plugin\\\\search_api\\\\data_type\\\\value\\\\TextValue not found\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Class Drupal\\\\search_api\\\\Plugin\\\\views\\\\ResultRow not found\\.$#"
-			count: 2
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^PHPDoc tag @var for variable \\$geocoder_provider contains unknown class Drupal\\\\geocoder\\\\ProviderPluginManager\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Variable \\$features_groups in isset\\(\\) always exists and is not nullable\\.$#"
-			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
-
-		-
-			message: "#^Variable \\$force_checkbox_selector might not be defined\\.$#"
+			rawMessage: Variable $force_checkbox_selector might not be defined.
+			identifier: variable.undefined
 			count: 4
 			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
 
 		-
-			message: "#^Variable \\$weight on left side of \\?\\? always exists and is not nullable\\.$#"
+			rawMessage: Variable $weight on left side of ?? always exists and is not nullable.
+			identifier: nullCoalesce.variable
 			count: 1
-			path: modules/leaflet_views/src/Plugin/views/style/LeafletMap.php
+			path: src/LeafletSettingsElementsTrait.php
 
 		-
-			message: "#^Call to method geometryType\\(\\) on an unknown class Geometry\\.$#"
-			count: 1
-			path: src/LeafletService.php
-
-		-
-			message: "#^Call to method getComponents\\(\\) on an unknown class GeometryCollection\\.$#"
-			count: 8
-			path: src/LeafletService.php
-
-		-
-			message: "#^Call to method getX\\(\\) on an unknown class Geometry\\.$#"
-			count: 3
-			path: src/LeafletService.php
-
-		-
-			message: "#^Call to method getY\\(\\) on an unknown class Geometry\\.$#"
-			count: 3
-			path: src/LeafletService.php
-
-		-
-			message: "#^PHPDoc tag @var for variable \\$component contains unknown class Geometry\\.$#"
-			count: 1
-			path: src/LeafletService.php
-
-		-
-			message: "#^PHPDoc tag @var for variable \\$component contains unknown class GeometryCollection\\.$#"
-			count: 1
-			path: src/LeafletService.php
-
-		-
-			message: "#^PHPDoc tag @var for variable \\$geom contains unknown class GeometryCollection\\.$#"
-			count: 7
-			path: src/LeafletService.php
-
-		-
-			message: "#^PHPDoc tag @var for variable \\$polygon contains unknown class GeometryCollection\\.$#"
-			count: 1
-			path: src/LeafletService.php
-
-		-
-			message: "#^PHPDoc tag @var for variable \\$subcomponent contains unknown class Geometry\\.$#"
-			count: 1
-			path: src/LeafletService.php
-
-		-
-			message: "#^PHPDoc tag @var with type GeometryCollection is not subtype of native type Geometry\\.$#"
-			count: 5
-			path: src/LeafletService.php
-
-		-
-			message: "#^Parameter \\$geom of method Drupal\\\\leaflet\\\\LeafletService\\:\\:leafletProcessGeometry\\(\\) has invalid type Geometry\\.$#"
-			count: 2
-			path: src/LeafletService.php
-
-		-
-			message: "#^Access to an undefined property Drupal\\\\leaflet\\\\Plugin\\\\Field\\\\FieldFormatter\\\\LeafletDefaultFormatter\\:\\:\\$entityType\\.$#"
+			rawMessage: 'Call to an undefined method Drupal\Core\TypedData\TranslatableInterface::bundle().'
+			identifier: method.notFound
 			count: 1
 			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
 
 		-
-			message: "#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\TranslatableInterface\\:\\:bundle\\(\\)\\.$#"
+			rawMessage: 'Call to an undefined method Drupal\Core\TypedData\TranslatableInterface::getEntityTypeId().'
+			identifier: method.notFound
 			count: 1
 			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
 
 		-
-			message: "#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\TranslatableInterface\\:\\:getEntityTypeId\\(\\)\\.$#"
+			rawMessage: 'Call to an undefined method Drupal\Core\TypedData\TranslatableInterface::id().'
+			identifier: method.notFound
 			count: 1
 			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
 
 		-
-			message: "#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\TranslatableInterface\\:\\:id\\(\\)\\.$#"
+			rawMessage: 'Call to method providersPluginsTableList() on an unknown class Drupal\geocoder\ProviderPluginManager.'
+			identifier: class.notFound
 			count: 1
 			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
 
 		-
-			message: "#^Call to method providersPluginsTableList\\(\\) on an unknown class Drupal\\\\geocoder\\\\ProviderPluginManager\\.$#"
+			rawMessage: PHPDoc tag @var for variable $geocoder_provider contains unknown class Drupal\geocoder\ProviderPluginManager.
+			identifier: class.notFound
 			count: 1
 			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
 
 		-
-			message: "#^PHPDoc tag @var for variable \\$geocoder_provider contains unknown class Drupal\\\\geocoder\\\\ProviderPluginManager\\.$#"
-			count: 1
-			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
-
-		-
-			message: "#^Variable \\$force_checkbox_selector_widget in isset\\(\\) always exists and is not nullable\\.$#"
-			count: 2
-			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
-
-		-
-			message: "#^Variable \\$weight on left side of \\?\\? always exists and is not nullable\\.$#"
-			count: 1
-			path: src/Plugin/Field/FieldFormatter/LeafletDefaultFormatter.php
-
-		-
-			message: "#^Access to an undefined property Drupal\\\\leaflet\\\\Plugin\\\\Field\\\\FieldWidget\\\\LeafletDefaultWidget\\:\\:\\$entityType\\.$#"
+			rawMessage: 'Call to method providersPluginsTableList() on an unknown class Drupal\geocoder\ProviderPluginManager.'
+			identifier: class.notFound
 			count: 1
 			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
 
 		-
-			message: "#^Call to method out\\(\\) on an unknown class Geometry\\.$#"
+			rawMessage: PHPDoc tag @param for parameter $user_input with type array|null is not subtype of native type array.
+			identifier: parameter.phpDocType
 			count: 1
 			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
 
 		-
-			message: "#^Call to method providersPluginsTableList\\(\\) on an unknown class Drupal\\\\geocoder\\\\ProviderPluginManager\\.$#"
+			rawMessage: PHPDoc tag @var for variable $geocoder_provider contains unknown class Drupal\geocoder\ProviderPluginManager.
+			identifier: class.notFound
 			count: 1
 			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
 
 		-
-			message: "#^PHPDoc tag @var for variable \\$geocoder_provider contains unknown class Drupal\\\\geocoder\\\\ProviderPluginManager\\.$#"
+			rawMessage: Variable $geojson_overlays_contents on left side of ?? always exists and is not nullable.
+			identifier: nullCoalesce.variable
 			count: 1
 			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
 
 		-
-			message: "#^PHPDoc tag @var for variable \\$geom contains unknown class Geometry\\.$#"
+			rawMessage: Variable $geom in PHPDoc tag @var does not exist.
+			identifier: varTag.variableNotFound
 			count: 1
 			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
 
 		-
-			message: "#^Variable \\$force_checkbox_selector_widget in isset\\(\\) always exists and is not nullable\\.$#"
-			count: 2
-			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
-
-		-
-			message: "#^Variable \\$geom in PHPDoc tag @var does not exist\\.$#"
-			count: 1
-			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php
-
-		-
-			message: "#^Variable \\$weight on left side of \\?\\? always exists and is not nullable\\.$#"
+			rawMessage: '\Drupal calls should be avoided in classes, use dependency injection instead'
+			identifier: globalDrupalDependencyInjection.useDependencyInjection
 			count: 1
 			path: src/Plugin/Field/FieldWidget/LeafletDefaultWidget.php

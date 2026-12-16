@@ -2,6 +2,7 @@
 
 namespace Drupal\leaflet\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Render\RenderContext;
@@ -19,18 +20,18 @@ use Drupal\Core\Utility\Token;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Utility\LinkGeneratorInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
  * Plugin implementation of the 'leaflet_default' formatter.
- *
- * @FieldFormatter(
- *   id = "leaflet_formatter_default",
- *   label = @Translation("Leaflet Map"),
- *   field_types = {
- *     "geofield"
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'leaflet_formatter_default',
+  label: new TranslatableMarkup('Leaflet Map'),
+  field_types: [
+    'geofield',
+  ],
+)]
 class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryPluginInterface {
 
   use LeafletSettingsElementsTrait;
@@ -40,7 +41,7 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
    *
    * @var array
    */
-  private $baseMaps;
+  protected $baseMaps;
 
   /**
    * The Default Settings.
@@ -149,6 +150,9 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   A new instance of the plugin.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -170,6 +174,9 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default settings, keyed by setting name.
    */
   public static function defaultSettings() {
     return self::getDefaultSettings() + parent::defaultSettings();
@@ -177,6 +184,9 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form elements for the settings.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
     $settings = $this->getSettings();
@@ -260,6 +270,9 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The lines of the settings summary.
    */
   public function settingsSummary() {
     $default_settings = self::defaultSettings();
@@ -315,7 +328,7 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
     $leaflet_map_style = array_key_exists($settings['leaflet_map'], $leaflet_map_options) ? $settings['leaflet_map'] : $default_settings["leaflet_map"];
 
     // Get the base Map info.
-    $map = leaflet_map_get_info($leaflet_map_style) ?? $default_settings['leaflet_map'];
+    $map = $this->leafletService->leafletMapGetInfo($leaflet_map_style) ?? $default_settings['leaflet_map'];
 
     // Add a specific map id.
     $map['id'] = Html::getUniqueId("leaflet_map_{$entity_type}_{$bundle}_{$entity_id}_{$field->getName()}");
@@ -336,7 +349,7 @@ class LeafletDefaultFormatter extends FormatterBase implements ContainerFactoryP
     $features = [];
     foreach ($items as $item) {
 
-      $points = $this->leafletService->leafletProcessGeofield($item->value);
+      $points = $this->leafletService->leafletProcessGeofield($item->get('value')->getValue());
       $feature = $points[0];
       $feature['entity_id'] = $entity_id;
 

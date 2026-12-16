@@ -18,4 +18,6 @@ leaflet-markercluster-drupal:
   js:
     leaflet_markercluster.drupal.js: {}
   dependencies:
+    - core/jquery
+    - core/drupal
     - leaflet/leaflet-drupal

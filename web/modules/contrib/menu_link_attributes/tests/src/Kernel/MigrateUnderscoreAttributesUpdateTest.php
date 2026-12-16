@@ -4,12 +4,16 @@ namespace Drupal\Tests\menu_link_attributes\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the migration of attribute names with underscores to hyphens.
  *
  * @group menu_link_attributes
  */
+#[Group('menu_link_attributes')]
+#[RunTestsInSeparateProcesses]
 class MigrateUnderscoreAttributesUpdateTest extends KernelTestBase {
 
   /**

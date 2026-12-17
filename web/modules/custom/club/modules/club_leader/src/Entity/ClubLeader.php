@@ -79,9 +79,8 @@ class ClubLeader extends ContentEntityBase implements ClubLeaderInterface {
     // Leader - entity reference field with autocomplete form.
     $fields['leader'] = BaseFieldDefinition::create('entity_reference')
       ->setLabel(t('Leader'))
-       ->setDescription(t("Enter name and select from list.<br>By default, selection is limited to persons with roles in addition to 'authenticated user'. To limit to specific roles (e.g., members) edit the <a href=':url'>Club eligible leaders</a> view.", [
-        ':url' => Url::fromRoute('entity.view.collection')->toString(),
-      ]))
+       ->setDescription(t("Enter name and select from list.<br>By default, selection is limited to persons with roles in addition to 'authenticated user'. 
+       To limit to specific roles (e.g., members) edit the Club eligible leaders view."))
       ->setSetting('target_type', 'user')
       ->setSetting('handler', 'views')
       ->setSetting('handler_settings', [

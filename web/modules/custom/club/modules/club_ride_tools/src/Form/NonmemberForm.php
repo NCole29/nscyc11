@@ -53,7 +53,7 @@ class NonmemberForm extends FormBase {
       $form['layout']['ride'] = [
         '#type' => 'entity_autocomplete',
         '#title' => $this->t('Ride name'),
-        '#description' => $this->t('Enter part of the ride name and select from list. Recurring rides appear first, alphabetically, followed by non-recurring rides.'),
+        '#description' => $this->t('Enter part of the ride name and select from list.'),
         '#target_type' => 'node',
         '#required' => TRUE,
         '#selection_handler' => 'views',
@@ -67,39 +67,18 @@ class NonmemberForm extends FormBase {
       ];
     }
     elseif ($this->currentUser->hasPermission('enter waivers own ride')) {
-      // Ride leaders use two fields because recurring dates join with
-      // recurring rides and filter by ride leader.
       $has_selector = TRUE;
-      $form['layout']['select_one'] = [
-        '#type' => 'markup',
-        '#markup' => '<p>' . $this->t('Select one ride. Separate fields are needed due to how recurring dates are stored.') . '</p>',
-      ];
       $form['layout']['ride'] = [
         '#type' => 'entity_autocomplete',
-        '#title' => $this->t('Non-recurring ride'),
+        '#title' => $this->t('Ride name'),
         '#description' => $this->t('Enter part of the ride name and select from list.'),
         '#target_type' => 'node',
-        '#required' => FALSE,
+        '#required' => TRUE,
         '#selection_handler' => 'views',
         '#selection_settings' => [
           'view' => [
             'view_name' => 'club_ride_dates',
-            'display_name' => 'own_past_rides',
-            'arguments' => [],
-          ],
-        ],
-      ];
-      $form['layout']['recur_ride'] = [
-        '#type' => 'entity_autocomplete',
-        '#title' => $this->t('Recurring ride'),
-        '#description' => $this->t('Enter part of the ride name and select from list.'),
-        '#target_type' => 'node',
-        '#required' => FALSE,
-        '#selection_handler' => 'views',
-        '#selection_settings' => [
-          'view' => [
-            'view_name' => 'club_ride_dates',
-            'display_name' => 'own_past_recurring',
+            'display_name' => 'all_past_leaders',
             'arguments' => [],
           ],
         ],
@@ -129,19 +108,6 @@ class NonmemberForm extends FormBase {
    */
   public function validateForm(array &$form, FormStateInterface $form_state) {
     parent::validateForm($form, $form_state);
-
-    // When both ride_leader fields are present, enforce selecting one only.
-    if (isset($form['layout']['ride']) && isset($form['layout']['recur_ride'])) {
-      $ride = $form_state->getValue('ride');
-      $recur_ride = $form_state->getValue('recur_ride');
-
-      if (empty($ride) && empty($recur_ride)) {
-        $form_state->setErrorByName('ride', $this->t('Select either a non-recurring ride or a recurring ride.'));
-      }
-      elseif (!empty($ride) && !empty($recur_ride)) {
-        $form_state->setErrorByName('recur_ride', $this->t('Select only one ride across the non-recurring and recurring fields.'));
-      }
-    }
   }
 
   /**
@@ -149,7 +115,7 @@ class NonmemberForm extends FormBase {
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $node_storage = $this->entityTypeManager->getStorage('node');
-    $nid = $form_state->getValue('ride') ?: $form_state->getValue('recur_ride');
+    $nid = $form_state->getValue('ride');
 
     if (empty($nid)) {
       $this->messenger()->addError($this->t('No ride was selected.'));

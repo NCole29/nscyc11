@@ -36,7 +36,7 @@ class RideCancellationForm extends FormBase {
   public function buildForm(array $form, FormStateInterface $form_state) {
     $form['instructions'] = [
       '#type' => 'markup',
-      '#markup' => '<h4>' . $this->t('Rides scheduled within the <u>next</u> two weeks may be cancelled.') . '</h4>'
+      '#markup' => '<h4>' . $this->t('Rides scheduled within the <u>next</u> week may be cancelled.') . '</h4>'
       . '<p>' . $this->t('<strong>** Cancelled **</strong> immediately appears on calendar displays. The cancellation notice (top of the home page) displays until 4 hours after the ride start, and no earlier than 4 days before the ride start.') . '</p>'
       . '<p>' . $this->t('To <strong>undo</strong> a cancellation, select the ride and uncheck the cancel box.') . '</p>',
     ];
@@ -49,39 +49,11 @@ class RideCancellationForm extends FormBase {
 
     if ($this->currentUser->hasPermission('cancel any ride')) {
       $has_selector = TRUE;
-      $form['layout']['ride'] = [
-        '#type' => 'entity_autocomplete',
-        '#title' => $this->t('Ride name'),
-        '#description' => $this->t('Enter part of the ride name and select from list.'),
-        '#target_type' => 'node',
-        '#required' => TRUE,
-        '#selection_handler' => 'views',
-        '#selection_settings' => [
-          'view' => [
-            'view_name' => 'club_ride_dates',
-            'display_name' => 'all_next_rides',
-            'arguments' => [],
-          ],
-        ],
-      ];
+      $display = 'all_next_rides';
     }
     elseif ($this->currentUser->hasPermission('cancel own ride')) {
       $has_selector = TRUE;
-      $form['layout']['ride'] = [
-        '#type' => 'entity_autocomplete',
-        '#title' => $this->t('Ride name'),
-        '#description' => $this->t('Enter part of the ride name and select from list.'),
-        '#target_type' => 'node',
-        '#required' => TRUE,
-        '#selection_handler' => 'views',
-        '#selection_settings' => [
-          'view' => [
-            'view_name' => 'club_ride_dates',
-            'display_name' => 'all_next_leaders',
-            'arguments' => [],
-          ],
-        ],
-      ];
+      $display = 'all_next_leaders';
     }
 
     if (!$has_selector) {
@@ -92,12 +64,26 @@ class RideCancellationForm extends FormBase {
       return $form;
     }
 
+    $form['layout']['ride'] = [
+      '#type' => 'entity_autocomplete',
+      '#title' => $this->t('Ride name'),
+      '#description' => $this->t('Enter part of the ride name and select from list.'),
+      '#target_type' => 'node',
+      '#required' => TRUE,
+      '#selection_handler' => 'views',
+      '#selection_settings' => [
+        'view' => [
+          'view_name' => 'club_ride_dates',
+          'display_name' => $display,
+          'arguments' => [],
+        ],
+      ],
+    ];
     $form['layout']['cancel'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Cancel'),
       '#default_value' => 1,
     ];
-
     $form['actions']['#type'] = 'actions';
     $form['actions']['submit'] = [
       '#type' => 'submit',

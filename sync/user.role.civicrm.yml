@@ -10,15 +10,19 @@ dependencies:
     - workflows.workflow.editorial
   module:
     - civicrm
+    - club_ride_tools
     - comment
     - content_moderation
     - contextual
     - file
     - file_delete
+    - media
     - node
     - quick_node_clone
     - scheduler
+    - shortcut
     - system
+    - toolbar
 _core:
   default_config_hash: AU6dwrPfeFfnexgy42Cxb7DcSM_MOSnq_usp2-r_AMg
 id: civicrm
@@ -26,6 +30,7 @@ label: 'Membership Coordinator'
 weight: -5
 is_admin: false
 permissions:
+  - 'access CiviCRM'
   - 'access CiviContribute'
   - 'access CiviEvent'
   - 'access CiviMail'
@@ -38,11 +43,14 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access deleted contacts'
+  - 'access files overview'
+  - 'access media overview'
+  - 'access shortcuts'
+  - 'access toolbar'
   - 'access user profiles'
   - 'add contact notes'
   - 'add contacts'
   - 'administer Reports'
-  - 'administer Tagsets'
   - 'administer dedupe rules'
   - 'administer users'
   - 'change own username'
@@ -60,7 +68,6 @@ permissions:
   - 'delete in CiviMember'
   - 'delete own announcement content'
   - 'delete own files'
-  - 'delete own page content'
   - 'edit all contacts'
   - 'edit all events'
   - 'edit any announcement content'
@@ -72,12 +79,14 @@ permissions:
   - 'edit inbound email basic information and content'
   - 'edit memberships'
   - 'edit message templates'
+  - 'edit own announcement content'
   - 'edit system workflow message templates'
   - 'edit user-driven message templates'
+  - 'enter waivers any ride'
   - 'manage event profiles'
-  - 'manage tags'
   - 'merge duplicate contacts'
   - 'post comments'
+  - 'revert announcement revisions'
   - 'save Report Criteria'
   - 'schedule publishing of nodes'
   - 'skip comment approval'
@@ -89,7 +98,6 @@ permissions:
   - 'view announcement revisions'
   - 'view latest version'
   - 'view own unpublished content'
-  - 'view page revisions'
   - 'view public CiviMail content'
   - 'view scheduled content'
   - 'view the administration theme'

@@ -41,6 +41,7 @@ dependencies:
     - smart_date_recur
     - system
     - taxonomy
+    - toolbar
     - view_unpublished
     - webform
     - webform_templates
@@ -69,6 +70,7 @@ permissions:
   - 'access media overview'
   - 'access shortcuts'
   - 'access taxonomy overview'
+  - 'access toolbar'
   - 'access user profiles'
   - 'access webform overview'
   - 'add club_leader entity'
@@ -76,7 +78,6 @@ permissions:
   - 'add contact notes'
   - 'add contacts'
   - 'administer Reports'
-  - 'administer Tagsets'
   - 'administer dedupe rules'
   - 'administer main menu items'
   - 'administer nodes'

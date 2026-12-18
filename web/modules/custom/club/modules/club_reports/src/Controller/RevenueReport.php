@@ -1,170 +1,171 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\club_reports\Controller;
 
 use Drupal\Core\Database\Connection;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
-use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Provides a page with revenue for memberships and events by year
- *
+ * Provides a page with revenue for memberships and events by year.
  */
-class RevenueReport implements ContainerInjectionInterface {
+final class RevenueReport implements ContainerInjectionInterface {
+
+  use StringTranslationTrait;
+
+  private const CONTRIBUTION_STATUS_COMPLETED = 1;
+
+  public function __construct(
+    private readonly Connection $database,
+  ) {}
 
   /**
-   * The database connection.
-   *
-   * @var \Drupal\Core\Database\Connection
+   * {@inheritdoc}
    */
-  protected $database;
-
-  /**
-   * The renderer service.
-   *
-   * @var \Drupal\Core\Render\RendererInterface
-   */
-  protected $renderer;
-
-  public function __construct(Connection $database, RendererInterface $renderer) {
-    $this->database = $database;
-    $this->renderer = $renderer;
-  }
-  
-  public static function create(ContainerInterface $container) {
-    return new static(
+  public static function create(ContainerInterface $container): self {
+    return new self(
       $container->get('database'),
-      $container->get('renderer')
     );
   }
 
-  public function getRevenue() {
+  /**
+   * Builds the revenue report render array.
+   */
+  public function getRevenue(): array {
+    // Aggregate revenue by year and financial type (excluding current year).
+    $current_year = (int) date('Y');
+    $rows_raw = $this->database->query(
+      'SELECT YEAR(receive_date) AS year,
+              financial_type_id AS type,
+              SUM(total_amount) AS total,
+              SUM(net_amount) AS net,
+              SUM(fee_amount) AS fees
+       FROM {civicrm_contribution}
+       WHERE contribution_status_id = :cstatus
+         AND is_test = :test
+         AND YEAR(receive_date) <= :max_year
+       GROUP BY YEAR(receive_date), financial_type_id
+       ORDER BY year DESC, type ASC',
+      [
+        ':cstatus' => self::CONTRIBUTION_STATUS_COMPLETED,
+        ':test' => 0,
+        ':max_year' => $current_year,
+      ]
+    )->fetchAll();
 
-    // Aggregate revenue by year and financial type (event, membership, other)
-    // Sort by descending year so that the table displays descendign years.
-    $all = $this->database->query("SELECT year(receive_date) as year, financial_type_id as type,
-        SUM(total_amount) as total, SUM(net_amount) as net, SUM(fee_amount) as fees
-      FROM {civicrm_contribution}
-      WHERE contribution_status_id = :cstatus and is_test = :test
-      GROUP BY year, type
-      ORDER BY year DESC",
-      [':cstatus' => 1, 
-       ':test' => 0,
-      ])
-     ->fetchALL();
+    // Load financial type labels. 
+    $type_records = $this->database->query(
+      'SELECT id AS type, name FROM {civicrm_financial_type} ORDER BY id ASC'
+    )->fetchAll();
 
-     // Get financial type labels.
-     $type_names = $this->database->query("SELECT id as type, name
-      FROM `civicrm_financial_type`
-      ORDER BY type")
-      ->fetchALL();
+    $type_labels = [];
+    foreach ($type_records as $record) {
+      $type_labels[(int) $record->type] = (string) $record->name;
+    }
 
-    if ($all) {
-      // Convert array of objects to array of arrays
-      $result = json_decode(json_encode($all), true);
-      $typeNames = json_decode(json_encode($type_names),true);
+    // Pivot into $matrix[$year][$type] and collect unique years/types.
+    $matrix = [];
+    $years = [];
+    $types = [];
 
-      // Return values from the 'type' column to use as array key.
-      $typeLabel = array_column($typeNames, null, 'type');
+    foreach ($rows_raw as $row) {
+      $year = (int) $row->year;
+      $type = (int) $row->type;
 
-     // Fill array of unique years and types.
-      $years = [];
-      $types = [];
+      $years[$year] = $year;
+      $types[$type] = $type;
 
-      foreach($result as $key => $value){
-        $years[] = $value['year'];
-        $types[] = $value['type'];
+      $matrix[$year][$type] = [
+        'total' => (float) ($row->total ?? 0),
+        'net' => (float) ($row->net ?? 0),
+        'fees' => (float) ($row->fees ?? 0),
+      ];
+    }
+
+    krsort($years);
+    ksort($types);
+
+    // Build header with blank cell above Year + 3 colspan columns per financial type.
+    $header = [];
+    $header[] = null;
+    foreach ($types as $type) {
+      $label = $type_labels[$type] ?? $this->t('Type @id', ['@id' => $type]);
+      $header[] = [
+        'data' => $label,
+        'colspan' => 3,
+      ];
+    }
+
+    // Subheader row for Total / Net / Fees under each type.
+    $rows = [];
+    if ($years !== [] && $types !== []) {
+      $subheader = [];
+      $subheader[] = $this->t('Year'); 
+      foreach ($types as $type) {
+        $subheader[] = $this->t('Total');
+        $subheader[] = $this->t('Net');
+        $subheader[] = $this->t('Fees');
       }
+      $rows[] = [
+        'data' => $subheader,
+        'class' => ['revenue-subheaders'],
+      ];
 
-      // Use 'array_values' to reset keys after keeping unique values
-      $years = array_values(array_unique($years));
-      $types = array_values(array_unique($types));
-
-      // Fill arrays to display years as rows and 3 columns for each revenue TYPE (Total, Net, Fees).
-
-      // First header has YEAR and revenue type name.
-      $header[-1] = 'Year';
-      $i = 0; $j = 1;
-      
-        while($i < count($types)) {
-          $type = $types[$i];
-          $header[$i] = 
-            [
-              'data' => $typeLabel[$type]['name'],
-              'colspan' => 3,
-            ];
-          $i++;
+      foreach ($years as $year) {
+        $row_cells = [
+          ['data' => (string) $year, 'header' => TRUE],
+        ];
+        foreach ($types as $type) {
+          $metrics = $matrix[$year][$type] ?? ['total' => 0.0, 'net' => 0.0, 'fees' => 0.0];
+          $row_cells[] = number_format($metrics['total'], 2);
+          $row_cells[] = number_format($metrics['net'], 2);
+          $row_cells[] = number_format($metrics['fees'], 2);
         }
-
-      // Subheaders.
-      $data = [];
-      $data[''][0] = '';
-      $i = 0; $j = 1;
-
-        while($i < count($types)) {
-          $data[''][$j] = 'Total';
-          $data[''][$j+1] = 'Net';
-          $data[''][$j+2] = 'Fees';
-          $i++;
-          $j = $j + 3;
-        }
-
-      // Fill rows with data. Data are sorted by descending year.
-      $year = date("Y") - 1; // current year is not included in table
-
-      foreach($result as $item) {
-
-        if ($item['year'] < $year) {
-          $year = $item['year'];
-        }
-
-        if ($item['year'] == $year and $item['type'] == $types[0]) {
-          $j = 1;
-          $type = $item['type'];
-          $data[$year][0] = $year;
-          $data[$year][$j] = number_format($item['total'],2);
-          $data[$year][$j+1] = number_format($item['net'],2);
-          $data[$year][$j+2] = number_format($item['fees'],2);
-        }
-
-        elseif ($item['year'] == $year and $item['type'] != $type) {
-          $j = $j + 3;
-          $type = $item['type'];
-          $data[$year][$j] = number_format($item['total'],2);
-          $data[$year][$j+1] = number_format($item['net'],2);
-          $data[$year][$j+2] = number_format($item['fees'],2);
+        $rows[] = $row_cells;
       }
     }
 
-    // Build table.
-    $title = "<h3'>Revenue by Year and Source</h3>";
-    $footer = t("<p class='footer'>Table sums all completed contributions. Results may differ from CiviCRM contribution reports which exclude contributions from contacts that have been deleted.
-    </p><small>Note: This report is not created by Views. Table is produced by club_reports/src/Controller/RevenueReport.php.</small><p><hr></p>");
-
-    $build['table'] = [
-      '#type' => 'table',
-      '#header' => $header,
-      '#rows' => $data,
-      '#empty' => t('No content has been found.'),
-      '#attributes' => array (
-        'class' => ['w3-table-all revenue-table number-table w3-medium'],
-      ),
-      '#cache' => array (
-        'max-age' => 0,
-      ),
-    ];
-
-    $tableHTML = $this->renderer->renderInIsolation($build);
     return [
-      '#type' => '#markup',
-      '#markup' => $title . $tableHTML . $footer,
       '#attached' => [
         'library' => [
-		     'nsctheme/club-tables',
+          'nsctheme/club-tables',
         ],
-      ]
+      ],
+      '#cache' => [
+        'max-age' => 0,
+      ],
+      'title' => [
+        '#type' => 'html_tag',
+        '#tag' => 'h3',
+        '#value' => $this->t('Revenue by Year and Source'),
+      ],
+      'table' => [
+        '#type' => 'table',
+        '#header' => $header,
+        '#rows' => $rows,
+        '#empty' => $this->t('No content has been found.'),
+        '#attributes' => [
+          'class' => ['w3-table-all', 'revenue-table', 'number-table', 'w3-medium'],
+        ],
+      ],
+      'footer' => [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['footer']],
+        'summary' => [
+          '#type' => 'html_tag',
+          '#tag' => 'p',
+          '#value' => $this->t('This table totals all completed contributions. Results may differ from CiviCRM contribution reports, which exclude contributions from deleted contacts.'),
+        ],
+        'note' => [
+          '#type' => 'html_tag',
+          '#tag' => 'small',
+          '#value' => $this->t('Note: This report is produced by club_reports/src/Controller/RevenueReport.php.'),
+        ],
+      ],
     ];
   }
-}
+
 }

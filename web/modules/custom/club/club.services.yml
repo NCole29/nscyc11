@@ -18,10 +18,6 @@ services:
     arguments: ['@entity_type.manager']
   Drupal\club\Service\RenameImages: '@club.renameImages'
 
-  club.mysql_view_repository:
-    class: Drupal\club\Repository\MySqlViewRepository
-    arguments: ['@database']
-
   club.webformSubmissionAccess:
     class: Drupal\club\Access\WebformSubmissionAccess
     arguments: ['@entity_type.manager']

@@ -7,6 +7,9 @@ dependencies:
     - field.storage.club_leader.field_start_date
     - field.storage.taxonomy_term.field_position_category
     - taxonomy.vocabulary.positions
+    - user.role.administrator
+    - user.role.board
+    - user.role.site_admin
   module:
     - club
     - club_leader
@@ -1911,6 +1914,13 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
+      access:
+        type: role
+        options:
+          role:
+            administrator: administrator
+            site_admin: site_admin
+            board: board
       sorts:
         year:
           id: year
@@ -2081,6 +2091,7 @@ display:
         groups:
           1: AND
       defaults:
+        access: false
         title: false
         css_class: false
         pager: false
@@ -2121,6 +2132,7 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - user.roles
       tags:
         - 'config:field.storage.club_leader.field_end_date'
         - 'config:field.storage.club_leader.field_start_date'

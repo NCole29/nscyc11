@@ -3,12 +3,12 @@
 namespace Drupal\club_ride_tools\Form;
 
 use Drupal\Core\DependencyInjection\AutowireTrait;
-use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Url;
+
 
 /**
  * Form for selecting a past ride to enter non-member waivers.
@@ -50,39 +50,11 @@ class NonmemberForm extends FormBase {
 
     if ($this->currentUser->hasPermission('enter waivers any ride')) {
       $has_selector = TRUE;
-      $form['layout']['ride'] = [
-        '#type' => 'entity_autocomplete',
-        '#title' => $this->t('Ride name'),
-        '#description' => $this->t('Enter part of the ride name and select from list.'),
-        '#target_type' => 'node',
-        '#required' => TRUE,
-        '#selection_handler' => 'views',
-        '#selection_settings' => [
-          'view' => [
-            'view_name' => 'club_ride_dates',
-            'display_name' => 'all_past_rides',
-            'arguments' => [],
-          ],
-        ],
-      ];
+      $display = 'all_past_rides';
     }
     elseif ($this->currentUser->hasPermission('enter waivers own ride')) {
       $has_selector = TRUE;
-      $form['layout']['ride'] = [
-        '#type' => 'entity_autocomplete',
-        '#title' => $this->t('Ride name'),
-        '#description' => $this->t('Enter part of the ride name and select from list.'),
-        '#target_type' => 'node',
-        '#required' => TRUE,
-        '#selection_handler' => 'views',
-        '#selection_settings' => [
-          'view' => [
-            'view_name' => 'club_ride_dates',
-            'display_name' => 'all_past_leaders',
-            'arguments' => [],
-          ],
-        ],
-      ];
+      $display = 'all_past_leaders';
     }
 
     if (!$has_selector) {
@@ -93,6 +65,21 @@ class NonmemberForm extends FormBase {
       return $form;
     }
 
+    $form['layout']['ride'] = [
+      '#type' => 'entity_autocomplete',
+      '#title' => $this->t('Ride name'),
+      '#description' => $this->t('Enter part of the ride name and select from list.'),
+      '#target_type' => 'node',
+      '#required' => TRUE,
+      '#selection_handler' => 'views',
+      '#selection_settings' => [
+        'view' => [
+          'view_name' => 'club_ride_dates',
+          'display_name' => $display,
+          'arguments' => [],
+        ],
+      ],
+    ];
     $form['actions']['#type'] = 'actions';
     $form['actions']['submit'] = [
       '#type' => 'submit',
@@ -123,7 +110,7 @@ class NonmemberForm extends FormBase {
     }
 
     /** @var \Drupal\node\NodeInterface|null $node */
-    $node = $this->entityTypeManager->getStorage('node')->load($nid);
+    $node = $node_storage->load($nid);
     if (!$node) {
       $this->messenger()->addError($this->t('The selected ride could not be loaded.'));
       return;

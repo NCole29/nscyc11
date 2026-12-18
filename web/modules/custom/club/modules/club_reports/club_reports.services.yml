@@ -1,4 +1,7 @@
 services:
+  logger.channel.club_reports:
+    parent: logger.channel_base
+    arguments: ['club_reports']
   club_reports.annual_stats:
     class: Drupal\club_reports\Controller\AnnualStatistics
-    arguments: ['@database','entity_type.manager','logger.factory']
+    arguments: ['@database','@entity_type.manager','@logger.channel.club_reports','@request_stack']

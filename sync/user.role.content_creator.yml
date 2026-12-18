@@ -28,6 +28,7 @@ dependencies:
     - shortcut
     - system
     - taxonomy
+    - toolbar
     - view_unpublished
     - webform_node
 id: content_creator
@@ -43,6 +44,7 @@ permissions:
   - 'access media overview'
   - 'access shortcuts'
   - 'access taxonomy overview'
+  - 'access toolbar'
   - 'clone announcement content'
   - 'clone event content'
   - 'clone faqs content'

@@ -23,17 +23,28 @@ Default table style is solo-table and rows are not shaded.
   background-color: #ededed !important;
 }
 
-/* revenue table has two header rows */
+/* Revenue table has two header rows */
 .revenue-table tr:first-child {
   background-color: #ededed !important;
   font-weight: bold;
+}
+.revenue-table th:nth-child(n+2) {
+  border-right: 1px solid gray;
+}
+.revenue-table td:nth-child(4),
+.revenue-table td:nth-child(7),
+.revenue-table td:nth-child(10) {
+  border-right: 1px solid gray;
 }
 
 .number-table {
   width: auto;
 }
 /* Align the 2nd column and all following columns */
-.number-table th:nth-child(n+2), 
+.number-table th:nth-child(n+2) {
+  text-align: center;
+}
+
 .number-table td:nth-child(n+2) {
   text-align: right;
 }

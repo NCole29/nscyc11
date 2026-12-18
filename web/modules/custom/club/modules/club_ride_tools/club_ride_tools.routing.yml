@@ -17,7 +17,7 @@ club_ride_tools.cancel_ride:
     _form: '\Drupal\club_ride_tools\Form\RideCancellationForm'
     _title: 'Cancel ride'
   requirements:
-    _permission: 'create ride content'
+    _permission: cancel any ride+cancel own ride
     _access: 'TRUE'
 
 club_ride_tools.nonmember_form:
@@ -26,7 +26,7 @@ club_ride_tools.nonmember_form:
     _form: '\Drupal\club_ride_tools\Form\NonmemberForm'
     _title: 'Select a ride to enter nonmembers from waiver form'
   requirements:
-    _permission: 'create ride content'
+    _permission: enter waivers any ride+enter waivers own ride
     _access: 'TRUE'    
 
 #------------------------------------------

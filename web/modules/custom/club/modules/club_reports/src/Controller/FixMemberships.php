@@ -1,58 +1,44 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\club_reports\Controller;
 
 use Drupal\Core\Database\Connection;
+use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
-class FixMemberships {
-	
+final class FixMemberships implements ContainerInjectionInterface {
+
+	use StringTranslationTrait;
+
+  public function __construct(
+    private readonly Connection $database,
+  ) {}
+
 	/**
-	 * The database connection.
-	 *
-	 * @var \Drupal\Core\Database\Connection
-	 */
-	protected $connection;
-	
-	public function __construct(Connection $connection) {
-      $this->connection = $connection;
-    }
- 
-  public static function create(ContainerInterface $container) {
-    return new static(
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container): self {
+    return new self(
       $container->get('database'),
     );
-   }
-    
+  }
     
 	/**
-	 * Get count of membership payment records.
-	 */
-	public static function getCounts($when) {
-		$memberships = $this->connection->query("SELECT COUNT(id) as num_Memberships FROM {civicrm_membership} ")
-		->fetchALL();
-
-		$payments = $this->connection->query("SELECT COUNT(id) as num_Payments FROM {civicrm_membership_payment} ")
-		->fetchALL();
-
-		$memberships = json_decode(json_encode($memberships), true);
-		$payments    = json_decode(json_encode($payments), true);
-
-		echo "<h3>#Records at $when: </h3>" .
-		"<ul><li>civicrm_memberships: " . $memberships[0]['num_Memberships'] . '</li>' .
-		    "<li>civicrm_membership_payments: " . $payments[0]['num_Payments'] . '</li></ul>';
-	}
-
-	/**
-	 * Find contacts with multiple memberships in civicrm_membership table.
+	 * Identify contacts with multiple memberships in civicrm_membership table.
 	 * Combine memberships by assigning all contributions to the CURRENT or most recent membership.
 	 * Then delete memberships with no contributions.
 	 * Number of payment records are unchanged because we just move them.
 	 */
-	public static function mergeMemberships() {
+	public function mergeMemberships(): array {
+		$build = [];
+		$build['start_counts'] = $this->getCounts('START'); 
+
 		$print = 0; // 1 = TESTING - print and do not update database
 
-		// CiviCRM custom tables differ by installation - Must set them.
+		// CiviCRM custom tables differ by installation.
 		// nsc.ddev.site:   TABLE = civicrm_value_contacts_8   COLUMN = fixed_multiple_membership_record_12
 		// dev.nscyc, nscyc TABLE = civicrm_value_contacts_6   COLUMN = fixed_multiple_membership_record_8
 		if (\Drupal::request()->getHost() == 'nsc.ddev.site') {
@@ -63,24 +49,28 @@ class FixMemberships {
 			$customColumn = 8;
 		}
 
-		fixmemberships::getCounts('START'); // Print starting record count.
-
-		// Get list of contacts with multiple membership records and convert object to array.
-		$contact_list = $this->connection->query("SELECT contact_id FROM {civicrm_membership} GROUP BY contact_id HAVING COUNT(contact_id) > 1")
-		->fetchALL();
+		// Fetch contacts with multiple membership records and convert object to array.
+		$contact_list = $this->database->query(
+			'SELECT contact_id FROM {civicrm_membership} GROUP BY contact_id HAVING COUNT(contact_id) > 1'
+		)->fetchAll();
 		$contacts = json_decode(json_encode($contact_list), true);
 
-		$counter = 0; // # Contacts fixed
+		$counter = 0; // Initialize the number of contacts fixed.
 		$now = strtotime(date("Y-m-d")); // Needed for end-date adjustment when there are multiple current memberships
 
 		// For each contact with two membership records, retrieve and process membership records.
 		foreach ($contacts as $contact) {
 			$counter++;
 			$contact_id = reset($contact); // Convert to string.
+			$current = null;
+			$first_join_date = null;
 
 			// Retrieve membership records and convert object to array.
-			$member_obj = $this->connection->query("SELECT id, contact_id, join_date, start_date, end_date, status_id FROM {civicrm_membership} WHERE contact_id = :contact", [':contact' => $contact_id, ])
-			->fetchAll();
+			$member_obj = $this->database->query(
+				'SELECT id, contact_id, join_date, start_date, end_date, status_id 
+				  FROM {civicrm_membership} 
+					WHERE contact_id = :contact', [':contact' => $contact_id, ]
+				)->fetchAll();
 			$memberships = json_decode(json_encode($member_obj), true);
 
 			// Remove null values and transpose array columns (removing NULL from array does not change array key).
@@ -94,7 +84,7 @@ class FixMemberships {
 			$last_end_date = array_search(max($end_dates), $end_dates);
 
 			// Keep first join_date (need IF because dates may be NULL)
-			if ( count($join_dates) > 0)  {
+			if (count($join_dates) > 0)  {
 				$first_join_date = min($join_dates);
 			}
 
@@ -104,13 +94,12 @@ class FixMemberships {
 			$days_to_end = 0;
 			$new_enddate = '';
 
-			if ( count($status_ids) > 0)  {
+			if (count($status_ids) > 0)  {
 				foreach ($status_ids as $key => $status) {
 					if ($status == '1' | $status == '2') {
 						$num_active++;
 						$current = $key; // Keeps the last one 
 						$days_left = strtotime($end_dates[$key]) - $now;
-
 						$days_to_end = $days_to_end + $days_left;
 					}
 				}
@@ -123,7 +112,7 @@ class FixMemberships {
 
 			// Get array KEY for membership that we keep.
 			// PHP treats zero like empty; since array keys start with zero, check if value is integer.
-			if ($current) {
+			if ($current !== null) {
 				$key = $current;
 			} else if (is_int($last_end_date)) {
 				$key = $last_end_date;
@@ -141,42 +130,39 @@ class FixMemberships {
 				echo 'Number active: ' . $num_active . '<br>New end date: ' . $new_enddate ; 
 
 				// Retrieve membership to keep.
-				$keep_obj = $this->connection->query("SELECT id, contact_id, join_date, start_date, end_date, status_id FROM {civicrm_membership} WHERE id = :mem_id", [':mem_id' => $keep_id, ])
+				$keep_obj = $this->database->query("SELECT id, contact_id, join_date, start_date, end_date, status_id FROM {civicrm_membership} WHERE id = :mem_id", [':mem_id' => $keep_id, ])
 				->fetchAll();
 				$keep = json_decode(json_encode($keep_obj), true);
 
 				echo '<br><br>KEEP THIS ONE'; 
-				!kint($keep);
 			}
 			// ******************  End Print *******************************
 
 			// ******************  UPDATE DATABASE *******************************
 			if ($print == 0) {
 				// Replace join date on KEPT membership record.
-				$this->connection->update('civicrm_membership')
+				$this->database->update('civicrm_membership')
 					->condition('id', $keep_id)
 					->fields(['join_date' => $first_join_date ])
 					->execute();
 
 				// Associate all contributions (member dues) with the membership record that we keep.
 				foreach ($membership_ids as $member_id) {
-					$this->connection->update('civicrm_membership_payment')
+					$this->database->update('civicrm_membership_payment')
 					->condition('membership_id', $member_id)
 					->fields(['membership_id' => $keep_id ])
 					->execute();
 				}
 
 				// Delete old membership record 
-				$this->connection->delete('civicrm_membership')
+				$this->database->delete('civicrm_membership')
 					->condition('contact_id', $contact_id, '=')
 					->condition('id', $keep_id, '!=')
 					->execute();
 
-
 				// If new end date, replace end date and flag
 				if($days_to_end > 0) {
-
-					$this->connection->update('civicrm_membership')
+					$this->database->update('civicrm_membership')
 						->condition('id', $keep_id)
 						->fields(['end_date' => $new_enddate ])
 						->execute();
@@ -184,20 +170,23 @@ class FixMemberships {
 					// Add a FLAG in custom table to indicate Membership end-date fix
 					// If contact is not in the custom table -> INSERT, else UPDATE.
 					$table = "civicrm_value_contacts_" . $customTable;
-					$column = "'fixed_multiple_membership_record_" . $customColumn . "'";
+					$column = "fixed_multiple_membership_record_" . $customColumn;
 							
-					$custom_table_obj = $this->connection->query("SELECT * FROM {$table} WHERE entity_id = :contact", [':contact' => $contact_id, ])
-							->fetchAll();
-					$custom_table = json_decode(json_encode($custom_table_obj), true);
+					$exists = (bool) $this->database->select($table, 't')
+						->fields('t', ['entity_id']) // or entity_id if no id column
+						->condition('entity_id', $contact_id)
+						->range(0, 1)
+						->execute()
+						->fetchField();
 
-					if (empty($custom_table)) {
-						$this->connection->insert($table)
+	  			if (empty($exists)) {
+						$this->database->insert($table)
 							->fields([
-							'entity_id'=> $contact_id,
-							$column => 1,
-						])->execute();
+								'entity_id'=> $contact_id,
+								$column => 1,]
+					)->execute();
 					} else {
-						$this->connection->update($table)
+						$this->database->update($table)
 						->condition('entity_id', $contact_id)
 						->fields([$column => 1 ])
 						->execute();
@@ -209,18 +198,48 @@ class FixMemberships {
 			if ($print == 1) {
 				echo '<br><br>AFTER FIX';
 
-				$member_obj = $this->connection->query("SELECT id, contact_id, join_date, end_date, status_id FROM {civicrm_membership} WHERE contact_id = :contact", [':contact' => $contact_id, ])
-				->fetchAll();
+				$member_obj = $this->database->query(
+					'SELECT id, contact_id, join_date, end_date, status_id 
+					FROM {civicrm_membership} 
+					WHERE contact_id = :contact', 
+					[':contact' => $contact_id, ]
+				)->fetchAll();
 				$memberships = json_decode(json_encode($member_obj), true);
-
-				!kint($memberships);
 			}
 		}	
 
-		echo '<h3>Number of contacts fixed: ' . $counter . '</h3>';
-		fixmemberships::getCounts('END'); // Print ending record count.
-		echo "<h3>Program Completed</h3>";
-    echo "<h2><a href='/civicrm-issues'>Return</a></h2>";
-		die;			
+		$build['end_counts'] = $this->getCounts('END');
+		$build['fixed_count'] = [
+			'#theme' => 'item_list',
+			'#title' => $this->t('Program Completed'),
+			'#items' => [
+				$this->t('#Contacts fixed: @fixed', ['@fixed' => $counter]),
+				$this->t('<a href=":url">Return</a>.', [':url' => '/civicrm-issues']),
+			],
+		];
+
+    return $build;
 	}
+
+  /**
+	 * Get count of membership payment records.
+	 */
+	private function getCounts(string $when): array {
+		$memberships = (int) $this->database
+		  ->query('SELECT COUNT(id) FROM {civicrm_membership}')
+		  ->fetchField();
+		$payments = (int) $this->database
+			->query('SELECT COUNT(id) FROM {civicrm_membership_payment}')
+		  ->fetchField();
+
+		return [
+		  '#theme' => 'item_list',
+      '#title' => $this->t('#Records at @when', ['@when' => $when]),
+      '#items' => [
+        $this->t('civicrm_memberships: @count', ['@count' => $memberships]),
+        $this->t('civicrm_membership_payments: @count', ['@count' => $payments]),
+      ],
+    ];	
+	}
+
 }

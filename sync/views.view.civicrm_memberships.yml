@@ -6,6 +6,7 @@ dependencies:
     - user.role.administrator
     - user.role.board
     - user.role.civicrm
+    - user.role.rides_coordinator
     - user.role.site_admin
   module:
     - civicrm_entity
@@ -591,9 +592,10 @@ display:
         options:
           role:
             administrator: administrator
-            board: board
             civicrm: civicrm
+            rides_coordinator: rides_coordinator
             site_admin: site_admin
+            board: board
       cache:
         type: tag
         options: {  }
@@ -2146,7 +2148,7 @@ display:
     display_plugin: block
     position: 1
     display_options:
-      title: '2. Members who are missing a Drupal User Account'
+      title: 'Members who are missing a Drupal User Account'
       fields:
         id:
           id: id

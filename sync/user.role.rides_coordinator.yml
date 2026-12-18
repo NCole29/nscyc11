@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - node.type.announcement
     - node.type.location
     - node.type.recurring_ride
     - node.type.ride
@@ -24,11 +25,13 @@ dependencies:
     - shortcut
     - smart_date_recur
     - system
+    - toolbar
 id: rides_coordinator
 label: 'Rides coordinator'
 weight: -3
 is_admin: false
 permissions:
+  - 'access CiviCRM'
   - 'access CiviMail'
   - 'access CiviReport'
   - 'access Contact Dashboard'
@@ -42,12 +45,15 @@ permissions:
   - 'access files overview'
   - 'access media overview'
   - 'access shortcuts'
+  - 'access toolbar'
   - 'add club_route entity'
   - 'administer Reports'
+  - 'cancel any ride'
   - 'cancel smart date recur instances'
   - 'clone recurring_ride content'
   - 'clone ride content'
   - 'create and edit custom blocks'
+  - 'create announcement content'
   - 'create location content'
   - 'create recurring_ride content'
   - 'create ride content'
@@ -58,6 +64,7 @@ permissions:
   - 'delete club_route entity'
   - 'delete in CiviMail'
   - 'delete location revisions'
+  - 'delete own announcement content'
   - 'delete recurring_ride revisions'
   - 'delete ride revisions'
   - 'edit all contacts'
@@ -67,10 +74,12 @@ permissions:
   - 'edit club_schedule'
   - 'edit groups'
   - 'edit message templates'
+  - 'edit own announcement content'
   - 'make smart dates recur'
   - 'post comments'
   - 'reschedule smart date recur instances'
   - 'revert all revisions'
+  - 'revert announcement revisions'
   - 'save Report Criteria'
   - 'schedule publishing of nodes'
   - 'skip comment approval'
@@ -82,6 +91,7 @@ permissions:
   - 'use rides transition publish_notify'
   - 'view all contacts'
   - 'view all revisions'
+  - 'view announcement revisions'
   - 'view any unpublished content'
   - 'view latest version'
   - 'view media'

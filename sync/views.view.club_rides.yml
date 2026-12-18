@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - club
+    - node
 id: club_rides
 label: 'Club rides'
 module: views
@@ -783,7 +784,16 @@ display:
           distinct: false
           replica: false
           query_tags: {  }
-      relationships: {  }
+      relationships:
+        nid:
+          id: nid
+          table: unique_rides
+          field: nid
+          relationship: none
+          group_type: group
+          admin_label: 'Ride content'
+          plugin_id: standard
+          required: false
       css_class: 'w3-table-all w3-medium'
       header:
         result:
@@ -866,17 +876,19 @@ display:
           hide_alter_empty: true
         title:
           id: title
-          table: unique_rides
+          table: node_field_data
           field: title
-          relationship: none
+          relationship: nid
           group_type: group
           admin_label: ''
-          plugin_id: standard
-          label: 'Ride (link opens in new tab)'
+          entity_type: node
+          entity_field: title
+          plugin_id: field
+          label: 'Ride name'
           exclude: false
           alter:
-            alter_text: true
-            text: '<a href="/node/{{ nid }}" target="_blank">{{ title }}</a>'
+            alter_text: false
+            text: ''
             make_link: false
             path: ''
             absolute: false
@@ -908,11 +920,26 @@ display:
           element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
-          element_default_classes: false
+          element_default_classes: true
           empty: ''
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
+          click_sort_column: value
+          type: string
+          settings:
+            link_to_entity: true
+            link_rel: canonical
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         field_date_value:
           id: field_date_value
           table: unique_rides
@@ -1340,6 +1367,7 @@ display:
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - url
         - url.query_args
@@ -1404,17 +1432,19 @@ display:
           hide_alter_empty: true
         title:
           id: title
-          table: unique_rides
+          table: node_field_data
           field: title
-          relationship: none
+          relationship: nid
           group_type: group
           admin_label: ''
-          plugin_id: standard
-          label: 'Ride (link opens in new tab)'
+          entity_type: node
+          entity_field: title
+          plugin_id: field
+          label: Title
           exclude: false
           alter:
-            alter_text: true
-            text: '<a href="/node/{{ nid }}" target="_blank">{{ title }}</a>'
+            alter_text: false
+            text: ''
             make_link: false
             path: ''
             absolute: false
@@ -1446,11 +1476,26 @@ display:
           element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
-          element_default_classes: false
+          element_default_classes: true
           empty: ''
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
+          click_sort_column: value
+          type: string
+          settings:
+            link_to_entity: true
+            link_rel: canonical
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         field_date_value:
           id: field_date_value
           table: unique_rides
@@ -2010,6 +2055,7 @@ display:
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - url
         - url.query_args

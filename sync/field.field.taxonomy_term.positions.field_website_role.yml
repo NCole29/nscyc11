@@ -18,6 +18,6 @@ default_value_callback: ''
 settings:
   handler: 'default:user_role'
   handler_settings:
-    target_bundles:
-      page: page
+    target_bundles: null
+    auto_create: false
 field_type: entity_reference

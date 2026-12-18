@@ -48,7 +48,6 @@ club_ride_tools.route_settings:
   description: 'RWGPS route data saved to the database.'
   route_name: club_ride_tools.route_settings
   parent: 'club.custom_entities'
-
 club_ride_tools.schedule_settings:
   title: 'Club schedule entity'
   description: 'Schedule (i.e., calendar) dates. See <strong>Ride tools >View Scheduled rides</strong> to see scheduled rides and dates without a scheduled ride.'

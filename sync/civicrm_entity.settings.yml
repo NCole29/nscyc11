@@ -81,8 +81,8 @@ disable_hooks_per_type:
   civicrm_custom_field: 0
   civicrm_custom_group: 0
   civicrm_website: 0
-  civicrm_mailing: 0
-  civicrm_mailing_job: 0
+  civicrm_mailing: 1
+  civicrm_mailing_job: 1
   civicrm_option_value: 0
   civicrm_contribution_soft: 0
   civicrm_pcp: 0
